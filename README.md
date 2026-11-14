@@ -1,20 +1,21 @@
 # Felix Ayeni — portfolio
 
-A catalogue of 30 builds, which is also the CV. Next.js 15 (App Router) +
-React 19 + TypeScript + Tailwind v4. No database and no CMS: every page renders
-from two data files and ships as static HTML.
+A catalogue of 49 builds, which is also the CV, plus a ledger of all 74
+repositories on the account. Next.js 15 (App Router) +
+React 19 + TypeScript + Tailwind v4. No database, no CMS, no images: every page
+renders from two data files and ships as static HTML.
 
-The homepage leads with the role and how I work, then three flagship case
-studies (one of each kind), then the full catalogue in three groups: built for
-myself, client work, and ventures. Every build carries an `origin` and a
-`status`: why it exists, and how far it got.
+The homepage leads with the role, then three flagship case studies, then the
+full catalogue. Every build carries a `status`, because the site used to claim
+in prose that everything was finished end to end while the catalogue itself
+listed a prototype and an experiment.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # 40 static routes into .next
+npm run build    # 36 static pages into .next
 npm start        # serve the production build
 ```
 
@@ -57,20 +58,63 @@ Edit these two files; never edit layout to change copy.
 
 | File | What it holds |
 |---|---|
-| `data/projects.ts` | All 30 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, `featured`, `flagship`, an optional `venture` state, `caseStudy`, `shots`, and optional `live` / `source` URLs. |
-| `data/site.ts` | Name, role, canonical URL, lede, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
+| `data/projects.ts` | All 49 builds: one-liner, signature detail, stack, tags, year, `status`, `featured`, `flagship`, an optional `caseStudy`, and optional `live` / `source` URLs. |
+| `data/site.ts` | Name, role, specialism, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
+| `data/ledger.ts` | Every repository on the account, each labelled `build`, `lineage`, `imported` or `empty`. A `build` row must name a slug that exists in `data/projects.ts`, and that is asserted at build time, so an entry cannot quietly fall out of the ledger. |
 
-### Origin is how the catalogue is sorted
+### The hero is computed, not written
 
-Every build has one of three: `own` (I had the problem), `client` (someone
-else's business asked for it) or `venture` (built to become a business). The
-homepage list, the first filter row on `/work`, the counts in the hero and the
-"Three ways I work" section on the profile all derive from it.
+`data/portrait.ts` holds what the homepage says about me, and every number in
+it is counted from `data/projects.ts` when the site builds. Nothing in the hero
+is typed in, because a figure above the catalogue that disagrees with the
+catalogue is the exact failure this site exists to avoid.
 
-A venture also carries `venture.state`: `running`, `starting` or `closed`. That
-is never inferred from a repository; it is set by hand, because only I know.
-`venture.note` is an optional line on what came of it, shown on the build's
-page.
+`DECISIONS` is the argument: twelve builds with nothing else in common, each
+one named with the decision it takes, each linking to the entry that backs it.
+They are mechanisms the entries' own `signature` fields already describe — a
+lookahead guard, a blank left blank, a fence, a predicate — not themes read
+into the work afterwards. A slug that does not exist throws at module load.
+
+`BUILT_WITH` matches **whole stack entries, never substrings**. The first
+version matched substrings and reported two hardware builds, because one
+invitation is served by Caddy and "Caddy" contains "CAD"; it also counted a
+curriculum as graphics work, because "design canvas" contains "Canvas". Every
+marker is now checked at module load against the stack vocabulary the
+catalogue actually uses, so a typo fails the build instead of inventing a
+platform. The counts are floors: a build is counted only where it named the
+thing itself.
+
+The job title is still on the page, as a label above the headline. It is how
+somebody searches, and it is a poor opening sentence.
+
+### The copy rules
+
+Two, both checkable.
+
+**No em dashes anywhere a reader can see.** There were fifty across the data
+files, the pages and the diagrams, and it is the most recognisable tell that a
+machine drafted something. `grep -ro '\u2014' out --include=*.html | wc -l`
+has to come back 0 after a build.
+
+**A human subject doing something.** The hero said "the same decision keeps
+getting taken", which is a decision that takes itself. It says "I take the same
+decision" now. The same rule retired "The real gap is the source" and a handful
+of adverbs doing no work.
+
+Both come from [stop-slop](https://github.com/hardikpandya/stop-slop) by way of
+[boraoztunc/skills](https://github.com/boraoztunc/skills). Its other rules were
+read and not all applied: "you beats people" and "two items beat three" fight a
+catalogue that describes builds in the third person and often has three true
+things to say.
+
+### Diagrams
+
+Six builds carry an architecture diagram, generated by `diagrams/build.mjs`
+into `public/diagrams/` and framed by `components/Diagram.tsx`. They are for
+the builds a reader cannot open: the question then is what the thing is made
+of and where its boundaries are, which is quicker to answer with a picture
+than with the case study underneath it. `diagrams/README.md` has the
+conventions and the two faults the build now refuses to ship.
 
 ### Status is the field that must not flatter
 
@@ -79,9 +123,36 @@ Every build has one of five: `live`, `client`, `built`, `prototype`,
 `data/projects.ts` and are printed in full on the profile page, so a label on a
 card always resolves to a definition a reader can find.
 
-`built` is the honest majority: finished, running, never released. The way to
-move a build out of it is to deploy it, not to reword it. Where a build is held up by something outside the code, `statusNote` says
+`built` is the honest majority: finished, running, never released. Twenty-three
+builds sit there, and the way to move one out is to deploy it, not to reword
+it. Where a build is held up by something outside the code, `statusNote` says
 what — a blocked pilot, a private repository, a site only the owner runs.
+
+### `withheld` is the field that costs something
+
+Six finished builds carry `withheld` instead of a link: five invitations and a
+five-day itinerary. Each page is built around a real person's name, and one of
+them records where somebody is staying and when. They are in the catalogue
+because they were built. They have **no `live` and no `source`**, and that is
+enforced rather than remembered — `data/projects.ts` throws at module load if a
+withheld build carries either, so the build fails instead of quietly publishing
+a guest list.
+
+The `source` links were there until October 2026 and have been removed. Those
+repositories are public, so linking one handed a reader the same HTML the
+deployment would have: withholding the deployment while linking the file is a
+gesture, not a decision. The ledger names the repositories and does not link
+them, for the same reason.
+
+This is a separate axis from `status`, deliberately. Status is how far a build
+got, and these got all the way; `withheld` is why you still cannot open one.
+`WithheldTag` renders beside the status tag wherever a build is named, the
+reason stands on the build's own page where its link would have been, and
+`WITHHELD` is defined in full on the profile page beside the status labels.
+
+**This only holds while those repositories are private.** The rule is about not
+handing somebody else's evening to a stranger, and a public repository does
+that whatever this site links.
 
 ### Case studies
 
@@ -104,20 +175,8 @@ renders. No placeholder URL goes in these, for the same reason no build gets a
 one.
 
 **Links are only present where the URL was checked and returned 200.** A build
-with no `live` renders no live button. A build with neither a live link nor
-public source renders an "Ask for a walkthrough" button instead, so every page
-ends in something a reader can do.
-
-**Recheck the links before sharing the site.** A `*.vercel.app` alias can be
-reassigned: Quire's old live link came to serve a stranger's app, and was
-removed. A repository can go private: Crescent Moon's did. Sanko's went the
-other way, and its entry now links `sanko-core`.
-
-### Screenshots
-
-`shots` are real captures of the running build, kept in `public/work/<slug>/`.
-They render at the top of the build's page. Three builds have them; adding one
-is a file and an entry in the build's `shots` array. Every claim in the catalogue comes from
+with no `live` renders no live button; of the 30, four have a live deployment
+and 25 have public source. Every claim in the catalogue comes from
 `foayenix/cv-site` (the twenty oldest entries) or from the repository itself
 (every later one).
 
@@ -128,9 +187,10 @@ Two rules that are easy to break by accident:
   App Store and index-recovery work is one of them, so a README on `main` can
   be months behind the code.
 - **A private build gets no `source`, and never a link to a nearby public
-  repository standing in for it.** Sanko has several repositories; only
-  `sanko-core` is the agent the entry describes, so that is the one it links.
-  Football Frenzy's near-namesake public repo is a different game.
+  repository standing in for it.** Sanko's public repo holds the first Flask
+  MVP and not the agent the entry describes, so that entry links nothing and
+  says why in its `stackNote`. Football Frenzy's near-namesake public repo is a
+  different game.
 
 Adding a build is one object in `data/projects.ts`; the index, the filters,
 the tag counts, the related-builds section, the static routes and the footer
@@ -143,10 +203,8 @@ app/
   page.tsx            the index: role, three flagships, then every build
   work/page.tsx       the same catalogue, filterable by kind
   work/[slug]/        one page per build (generateStaticParams)
-  profile/page.tsx    bio, the hiring route, the three ways I work, the stack
-                      counted from the builds, and the status key
-  opengraph-image.tsx the share card; icon.svg, robots.ts and sitemap.ts
-                      sit beside it
+  profile/page.tsx    bio, the hiring route, the status key, and the three
+                      arguments the builds keep making
   globals.css         tokens, both presses, and the component layer
 components/
   Catalogue.tsx       the index list and its inking panel

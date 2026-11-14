@@ -1,16 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import {
-  ORIGIN,
-  PROJECTS,
-  STATUS,
-  VENTURE_STATE,
-  getProject,
-  type CaseStudy,
-} from '@/data/projects'
-import { walkthroughHref } from '@/data/site'
+import { PROJECTS, STATUS, getProject, type CaseStudy } from '@/data/projects'
 import StatusTag from '@/components/StatusTag'
+import Diagram from '@/components/Diagram'
 import LivePreview from '@/components/LivePreview'
 import StoryVisual from '@/components/StoryVisual'
 
@@ -26,8 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!p) return {}
   return {
     title: p.name,
-    description: `${ORIGIN[p.origin].label}. ${p.oneLiner}`,
-    alternates: { canonical: `/work/${p.slug}` },
+    description: `${STATUS[p.status].label}. ${p.oneLiner}`,
   }
 }
 
@@ -61,11 +53,7 @@ export default async function ProjectPage({ params }: Params) {
 
         <div className="mt-8 grid gap-8 border-b border-[var(--rule)] pb-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
-            <p className="ui text-[0.8125rem] text-[var(--flo-deep)]">
-              {ORIGIN[p.origin].label}
-              {p.venture && ` · ${VENTURE_STATE[p.venture.state]}`}
-            </p>
-            <h1 className="display mt-3 text-[length:var(--text-h1)]">{p.name}</h1>
+            <h1 className="display text-[length:var(--text-h1)]">{p.name}</h1>
             <div className="mt-5 flex flex-wrap items-center gap-1.5">
               <StatusTag status={p.status} size="md" />
               {p.tags.map((t) => (
@@ -83,24 +71,32 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      {/* Show before tell: what it looks like, then the running build, then
-          the build as a picture, and only then the paragraphs. */}
+      {/* Show before tell: the architecture first, because the first question
+          about a build nobody can open is what it is made of; then the running
+          build, then the build as a picture, and only then the paragraphs. */}
+      {p.diagram && (
+        <section aria-label={`${p.name}: the architecture`} className="mx-auto max-w-[1440px] px-5 pt-10 md:px-10">
+          <Diagram name={p.diagram.name} alt={p.diagram.alt} />
+        </section>
+      )}
+      {p.live && <LivePreview name={p.name} url={p.live} />}
+      {p.story && <StoryVisual name={p.name} story={p.story} />}
+
       {p.shots && p.shots.length > 0 && (
-        <section aria-labelledby="screens" className="mx-auto max-w-[1440px] px-5 pb-10 md:px-10">
-          <div className="pt-10">
-            <h2 id="screens" className="sr-only">
+        <section aria-labelledby="screens" className="mx-auto max-w-[1440px] px-5 md:px-10">
+          <div className="border-t border-[var(--rule)] pt-10">
+            <h2 id="screens" className="display text-[length:var(--text-h2)]">
               What it looks like
             </h2>
-            <div className={`grid gap-6 ${p.shots.length > 1 ? 'md:grid-cols-2' : 'max-w-[1000px]'}`}>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
               {p.shots.map((shot) => (
                 <figure key={shot.src}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={shot.src}
                     alt={shot.alt}
-                    width={1920}
-                    height={1200}
-                    className="h-auto w-full border border-[var(--ink)]"
+                    loading="lazy"
+                    className="w-full border border-[var(--rule)]"
                   />
                   {shot.caption && (
                     <figcaption className="mt-2 text-[0.9375rem] text-[var(--ink-2)]">
@@ -113,9 +109,6 @@ export default async function ProjectPage({ params }: Params) {
           </div>
         </section>
       )}
-
-      {p.live && <LivePreview name={p.name} url={p.live} />}
-      {p.story && <StoryVisual name={p.name} story={p.story} />}
 
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div
@@ -145,11 +138,6 @@ export default async function ProjectPage({ params }: Params) {
                   {p.statusNote}
                 </p>
               )}
-              {p.venture?.note && (
-                <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
-                  {p.venture.note}
-                </p>
-              )}
               <p className="mono mt-3 text-[length:var(--text-micro)] text-[var(--ink-2)]">
                 Built {p.year}
               </p>
@@ -173,27 +161,6 @@ export default async function ProjectPage({ params }: Params) {
                 </p>
               )}
             </section>
-
-            {/* Every build ends in something a reader can do. Where there is
-                nothing to open, that is a walkthrough, and the page asks for
-                it rather than apologising for the missing link. */}
-            {!p.live && !p.source && (
-              <section>
-                <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">
-                  See it running
-                </h2>
-                <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
-                  There is no public link for this one. I’ll show it to you on a call, code
-                  included.
-                </p>
-                <a
-                  href={walkthroughHref(p.name)}
-                  className="ui mt-3 inline-flex h-9 items-center bg-[var(--flo-deep)] px-3.5 text-[0.8125rem] font-medium text-[var(--on-flo)] transition-opacity hover:opacity-90"
-                >
-                  Ask for a walkthrough
-                </a>
-              </section>
-            )}
 
             {(p.live || p.source) && (
               <section>

@@ -27,37 +27,17 @@ const dmMono = DM_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
+  metadataBase: new URL('https://felixayeni.vercel.app'),
   title: {
-    default: `${SITE.name} — ${SITE.role}`,
-    template: `%s — ${SITE.name}`,
+    default: `${SITE.name} · ${SITE.role}`,
+    template: `%s · ${SITE.name}`,
   },
-  description: SITE.description,
-  alternates: { canonical: '/' },
+  description: SITE.lede,
   openGraph: {
-    title: `${SITE.name} — ${SITE.role}`,
-    description: SITE.description,
+    title: `${SITE.name} · ${SITE.role}`,
+    description: SITE.lede,
     type: 'website',
-    siteName: SITE.name,
-    locale: 'en_GB',
-    url: SITE.url,
   },
-  // The share card is app/opengraph-image.tsx; this makes it the large one.
-  twitter: { card: 'summary_large_image' },
-}
-
-// Who this site is about, in the form a search engine reads. Every value is
-// already printed somewhere on the page.
-const personLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.name,
-  jobTitle: SITE.role,
-  description: SITE.description,
-  url: SITE.url,
-  email: `mailto:${SITE.email}`,
-  address: { '@type': 'PostalAddress', addressCountry: 'GB' },
-  sameAs: [SITE.github, SITE.linkedin].filter(Boolean),
 }
 
 // Set the theme before first paint so the page never flashes the wrong ink.
@@ -68,10 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${archivo.variable} ${newsreader.variable} ${dmMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
-        />
       </head>
       <body className="grain">
         <a
