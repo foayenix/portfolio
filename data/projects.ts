@@ -38,8 +38,7 @@ export const STATUS: Record<Status, { label: string; blurb: string }> = {
   },
   built: {
     label: 'Built, not released',
-    blurb:
-      'Finished and running, on a machine or a device. It has not been released to anyone: there is nothing public to open, and nobody else is using it yet.',
+    blurb: 'Finished and running, on a machine or a device. Not publicly released.',
   },
   prototype: {
     label: 'Prototype',
@@ -49,6 +48,45 @@ export const STATUS: Record<Status, { label: string; blurb: string }> = {
     label: 'Experiment',
     blurb: 'Built to answer a question rather than to ship.',
   },
+}
+
+/**
+ * Why a build exists. This is how the catalogue is sorted, because it is the
+ * first thing a reader wants to know and the thing a status cannot say.
+ *
+ * `own`      I had the problem. Nobody asked for it.
+ * `client`   Someone else's business asked for it.
+ * `venture`  Built to become a business. `venture.state` says where it stands.
+ */
+export type Origin = 'own' | 'client' | 'venture'
+
+export const ORIGIN: Record<Origin, { label: string; short: string; blurb: string }> = {
+  own: {
+    label: 'Built for myself',
+    short: 'For myself',
+    blurb: 'I had the problem first. Nobody asked for these; I wanted them to exist.',
+  },
+  client: {
+    label: 'Client work',
+    short: 'For clients',
+    blurb: 'Built to someone else’s brief, to be handed over and run without me.',
+  },
+  venture: {
+    label: 'Ventures',
+    short: 'Ventures',
+    blurb: 'Built to become a business. Each one says whether it is still going, just starting or closed.',
+  },
+}
+
+export const ORIGIN_ORDER: Origin[] = ['own', 'client', 'venture']
+
+/** Where a venture stands today. Mine to say, so it is never inferred from a repository. */
+export type VentureState = 'running' | 'starting' | 'closed'
+
+export const VENTURE_STATE: Record<VentureState, string> = {
+  running: 'Still going',
+  starting: 'Just starting',
+  closed: 'Closed',
 }
 
 /**
@@ -101,6 +139,9 @@ export type Project = {
   name: string
   year: number
   status: Status
+  origin: Origin
+  /** Ventures only: where it stands, and one line on what came of it. */
+  venture?: { state: VentureState; note?: string }
   /** Why this build is not further along than its status says. */
   statusNote?: string
   /** Plain-language summary. One sentence, no selling. */
@@ -127,9 +168,10 @@ export const PROJECTS: Project[] = [
     name: 'Proper',
     year: 2026,
     status: 'built',
-    flagship: 2,
+    origin: 'venture',
+    venture: { state: 'starting' },
     statusNote:
-      'No public source and no deployment, so nothing claimed on this page can be checked from outside it. A walkthrough is the honest substitute, and it is offered below.',
+      'The source is private and there is no deployment, so the way to check this one is a walkthrough. Ask for one below.',
     featured: true,
     oneLiner:
       'A reader for software built with AI: point it at a repository and it returns project intelligence you can inspect, from a health score down to the individual checks behind it, the findings and their evidence, and a map of how the files connect.',
@@ -169,7 +211,7 @@ export const PROJECTS: Project[] = [
         'Read the project map and check a solid line against an import that actually exists in the code.',
       ],
       limits:
-        'Comprehension is deliberately unscored: each area reads “No evidence yet” until you answer for it. The real gap is the source, which is not public, so the determinism has to be taken on a walkthrough rather than read.',
+        'Comprehension is deliberately unscored: each area reads “No evidence yet” until you answer for it. The source is not public, so the determinism is shown on a walkthrough and not read from a repository.',
     },
   },
   {
@@ -177,6 +219,8 @@ export const PROJECTS: Project[] = [
     name: 'Pact',
     year: 2026,
     status: 'prototype',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'A responsive prototype for turning the agreements people make in conversation into structured, living records: plain language through negotiation and signature to obligations, amendments and evidence.',
     signature:
@@ -201,8 +245,11 @@ export const PROJECTS: Project[] = [
     slug: 'quire',
     name: 'Quire',
     year: 2026,
-    status: 'live',
-    flagship: 1,
+    status: 'built',
+    origin: 'own',
+    flagship: 2,
+    statusNote:
+      'The public deployment is offline, so there is no live link at the moment. The source is public and runs locally.',
     featured: true,
     oneLiner:
       'A local-first thesis-production canvas for PhD researchers: source papers, highlights and your writing on one infinite canvas, connected by hand-drawn citation threads.',
@@ -236,16 +283,14 @@ export const PROJECTS: Project[] = [
       decision:
         'Everything is kept in IndexedDB in the browser and the model runs locally through Ollama, rather than on a server with accounts and sync. That is what lets it open with no login and keep working offline, and it keeps an unfinished thesis off someone else’s disk. It costs sync: a library lives in one browser profile on one machine, and two people cannot work on the same canvas.',
       verify: [
-        'Open the live canvas and drop in a PDF. Nothing asks you to sign in.',
+        'Clone the source and run it. Drop in a PDF: nothing asks you to sign in.',
         'Highlight a passage, drag a thread from the highlight onto a sentence, and read the inline footnote it produces.',
         'Export to .docx and open it in Word to see whether the footnote and the reference survive the round trip.',
         'Reload with the network off: the canvas, the sources and the highlights come back out of IndexedDB.',
-        'Read the source on GitHub.',
       ],
       limits:
         'One machine, one browser profile, one person: no sync, no sharing, no collaborative editing. No thesis has been taken through it end to end, and nobody other than me has written in it.',
     },
-    live: 'https://quire-three.vercel.app',
     source: 'https://github.com/foayenix/Quire',
   },
   {
@@ -253,17 +298,19 @@ export const PROJECTS: Project[] = [
     name: 'Sanko',
     year: 2026,
     status: 'built',
-    flagship: 3,
+    origin: 'venture',
+    venture: { state: 'running' },
+    flagship: 1,
     statusNote:
-      'The pilot is blocked on a Meta production number, so no practitioner is using it yet. A browser simulator runs the same agent loop, every tool call and its result shown beside the reply.',
+      'The pilot is waiting on a Meta production WhatsApp number, so no practitioner is using it yet. The source is public, and a browser simulator runs the same agent loop the webhook does.',
     featured: true,
     oneLiner:
       'A WhatsApp agent that lets African traditional-medicine practitioners document herbal formulations and track the patients they treat, by text, voice note or photograph, in English, Yorùbá, Igbo, Hausa or Pidgin.',
     signature:
-      'There are no keywords and no fixed conversation steps. An inbound message becomes content blocks and enters a Claude tool-calling loop with eleven tools, and every executor resolves records by short code scoped to the calling practitioner, so a hallucinated FM-00042 comes back as “not found” and never as another practitioner’s patient. Conversation memory is replayed for 24 hours, so the agent picks up mid-thought across restarts and redeploys, and rapid-fire messages are debounced into a single turn. Local plant names map to botanical Latin through a 152-entry Nigerian lookup. The evaluation set makes no model call until at least a hundred cases carry a practitioner’s approval, and an admin review, a correction row or a synthetic paraphrase does not count. With the pilot blocked on a Meta production number, a simulator serves the same agent loop in a browser, every tool call and its result shown beside the reply, so you can see that a formulation reached the vault.',
-    stack: ['Node.js 20', 'Express', 'Supabase', 'Whisper', 'Claude', 'Railway'],
+      'There are no keywords and no fixed conversation steps. An inbound message becomes content blocks and enters a tool-calling loop, and every tool is scoped to the calling practitioner, so a hallucinated FM-00042 comes back as “not found” and never as another practitioner’s patient. The model runs locally by default. One interface in Anthropic’s shape sits in front of it, so the agent loop is identical on a local or a hosted model and the evaluation harness scores both on the same cases. A photographed notebook page is read by one model and structured by another, so a wrong record can be traced to a misreading or to a mis-structuring. A local plant name taken from the literature is only mapped to a botanical one when a published source and an exact taxonomy match back it; a name reported for more than one species stays unmapped, so the agent cannot quietly pick one. The reviewed evaluation run refuses to make a model call until a hundred cases carry a practitioner’s approval. 481 tests run offline, with no keys and no network.',
+    stack: ['Node.js 20', 'Express 5', 'Supabase', 'Postgres', 'Ollama', 'whisper.cpp'],
     stackNote:
-      'The agent replaced this build’s own six keyword-driven flows; before those, an MVP on Python, Flask, Twilio and Airtable. The current code is private, so there is no source link: the public repository holds that first MVP, and not what is described here.',
+      'The agent replaced this build’s own six keyword-driven flows; before those, an MVP on Python, Flask, Twilio and Airtable. A hosted Claude model is kept as the evaluation baseline only.',
     tags: ['WhatsApp', 'AI', 'Health', 'Social impact'],
     story: {
       forWho: 'African traditional-medicine practitioners',
@@ -278,33 +325,36 @@ export const PROJECTS: Project[] = [
       promises: [
         { icon: 'language', text: 'English, Yorùbá, Igbo, Hausa, Pidgin' },
         { icon: 'mic', text: 'Voice notes understood' },
-        { icon: 'globe', text: '152 local plant names translated' },
+        { icon: 'globe', text: 'Local plant names matched to botanical ones' },
       ],
     },
     caseStudy: {
       problem:
         'A practitioner keeps formulations and patient histories on paper, in a language and a plant vocabulary a structured form will not accept. The record is the practice, and it is the part that does not survive.',
       role:
-        'Solo build: the agent loop and its eleven tools, the executors and their scoping rules, the voice and image intake, the Nigerian plant-name lookup, the evaluation harness and its approval gate, and the browser simulator that stands in for the blocked pilot.',
+        'Solo build: the agent loop and its tools, the executors and their scoping rules, the voice and image intake, the plant-name data and the build that decides which names may be exported, the evaluation harness and its approval gate, the admin review screens, and the browser simulator.',
       hard:
         'The invented identifier. There are no fixed steps, so the agent can produce a plausible record code like FM-00042 and ask for it. Every executor resolves records by short code scoped to the calling practitioner, so an invented code comes back as “not found” rather than as another practitioner’s patient. That scoping is a query predicate in the executor and not a line in the prompt, because a prompt is a request and a predicate is not.',
       decision:
         'No keywords and no fixed conversation steps: an inbound message becomes content blocks and enters a tool-calling loop. The alternative is the six keyword-driven flows this build replaced, which were predictable and could be tested exhaustively. The loop copes with a practitioner who says three things at once in two languages. What it costs is that the set of possible conversations is no longer enumerable, which is why an evaluation set exists at all and why it is gated behind practitioner approval.',
       verify: [
-        'Run the browser simulator: every tool call and its result is shown beside the reply, so you can watch a formulation reach the vault.',
+        'Read the source: the agent loop, the tools and the scoping are in src/agent.',
+        'Run npm test. 481 tests pass offline, with the database swapped for an in-memory store and the model for a scripted client.',
+        'Run it and open /simulator. It calls the same agent the WhatsApp webhook calls.',
         'Send a made-up record code and check that it comes back as not found.',
-        'Send a voice note in Yorùbá and read the transcription, the formulation extracted from it, and the botanical name it mapped to.',
-        'Restart the service mid-conversation and carry on: memory is replayed for 24 hours.',
+        'Run npm run eval:reviewed and watch it stop before a single model call, because fewer than a hundred cases are practitioner-approved.',
       ],
       limits:
-        'No practitioner is using it; the pilot is blocked on a Meta production number. The evaluation set has not reached the hundred practitioner-approved cases it needs before it makes a single model call. The plant lookup is 152 Nigerian entries, so anything outside it gets no botanical mapping. The code is private, and the public repository holds the earlier Flask MVP rather than this.',
+        'No practitioner is using it; the pilot is waiting on a Meta production WhatsApp number. The evaluation set has not reached the hundred practitioner-approved cases it needs. Every plant mapping is checked against a taxonomy service only, and that is not the same as a botanist or a practitioner having approved it.',
     },
+    source: 'https://github.com/foayenix/sanko-core',
   },
   {
     slug: 'tbot',
     name: 'tbot',
     year: 2026,
     status: 'built',
+    origin: 'own',
     featured: true,
     oneLiner:
       'A backtesting framework for an OANDA FX trading bot, built to replace a “vibes” always-in-market crossover bot that shipped live with no backtest behind it.',
@@ -333,8 +383,10 @@ export const PROJECTS: Project[] = [
     name: 'Football Frenzy',
     year: 2026,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     statusNote:
-      'No public source and no deployment. The engine claim below is the one worth checking, and checking it means a walkthrough rather than a link.',
+      'The source is private and there is no deployment. The engine claim is the one worth checking: ask for a walkthrough below.',
     featured: true,
     oneLiner:
       'A fast five-a-side football sim with leagues, cups, momentum cards, training, a transfer market, seasons, wages and aging.',
@@ -363,6 +415,7 @@ export const PROJECTS: Project[] = [
     name: 'Shelf',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A personal reading library for saved Claude responses: keep what is worth keeping and read it later like a book, entirely offline.',
     signature:
@@ -388,6 +441,7 @@ export const PROJECTS: Project[] = [
     name: 'Bob',
     year: 2026,
     status: 'experiment',
+    origin: 'client',
     statusNote:
       'Every phase is built, and every regulation value and measurement convention is still blank pending verification. Nothing here has been signed off by an architect, a structural engineer or a building-control officer.',
     oneLiner:
@@ -408,6 +462,13 @@ export const PROJECTS: Project[] = [
         { icon: 'blank', text: 'Leaves a number blank rather than guess it' },
       ],
     },
+    shots: [
+      {
+        src: '/work/bob/plans.jpg',
+        alt: 'Bob’s floor-plan page: a red banner saying the deployment is a demonstration only, above a generated ground-floor drawing of the worked example.',
+        caption: 'A generated ground-floor plan of the worked example, under the banner that says nothing in it has been verified.',
+      },
+    ],
     live: 'https://bob-mu-livid.vercel.app',
     source: 'https://github.com/foayenix/Bob',
   },
@@ -416,6 +477,7 @@ export const PROJECTS: Project[] = [
     name: 'SETT',
     year: 2026,
     status: 'live',
+    origin: 'own',
     oneLiner:
       'A calm, local-first record of everything you train. It keeps the log and leaves the coaching to you.',
     signature:
@@ -436,6 +498,13 @@ export const PROJECTS: Project[] = [
         { icon: 'offline', text: 'Works with the internet off' },
       ],
     },
+    shots: [
+      {
+        src: '/work/sett/record.jpg',
+        alt: 'The SETT logbook showing two training sessions, each led by its heaviest set in large numerals with the lifts listed underneath.',
+        caption: 'The logbook, filled from the sample record the app ships with.',
+      },
+    ],
     live: 'https://sett-swart.vercel.app',
     source: 'https://github.com/foayenix/sett',
   },
@@ -444,6 +513,7 @@ export const PROJECTS: Project[] = [
     name: 'The Deposit Ledger',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'An offline-first desktop application for logging daily research work and building a medicinal-plant materia medica corpus, in one SQLite file on one Mac.',
     signature:
@@ -470,6 +540,7 @@ export const PROJECTS: Project[] = [
     name: 'margin',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner: 'Time budgets, placed in advance, and a record of whether they happened.',
     signature:
       'Six targets across app, widgets, Live Activity, Dynamic Island and watch, with project.yml as the source of truth and the .xcodeproj generated from it. That keeps every target-membership decision reviewable: which files the widget can see, which the watch can, and where each App Group attaches. The engine’s test suite runs without a simulator.',
@@ -490,6 +561,7 @@ export const PROJECTS: Project[] = [
     name: 'Fathom',
     year: 2026,
     status: 'built',
+    origin: 'own',
     statusNote:
       'It runs against Supabase and the Messages API with my own keys. There is no hosted instance to open.',
     oneLiner:
@@ -517,8 +589,10 @@ export const PROJECTS: Project[] = [
     name: 'Crescent Moon',
     year: 2026,
     status: 'client',
+    origin: 'client',
+    flagship: 3,
     statusNote:
-      'The source is public. There is no deployment of mine to link, so this page cannot prove the site is running.',
+      'The repository is private and the deployment belongs to the client, so there is no link here. Ask for a walkthrough below.',
     oneLiner:
       'A wine bar’s public site and the owner’s admin backend in a single application, replacing an old static site.',
     signature:
@@ -548,19 +622,19 @@ export const PROJECTS: Project[] = [
       decision:
         'The public site and the admin backend are one application reading one database, rather than a CMS sitting behind the site, which is why an edit appears without a redeploy. Self-hosting it on Coolify beside the bookings and the analytics keeps the running cost predictable and the data on infrastructure the owner controls. It costs the convenience of a managed platform, which is a real cost when the owner is not a developer.',
       verify: [
-        'Read the source: the admin routes, the session handling and the schema are all in it.',
-        'Change a What’s On row in the database and reload the homepage. No redeploy is involved.',
+        'Ask for a walkthrough: the admin routes, the session handling and the schema, on a call.',
+        'In it, change a What’s On row and reload the homepage. No redeploy is involved.',
       ],
       limits:
-        'There is no deployment I can link here, so this page cannot show the site running. It is built for a single administrator: a second login, and a record of who changed what, would both be new work.',
+        'The repository is private, so the claims here are checked on a call and not from a link. It is built for a single administrator: a second login, and a record of who changed what, would both be new work.',
     },
-    source: 'https://github.com/foayenix/CrMn',
   },
   {
     slug: 'study-local',
     name: 'study.local',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A local-first learning app: paste text, a PDF or a video link and a local model turns it into a structured study plan.',
     signature:
@@ -586,6 +660,7 @@ export const PROJECTS: Project[] = [
     name: 'XBM',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A local, single-user tool that pulls your X bookmarks, enriches them, auto-tags them, and gives you a searchable web interface with a watch-later queue.',
     signature:
@@ -611,6 +686,7 @@ export const PROJECTS: Project[] = [
     name: 'TrueDay',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A manual lock-screen accountability and time-tracking app with gentle nudges and a widget for your current and next activity.',
     signature:
@@ -633,6 +709,8 @@ export const PROJECTS: Project[] = [
     name: 'Iris',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'Turn a photograph of your iris into AI art while exploring wellness insights drawn from traditional iridology.',
     signature:
@@ -658,6 +736,8 @@ export const PROJECTS: Project[] = [
     name: 'I AM',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'A timed “I am…” riddle game with leaderboards, user-generated content and a rewarded-ads economy.',
     signature:
@@ -683,6 +763,7 @@ export const PROJECTS: Project[] = [
     name: 'Bishop',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'An AI inbox manager that connects to Gmail, cleans and sorts mail, and visualises where your inbox goes.',
     signature:
@@ -705,6 +786,7 @@ export const PROJECTS: Project[] = [
     name: 'AI Engineering Commons',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner: 'A community knowledge hub for AI and ML engineering with reputation-based governance.',
     signature:
       'Five-tier weighted voting with role weights from 1 to 16, automatic promotion at reputation thresholds, and an approval gate that needs both a weighted score and reviewer sign-off before an article publishes. Articles are MDX with full version history, and citations between them build a knowledge graph.',
@@ -729,6 +811,7 @@ export const PROJECTS: Project[] = [
     name: '30-Day Fast Journal',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner: 'A minimal, offline-first daily check-in app for a 30-day fasting challenge.',
     signature:
       'A weighted momentum score across water, workout, study and reading, and a smart-prompt priority chain that changes the journal question depending on how the day went. Entirely local: no backend, no auth, no network call anywhere.',
@@ -749,25 +832,36 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'dansville-catering',
-    name: 'Dansville Catering',
+    name: 'Dansville Group',
     year: 2026,
     status: 'client',
+    origin: 'client',
     statusNote:
       'Deployed and open at the link below.',
     oneLiner:
-      'A one-page site for a family-run Nigerian and intercontinental caterer in Colchester.',
+      'The site for a family-run group of five businesses in Colchester: catering, events, shawarma, a mobile bar and handmade beads.',
     signature:
       'Static HTML with no framework, no build server and no dependency to rot: open index.html and it works. Self-hosted webfonts totalling 64 KB, a responsive image set generated from the original photographs by a small build script, and a vendored design system kept as tokens so the page layer never hard-codes a value.',
     stack: ['HTML', 'CSS', 'design tokens', 'Python build script'],
     tags: ['Web', 'Client'],
     story: {
-      forWho: 'a family-run caterer in Colchester',
+      forWho: 'a family-run group of businesses in Colchester',
       steps: [
-        { icon: 'globe', title: 'One page', text: 'A Nigerian and intercontinental caterer, on a single page.' },
+        { icon: 'globe', title: 'Five businesses, one site', text: 'Catering, events, shawarma, a mobile bar and handmade beads.' },
         { icon: 'bolt', title: 'Loads fast', text: 'Light fonts, and photos sized for every screen.' },
         { icon: 'shield', title: 'Nothing to go stale', text: 'Plain web pages: no framework or server to keep updated.' },
       ],
     },
+    shots: [
+      {
+        src: '/work/dansville-catering/home.jpg',
+        alt: 'The Dansville Group homepage: the headline “Five businesses, one family table” beside the group’s gold crest.',
+      },
+      {
+        src: '/work/dansville-catering/businesses.jpg',
+        alt: 'Five cards, one for each Dansville business, each with its own logo, strapline and a link to enquire.',
+      },
+    ],
     live: 'https://dv-1.vercel.app',
     source: 'https://github.com/foayenix/dv-1',
   },
@@ -776,6 +870,7 @@ export const PROJECTS: Project[] = [
     name: 'Arena Lounge',
     year: 2026,
     status: 'client',
+    origin: 'client',
     statusNote:
       'Built to be handed over and edited without a developer. There is no deployment of mine to link.',
     oneLiner: 'A restaurant site for Arena Lounge, built to be handed over and edited without a developer.',
@@ -798,8 +893,9 @@ export const PROJECTS: Project[] = [
     name: 'Plave',
     year: 2025,
     status: 'built',
+    origin: 'own',
     statusNote:
-      'No public source and no deployment to link.',
+      'The source is private and there is no deployment. Ask for a walkthrough below.',
     oneLiner:
       'A wishlist planner that turns saved links into a plan: log savings, watch a progress ring fill, and get a forecast of the month each goal lands at your pace.',
     signature:
@@ -825,6 +921,8 @@ export const PROJECTS: Project[] = [
     name: 'HouseMate',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner: 'A household-management app that replaces WhatsApp chaos for shared houses.',
     signature:
       'Automated weekly bin-rota rotation with swaps and reminders, photo-based maintenance reporting with status tracking, property-scoped group chat, and visitor logging. Landlords and tenants each get their own flows, not one screen with parts hidden.',
@@ -851,6 +949,7 @@ export const PROJECTS: Project[] = [
     name: 'PAL',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner: 'A gym companion: photograph a machine and get instant guidance on how to use it.',
     signature:
       'The recognition service sits behind a clean interface so a mock can be swapped for a hosted model or on-device TFLite without touching the app. Fifteen equipment types, each with step-by-step form, target muscles, safety notes and the mistakes people commonly make.',
@@ -871,6 +970,7 @@ export const PROJECTS: Project[] = [
     name: 'EDO',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'An agent that tests a website like a real user before launch, then upgrades its SEO into readiness for AI search.',
     signature:
@@ -893,6 +993,7 @@ export const PROJECTS: Project[] = [
     name: 'USPACE',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A WhatsApp tool that rewrites the heated message you are about to send into calmer alternatives. It is a writing tool, not therapy.',
     signature:
@@ -919,6 +1020,8 @@ export const PROJECTS: Project[] = [
     name: 'SANA',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'A dual-sided wellness platform connecting people with credible complementary-medicine practitioners, and measuring whether the treatment worked.',
     signature:
@@ -945,6 +1048,7 @@ export const PROJECTS: Project[] = [
     name: 'Five Days',
     year: 2026,
     status: 'built',
+    origin: 'own',
     statusNote:
       'A private page, so there is no live link and no way to open it from here.',
     oneLiner:
@@ -992,6 +1096,42 @@ export const COUNTS = {
   source: PROJECTS.filter((p) => p.source).length,
   live: PROJECTS.filter((p) => p.live).length,
 }
+
+/** How the catalogue splits by why each build exists. */
+export const BY_ORIGIN: Record<Origin, Project[]> = (() => {
+  // Within a group: the case studies first, then the picks, then the rest in
+  // the order they are written above.
+  const rank = (p: Project) => (p.flagship ? 0 : p.caseStudy ? 1 : p.featured ? 2 : 3)
+  const of = (o: Origin) =>
+    PROJECTS.filter((p) => p.origin === o)
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+      .map((x) => x.p)
+  return { own: of('own'), client: of('client'), venture: of('venture') }
+})()
+
+/** First and last year in the catalogue, for "since 2025". */
+export const YEARS = {
+  first: Math.min(...PROJECTS.map((p) => p.year)),
+  last: Math.max(...PROJECTS.map((p) => p.year)),
+}
+
+/**
+ * Stack names with the version numbers taken off, counted across builds, so
+ * the profile can say what I actually work in without a hand-kept skills list.
+ */
+export const STACK_COUNTS: { name: string; n: number }[] = (() => {
+  const counts = new Map<string, number>()
+  for (const p of PROJECTS) {
+    const seen = new Set(
+      p.stack.map((s) => s.replace(/\s+v?\d+(\.\d+)*\+?$/, '').trim()),
+    )
+    for (const s of seen) counts.set(s, (counts.get(s) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .map(([name, n]) => ({ name, n }))
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name))
+})()
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug)

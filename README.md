@@ -1,20 +1,20 @@
 # Felix Ayeni — portfolio
 
 A catalogue of 30 builds, which is also the CV. Next.js 15 (App Router) +
-React 19 + TypeScript + Tailwind v4. No database, no CMS, no images: every page
-renders from two data files and ships as static HTML.
+React 19 + TypeScript + Tailwind v4. No database and no CMS: every page renders
+from two data files and ships as static HTML.
 
-The homepage leads with the role, then three flagship case studies, then the
-full catalogue. Every build carries a `status`, because the site used to claim
-in prose that everything was finished end to end while the catalogue itself
-listed a prototype and an experiment.
+The homepage leads with the role and how I work, then three flagship case
+studies (one of each kind), then the full catalogue in three groups: built for
+myself, client work, and ventures. Every build carries an `origin` and a
+`status`: why it exists, and how far it got.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # 36 static pages into .next
+npm run build    # 40 static routes into .next
 npm start        # serve the production build
 ```
 
@@ -57,8 +57,20 @@ Edit these two files; never edit layout to change copy.
 
 | File | What it holds |
 |---|---|
-| `data/projects.ts` | All 30 builds: one-liner, signature detail, stack, tags, year, `status`, `featured`, `flagship`, an optional `caseStudy`, and optional `live` / `source` URLs. |
-| `data/site.ts` | Name, role, specialism, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
+| `data/projects.ts` | All 30 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, `featured`, `flagship`, an optional `venture` state, `caseStudy`, `shots`, and optional `live` / `source` URLs. |
+| `data/site.ts` | Name, role, canonical URL, lede, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
+
+### Origin is how the catalogue is sorted
+
+Every build has one of three: `own` (I had the problem), `client` (someone
+else's business asked for it) or `venture` (built to become a business). The
+homepage list, the first filter row on `/work`, the counts in the hero and the
+"Three ways I work" section on the profile all derive from it.
+
+A venture also carries `venture.state`: `running`, `starting` or `closed`. That
+is never inferred from a repository; it is set by hand, because only I know.
+`venture.note` is an optional line on what came of it, shown on the build's
+page.
 
 ### Status is the field that must not flatter
 
@@ -67,9 +79,8 @@ Every build has one of five: `live`, `client`, `built`, `prototype`,
 `data/projects.ts` and are printed in full on the profile page, so a label on a
 card always resolves to a definition a reader can find.
 
-`built` is the honest majority: finished, running, never released. Twenty-three
-builds sit there, and the way to move one out is to deploy it, not to reword
-it. Where a build is held up by something outside the code, `statusNote` says
+`built` is the honest majority: finished, running, never released. The way to
+move a build out of it is to deploy it, not to reword it. Where a build is held up by something outside the code, `statusNote` says
 what — a blocked pilot, a private repository, a site only the owner runs.
 
 ### Case studies
@@ -93,8 +104,20 @@ renders. No placeholder URL goes in these, for the same reason no build gets a
 one.
 
 **Links are only present where the URL was checked and returned 200.** A build
-with no `live` renders no live button; of the 30, four have a live deployment
-and 25 have public source. Every claim in the catalogue comes from
+with no `live` renders no live button. A build with neither a live link nor
+public source renders an "Ask for a walkthrough" button instead, so every page
+ends in something a reader can do.
+
+**Recheck the links before sharing the site.** A `*.vercel.app` alias can be
+reassigned: Quire's old live link came to serve a stranger's app, and was
+removed. A repository can go private: Crescent Moon's did. Sanko's went the
+other way, and its entry now links `sanko-core`.
+
+### Screenshots
+
+`shots` are real captures of the running build, kept in `public/work/<slug>/`.
+They render at the top of the build's page. Three builds have them; adding one
+is a file and an entry in the build's `shots` array. Every claim in the catalogue comes from
 `foayenix/cv-site` (the twenty oldest entries) or from the repository itself
 (every later one).
 
@@ -105,10 +128,9 @@ Two rules that are easy to break by accident:
   App Store and index-recovery work is one of them, so a README on `main` can
   be months behind the code.
 - **A private build gets no `source`, and never a link to a nearby public
-  repository standing in for it.** Sanko's public repo holds the first Flask
-  MVP and not the agent the entry describes, so that entry links nothing and
-  says why in its `stackNote`. Football Frenzy's near-namesake public repo is a
-  different game.
+  repository standing in for it.** Sanko has several repositories; only
+  `sanko-core` is the agent the entry describes, so that is the one it links.
+  Football Frenzy's near-namesake public repo is a different game.
 
 Adding a build is one object in `data/projects.ts`; the index, the filters,
 the tag counts, the related-builds section, the static routes and the footer
@@ -121,8 +143,10 @@ app/
   page.tsx            the index: role, three flagships, then every build
   work/page.tsx       the same catalogue, filterable by kind
   work/[slug]/        one page per build (generateStaticParams)
-  profile/page.tsx    bio, the hiring route, the status key, and the three
-                      arguments the builds keep making
+  profile/page.tsx    bio, the hiring route, the three ways I work, the stack
+                      counted from the builds, and the status key
+  opengraph-image.tsx the share card; icon.svg, robots.ts and sitemap.ts
+                      sit beside it
   globals.css         tokens, both presses, and the component layer
 components/
   Catalogue.tsx       the index list and its inking panel

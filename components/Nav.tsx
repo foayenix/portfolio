@@ -7,9 +7,9 @@ import Mark from './Mark'
 import ThemeToggle from './ThemeToggle'
 
 const LINKS = [
-  { href: '/', label: 'Index' },
+  { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
-  { href: '/profile', label: 'Profile' },
+  { href: '/profile', label: 'About' },
 ]
 
 export default function Nav() {
