@@ -31,6 +31,17 @@ export default function Diagram({
   const frame = useRef<HTMLDivElement>(null)
   const [theme, setTheme] = useState<'dark' | 'light' | null>(null)
   const [near, setNear] = useState(false)
+  // The page inside is drawn 1000px wide and each one is a different height.
+  // A fixed aspect ratio left most of them with a third of the frame empty
+  // on a wide screen, so the frame takes its height from the page once that
+  // has loaded and holds the ratio only until then.
+  const [height, setHeight] = useState<number | null>(null)
+  const measure = (el: HTMLIFrameElement | null) => {
+    // The body, not the document: a document is never shorter than its
+    // frame, so measuring it could only ever make the frame grow.
+    const body = el?.contentDocument?.body
+    if (body && body.offsetHeight > 0) setHeight(body.offsetHeight)
+  }
 
   useEffect(() => {
     const read = (): 'dark' | 'light' => {
@@ -70,10 +81,10 @@ export default function Diagram({
   }, [])
 
   return (
-    <div ref={frame}>
+    <div ref={frame} className="max-w-[1034px]">
       <div
         className="relative w-full overflow-hidden border border-[var(--rule)]"
-        style={{ aspectRatio: '1000 / 860' }}
+        style={height ? { height } : { aspectRatio: '1000 / 860' }}
       >
         {near && theme ? (
           <iframe
@@ -81,6 +92,14 @@ export default function Diagram({
             src={`/diagrams/${name}.html?theme=${theme}`}
             title={alt}
             loading="lazy"
+            onLoad={(e) => {
+              const el = e.currentTarget
+              measure(el)
+              // The page sets its own webfont, which can reflow the caption
+              // after load, and the frame narrows with the window.
+              el.contentDocument?.fonts?.ready.then(() => measure(el))
+              el.contentWindow?.addEventListener('resize', () => measure(el))
+            }}
             scrolling="no"
             className="absolute inset-0 h-full w-full"
             style={{ border: 0 }}

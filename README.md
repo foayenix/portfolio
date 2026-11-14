@@ -15,7 +15,7 @@ listed a prototype and an experiment.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # 36 static pages into .next
+npm run build    # 53 static routes into .next
 npm start        # serve the production build
 ```
 
@@ -58,8 +58,8 @@ Edit these two files; never edit layout to change copy.
 
 | File | What it holds |
 |---|---|
-| `data/projects.ts` | All 49 builds: one-liner, signature detail, stack, tags, year, `status`, `featured`, `flagship`, an optional `caseStudy`, and optional `live` / `source` URLs. |
-| `data/site.ts` | Name, role, specialism, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
+| `data/projects.ts` | All 42 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, an optional `venture` state, `featured`, `flagship`, `shots`, an optional `caseStudy`, and optional `live` / `source` URLs. |
+| `data/site.ts` | Name, role, canonical URL, specialism, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
 | `data/ledger.ts` | Every repository on the account, each labelled `build`, `lineage`, `imported` or `empty`. A `build` row must name a slug that exists in `data/projects.ts`, and that is asserted at build time, so an entry cannot quietly fall out of the ledger. |
 
 ### The hero is computed, not written
@@ -116,6 +116,19 @@ of and where its boundaries are, which is quicker to answer with a picture
 than with the case study underneath it. `diagrams/README.md` has the
 conventions and the two faults the build now refuses to ship.
 
+### Origin is how the catalogue is sorted
+
+Every build has one of three: `own` (I had the problem), `client` (someone
+else's business asked for it) or `venture` (built to become a business). The
+homepage list, the first filter row on `/work` and the "Three ways I work"
+section on the profile all derive from it. A build tagged `Client` is `client`;
+which builds are ventures is mine to say and is not inferred.
+
+A venture may carry `venture.state`: `running`, `starting` or `closed`. It is
+set by hand and never read off a repository, so a venture I have not ruled on
+shows no state at all. `venture.note` is an optional line on what came of it,
+shown on the build's page.
+
 ### Status is the field that must not flatter
 
 Every build has one of five: `live`, `client`, `built`, `prototype`,
@@ -123,9 +136,8 @@ Every build has one of five: `live`, `client`, `built`, `prototype`,
 `data/projects.ts` and are printed in full on the profile page, so a label on a
 card always resolves to a definition a reader can find.
 
-`built` is the honest majority: finished, running, never released. Twenty-three
-builds sit there, and the way to move one out is to deploy it, not to reword
-it. Where a build is held up by something outside the code, `statusNote` says
+`built` is the honest majority: finished, running, never released. The way to
+move a build out of it is to deploy it, not to reword it. Where a build is held up by something outside the code, `statusNote` says
 what — a blocked pilot, a private repository, a site only the owner runs.
 
 ### `withheld` is the field that costs something
@@ -175,15 +187,28 @@ renders. No placeholder URL goes in these, for the same reason no build gets a
 one.
 
 **Links are only present where the URL was checked and returned 200.** A build
-with no `live` renders no live button; of the 30, four have a live deployment
-and 25 have public source. Every claim in the catalogue comes from
+with no `live` renders no live button, and the homepage counts both as it
+builds. A build with neither a live link nor public source renders an "Ask for
+a walkthrough" button, so every page ends in something a reader can do.
+
+**Check a source link without being signed in.** A private repository returns
+200 to its owner and 404 to everyone else. `ybs` and `CrMn` were both linked
+as public source while private, and both links are gone;
+`git ls-remote <url>` from a machine with no credentials is the test.
+
+`shots` are real captures of the running build, kept in `public/work/<slug>/`
+and shown at the top of the build's page. Every claim in the catalogue comes from
 `foayenix/cv-site` (the twenty oldest entries) or from the repository itself
 (every later one).
 
 Two rules that are easy to break by accident:
 
 - **Read the branch the work is on, not the default branch.** Several builds
-  keep their newest state on a `claude/*` branch that was never merged. Shelf's
+  keep their newest state on a `claude/*` branch that was never merged. This
+  repository was one of them in November 2026: the deployed site was thirteen
+  commits ahead of `main`, and a review started from `main` re-found problems
+  that had already been fixed. Compare the deployed pages with the checkout
+  before changing either. Shelf's
   App Store and index-recovery work is one of them, so a README on `main` can
   be months behind the code.
 - **A private build gets no `source`, and never a link to a nearby public
@@ -203,8 +228,11 @@ app/
   page.tsx            the index: role, three flagships, then every build
   work/page.tsx       the same catalogue, filterable by kind
   work/[slug]/        one page per build (generateStaticParams)
-  profile/page.tsx    bio, the hiring route, the status key, and the three
-                      arguments the builds keep making
+  ledger/page.tsx     every repository on the account, labelled
+  profile/page.tsx    bio, the hiring route, the three ways I work, the stack
+                      counted from the builds, and the status key
+  opengraph-image.tsx the share card; icon.svg, robots.ts and sitemap.ts
+                      sit beside it
   globals.css         tokens, both presses, and the component layer
 components/
   Catalogue.tsx       the index list and its inking panel

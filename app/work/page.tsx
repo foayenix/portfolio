@@ -4,7 +4,7 @@ import { PROJECTS } from '@/data/projects'
 
 export const metadata: Metadata = {
   title: 'Work',
-  description: `${PROJECTS.length} finished builds across web, mobile, AI, games, tooling and client work.`,
+  description: `${PROJECTS.length} builds across web, mobile, AI, games and tooling: built for myself, for clients, and as ventures.`,
 }
 
 export default function WorkPage() {
@@ -13,13 +13,13 @@ export default function WorkPage() {
       <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-14 md:px-10 md:pt-20">
         <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <h1 className="display text-[length:var(--text-h1)]">
-            The work,
+            All the work,
             <br />
-            sorted by kind.
+            two ways to sort it.
           </h1>
           <p className="max-w-[46ch] text-[length:var(--text-lede)] leading-[1.5] lg:pt-2">
-            Filter down to what you came for. Every entry names its stack and links
-            to the source where that source is public.
+            First by why it was built, then by what it is. Every entry names its stack
+            and links to the source where that source is public.
           </p>
         </div>
       </section>

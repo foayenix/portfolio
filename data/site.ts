@@ -13,6 +13,17 @@ export const SITE = {
   role: 'AI Engineer · Full-stack Developer',
   location: 'United Kingdom',
 
+  // The canonical address. Both this and foayenix.vercel.app serve the site;
+  // this is the one printed in metadata, the sitemap and the share card.
+  url: 'https://felixayeni.vercel.app',
+
+  // The search-result and share-card sentence. One line, role first.
+  description:
+    'AI engineer and full-stack developer in the UK. I build AI agents, local-first apps and the software a business runs on: for myself, for clients, and as ventures.',
+
+  // How I work, in one line, for the place the catalogue is introduced.
+  how: 'I build for myself first. The rest is work for clients, and ventures I started.',
+
   // What I do, before what I have made. One sentence, no adjectives.
   specialism:
     'I build inspectable AI systems, local-first applications and practical business software.',
@@ -20,10 +31,14 @@ export const SITE = {
   // The claim the rest of the site has to back up. Keep it literal.
   lede: 'I build software you can check. You can inspect the records, reproduce the results, and keep using the apps with the network off.',
 
+  // The person, before the software. The site used to describe the builds
+  // and never who made them or why. The paragraph about what the builds have
+  // in common is not here: the homepage makes that argument twelve times over
+  // and the profile makes it again below.
   bio: [
-    'I’m an AI engineer and full-stack developer. I work across web, iOS and Flutter, on agents, games and developer tooling.',
-    'Every build in the catalogue carries its own status, so you can tell what is deployed from what is finished but unreleased, and both from a prototype or an experiment. No entry claims usage or measured outcomes it cannot show you.',
-    'The same argument keeps showing up in the work. The training log has no streaks and no confetti, because a record you trust is worth more than one that flatters you. The backtester carries an explicit lookahead guard, so a strategy that peeked at tomorrow gets thrown out. The compliance engine leaves a regulation value blank until someone has verified it. The repository scanner keeps its explanation layer where it cannot reach the finding underneath. The evaluation set makes no model call until a practitioner has approved the cases. The gift list hides reservations from its owner in the database, one layer below the interface.',
+    'I’m an AI engineer and full-stack developer in the United Kingdom. I work across web, iOS and Flutter, on agents, games and developer tooling.',
+    'Most of what I build starts as a problem I have. I wanted a training log that would not nag me, a backtester for a trading bot that had gone live without one, and somewhere to keep the AI answers worth rereading. Nobody asked for those. I built them because I wanted them to exist.',
+    'I also build for clients, mostly small businesses that need to run their own site or stock without calling a developer. And I start ventures. Sanko is still going and Proper is just starting; others have closed, and each one says so. All three kinds are in the catalogue, labelled as what they are.',
   ],
 
   // The hiring route, said plainly rather than implied by a contact link.
@@ -43,4 +58,9 @@ export const SITE = {
   // missing one.
   cv: '',
   linkedin: '',
+}
+
+/** A mailto that opens with the build named, for the ones nobody can open. */
+export function walkthroughHref(buildName: string) {
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(`Walkthrough: ${buildName}`)}`
 }

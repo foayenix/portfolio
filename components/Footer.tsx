@@ -35,9 +35,10 @@ export default function Footer() {
             <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">Pages</h2>
             <ul className="mt-3 space-y-1.5">
               {[
-                { href: '/', label: 'Index' },
+                { href: '/', label: 'Home' },
                 { href: '/work', label: 'Work' },
-                { href: '/profile', label: 'Profile' },
+                { href: '/ledger', label: 'Ledger' },
+                { href: '/profile', label: 'About' },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-[var(--ink-2)] hover:text-[var(--flo-deep)]">

@@ -41,7 +41,7 @@ export const STATUS: Record<Status, { label: string; blurb: string }> = {
   built: {
     label: 'Built, not released',
     blurb:
-      'Finished and running, on a machine or a device. It has not been released: nobody else is using it, and where there is an address to open it leads to a sign-in rather than to the build.',
+      'Finished and running, on a machine or a device. Not publicly released: where there is an address to open, it leads to a sign-in.',
   },
   prototype: {
     label: 'Prototype',
@@ -51,6 +51,45 @@ export const STATUS: Record<Status, { label: string; blurb: string }> = {
     label: 'Experiment',
     blurb: 'Built to answer a question rather than to ship.',
   },
+}
+
+/**
+ * Why a build exists. This is how the catalogue is sorted, because it is the
+ * first thing a reader wants to know and the thing a status cannot say.
+ *
+ * `own`      I had the problem. Nobody asked for it.
+ * `client`   Someone else's business asked for it.
+ * `venture`  Built to become a business. `venture.state` says where it stands.
+ */
+export type Origin = 'own' | 'client' | 'venture'
+
+export const ORIGIN: Record<Origin, { label: string; short: string; blurb: string }> = {
+  own: {
+    label: 'Built for myself',
+    short: 'For myself',
+    blurb: 'I had the problem first. Nobody asked for these; I wanted them to exist.',
+  },
+  client: {
+    label: 'Client work',
+    short: 'For clients',
+    blurb: 'Built to someone else’s brief, to be handed over and run without me.',
+  },
+  venture: {
+    label: 'Ventures',
+    short: 'Ventures',
+    blurb: 'Built to become a business. Each one says whether it is still going, just starting or closed.',
+  },
+}
+
+export const ORIGIN_ORDER: Origin[] = ['own', 'client', 'venture']
+
+/** Where a venture stands today. Mine to say, so it is never inferred from a repository. */
+export type VentureState = 'running' | 'starting' | 'closed'
+
+export const VENTURE_STATE: Record<VentureState, string> = {
+  running: 'Still going',
+  starting: 'Just starting',
+  closed: 'Closed',
 }
 
 /**
@@ -118,6 +157,9 @@ export type Project = {
   name: string
   year: number
   status: Status
+  origin: Origin
+  /** Ventures only: where it stands, and one line on what came of it. Unset until I have said. */
+  venture?: { state: VentureState; note?: string }
   /** Why this build is not further along than its status says. */
   statusNote?: string
   /** Plain-language summary. One sentence, no selling. */
@@ -145,6 +187,8 @@ export const PROJECTS: Project[] = [
     name: 'Proper',
     year: 2026,
     status: 'live',
+    origin: 'venture',
+    venture: { state: 'starting' },
     flagship: 2,
     statusNote:
       'The hosted prototype is open and linked below. It is the GitHub-scanning build rather than the local one most of this page describes, and the source for either is private, so the determinism still has to be taken on a walkthrough.',
@@ -200,6 +244,8 @@ export const PROJECTS: Project[] = [
     name: 'Pact',
     year: 2026,
     status: 'prototype',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'A responsive prototype for turning the agreements people make in conversation into structured, living records: plain language through negotiation and signature to obligations, amendments and evidence.',
     signature:
@@ -229,6 +275,7 @@ export const PROJECTS: Project[] = [
     name: 'Quire',
     year: 2026,
     status: 'live',
+    origin: 'own',
     flagship: 1,
     featured: true,
     oneLiner:
@@ -284,6 +331,8 @@ export const PROJECTS: Project[] = [
     name: 'Sanko',
     year: 2026,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'running' },
     flagship: 3,
     statusNote:
       'The pilot is blocked on a Meta production number, so no practitioner is using it yet. A browser simulator runs the same agent loop, every tool call and its result shown beside the reply.',
@@ -342,9 +391,10 @@ export const PROJECTS: Project[] = [
     name: 'Yemkem Branch Stock and Sales',
     year: 2026,
     status: 'built',
+    origin: 'client',
     featured: true,
     statusNote:
-      'Phase 1 is built and the source is public. No branch is running on it: the WhatsApp receipt channel is waiting on Meta approval, and the seeded sign-ins are development-only and never deployed.',
+      'Phase 1 is built. The repository is private, so the checks below are run on a walkthrough. No branch is running on it: the WhatsApp receipt channel is waiting on Meta approval, and the seeded sign-ins are development-only and never deployed.',
     oneLiner:
       'A stock and sales system for a Nigerian herbal-medicine manufacturer and its branches, run from staff phones that keep working with no signal and that are never told what the books expect them to find.',
     signature:
@@ -390,13 +440,13 @@ export const PROJECTS: Project[] = [
       limits:
         'Phase 1. No branch is using it, and the seed data is for local development only. The WhatsApp receipt says queued rather than sent, because that channel is a later milestone waiting on Meta. A split payment is limited to cash plus one other method. Several decisions in DECISIONS.md are still marked as needing an answer.',
     },
-    source: 'https://github.com/foayenix/ybs',
   },
   {
     slug: 'pank',
     name: 'Pank',
     year: 2026,
     status: 'built',
+    origin: 'own',
     statusNote:
       'A single-owner application with no sign-up page and no public deployment, so there is nothing here to open. The source is private.',
     oneLiner:
@@ -451,6 +501,7 @@ export const PROJECTS: Project[] = [
     name: 'JÍBẸ́WÀ',
     year: 2026,
     status: 'built',
+    origin: 'own',
     statusNote:
       'The software runs, in a browser and on a Raspberry Pi 5. The device itself is at CAD-draft stage, so there is no hardware to hold. The repository is private.',
     oneLiner:
@@ -504,6 +555,7 @@ export const PROJECTS: Project[] = [
     name: 'Dansville Accessories',
     year: 2026,
     status: 'client',
+    origin: 'client',
     statusNote:
       'The shop is up on its own domain and linked below. Whether live payments are switched on is the owner’s Stripe account to answer and not something this page can check from outside.',
     oneLiner:
@@ -557,6 +609,7 @@ export const PROJECTS: Project[] = [
     name: 'tbot',
     year: 2026,
     status: 'built',
+    origin: 'own',
     featured: true,
     oneLiner:
       'A backtesting framework for an OANDA FX trading bot, built to replace a “vibes” always-in-market crossover bot that shipped live with no backtest behind it.',
@@ -585,6 +638,7 @@ export const PROJECTS: Project[] = [
     name: 'Football Frenzy',
     year: 2026,
     status: 'live',
+    origin: 'venture',
     statusNote:
       'Open and linked below. The source is private, so the re-simulation claim below is still a walkthrough rather than something you can read.',
     featured: true,
@@ -620,6 +674,7 @@ export const PROJECTS: Project[] = [
     name: 'Shelf',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A personal reading library for saved Claude responses: keep what is worth keeping and read it later like a book, entirely offline.',
     signature:
@@ -645,6 +700,7 @@ export const PROJECTS: Project[] = [
     name: 'Bob',
     year: 2026,
     status: 'experiment',
+    origin: 'client',
     statusNote:
       'Every phase is built, and every regulation value and measurement convention is still blank pending verification. Nothing here has been signed off by an architect, a structural engineer or a building-control officer.',
     oneLiner:
@@ -665,6 +721,13 @@ export const PROJECTS: Project[] = [
         { icon: 'blank', text: 'Leaves a number blank rather than guess it' },
       ],
     },
+    shots: [
+      {
+        src: '/work/bob/plans.jpg',
+        alt: 'Bob’s floor-plan page: a red banner saying the deployment is a demonstration only, above a generated ground-floor drawing of the worked example.',
+        caption: 'A generated ground-floor plan of the worked example, under the banner that says nothing in it has been verified.',
+      },
+    ],
     live: 'https://bob-mu-livid.vercel.app',
     source: 'https://github.com/foayenix/Bob',
   },
@@ -673,6 +736,7 @@ export const PROJECTS: Project[] = [
     name: 'SETT',
     year: 2026,
     status: 'live',
+    origin: 'own',
     oneLiner:
       'A calm, local-first record of everything you train. It keeps the log and leaves the coaching to you.',
     signature:
@@ -693,6 +757,13 @@ export const PROJECTS: Project[] = [
         { icon: 'offline', text: 'Works with the internet off' },
       ],
     },
+    shots: [
+      {
+        src: '/work/sett/record.jpg',
+        alt: 'The SETT logbook showing two training sessions, each led by its heaviest set in large numerals with the lifts listed underneath.',
+        caption: 'The logbook, filled from the sample record the app ships with.',
+      },
+    ],
     live: 'https://sett-swart.vercel.app',
     source: 'https://github.com/foayenix/sett',
   },
@@ -701,6 +772,7 @@ export const PROJECTS: Project[] = [
     name: 'The Deposit Ledger',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'An offline-first desktop application for logging daily research work and building a medicinal-plant materia medica corpus, in one SQLite file on one Mac.',
     signature:
@@ -727,6 +799,7 @@ export const PROJECTS: Project[] = [
     name: 'margin',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner: 'Time budgets, placed in advance, and a record of whether they happened.',
     signature:
       'Six targets across app, widgets, Live Activity, Dynamic Island and watch, with project.yml as the source of truth and the .xcodeproj generated from it. That keeps every target-membership decision reviewable: which files the widget can see, which the watch can, and where each App Group attaches. The engine’s test suite runs without a simulator.',
@@ -747,6 +820,7 @@ export const PROJECTS: Project[] = [
     name: 'Fathom',
     year: 2026,
     status: 'live',
+    origin: 'own',
     statusNote:
       'The hosted instance is open and linked below. It runs against Supabase and the Messages API with my own keys, so a reading you take from it is spending mine.',
     oneLiner:
@@ -775,8 +849,9 @@ export const PROJECTS: Project[] = [
     name: 'Crescent Moon',
     year: 2026,
     status: 'client',
+    origin: 'client',
     statusNote:
-      'The source is public and the site is open, so both halves of this entry can be checked. The deployment linked below is mine rather than the bar’s own.',
+      'The site is open at the link below; that deployment is mine rather than the bar’s own. The repository is private, so the admin side is shown on a walkthrough.',
     oneLiner:
       'A wine bar’s public site and the owner’s admin backend in a single application, replacing an old static site.',
     signature:
@@ -807,19 +882,20 @@ export const PROJECTS: Project[] = [
       decision:
         'The public site and the admin backend are one application reading one database, rather than a CMS sitting behind the site, which is why an edit appears without a redeploy. Self-hosting it on Coolify beside the bookings and the analytics keeps the running cost predictable and the data on infrastructure the owner controls. It costs the convenience of a managed platform, which is a real cost when the owner is not a developer.',
       verify: [
-        'Read the source: the admin routes, the session handling and the schema are all in it.',
-        'Change a What’s On row in the database and reload the homepage. No redeploy is involved.',
+        'Open the live site and read What’s On: it is rendered from the database on each request.',
+        'Ask for a walkthrough of the admin routes, the session handling and the schema.',
+        'In it, change a What’s On row and reload the homepage. No redeploy is involved.',
       ],
       limits:
-        'There is no deployment I can link here, so this page cannot show the site running. It is built for a single administrator: a second login, and a record of who changed what, would both be new work.',
+        'The repository is private, so the admin side is checked on a call and not from a link. It is built for a single administrator: a second login, and a record of who changed what, would both be new work.',
     },
-    source: 'https://github.com/foayenix/CrMn',
   },
   {
     slug: 'study-local',
     name: 'study.local',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A local-first learning app: paste text, a PDF or a video link and a local model turns it into a structured study plan.',
     signature:
@@ -845,6 +921,7 @@ export const PROJECTS: Project[] = [
     name: 'XBM',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A local, single-user tool that pulls your X bookmarks, enriches them, auto-tags them, and gives you a searchable web interface with a watch-later queue.',
     signature:
@@ -870,6 +947,7 @@ export const PROJECTS: Project[] = [
     name: 'TrueDay',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A manual lock-screen accountability and time-tracking app with gentle nudges and a widget for your current and next activity.',
     signature:
@@ -892,6 +970,8 @@ export const PROJECTS: Project[] = [
     name: 'Iris',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'Turn a photograph of your iris into AI art while exploring wellness insights drawn from traditional iridology.',
     signature:
@@ -917,6 +997,8 @@ export const PROJECTS: Project[] = [
     name: 'I AM',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'A timed “I am…” riddle game with leaderboards, user-generated content and a rewarded-ads economy.',
     signature:
@@ -942,6 +1024,7 @@ export const PROJECTS: Project[] = [
     name: 'Bishop',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'An AI inbox manager that connects to Gmail, cleans and sorts mail, and visualises where your inbox goes.',
     signature:
@@ -964,6 +1047,7 @@ export const PROJECTS: Project[] = [
     name: 'AI Engineering Commons',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner: 'A community knowledge hub for AI and ML engineering with reputation-based governance.',
     signature:
       'Five-tier weighted voting with role weights from 1 to 16, automatic promotion at reputation thresholds, and an approval gate that needs both a weighted score and reviewer sign-off before an article publishes. Articles are MDX with full version history, and citations between them build a knowledge graph.',
@@ -988,6 +1072,7 @@ export const PROJECTS: Project[] = [
     name: '30-Day Fast Journal',
     year: 2026,
     status: 'built',
+    origin: 'own',
     oneLiner: 'A minimal, offline-first daily check-in app for a 30-day fasting challenge.',
     signature:
       'A weighted momentum score across water, workout, study and reading, and a smart-prompt priority chain that changes the journal question depending on how the day went. Entirely local: no backend, no auth, no network call anywhere.',
@@ -1008,25 +1093,36 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'dansville-catering',
-    name: 'Dansville Catering',
+    name: 'Dansville Group',
     year: 2026,
     status: 'client',
+    origin: 'client',
     statusNote:
       'Deployed and open at the link below.',
     oneLiner:
-      'A one-page site for a family-run Nigerian and intercontinental caterer in Colchester.',
+      'The site for a family-run group of five businesses in Colchester: catering, events, shawarma, a mobile bar and handmade beads.',
     signature:
       'Static HTML with no framework, no build server and no dependency to rot: open index.html and it works. Self-hosted webfonts totalling 64 KB, a responsive image set generated from the original photographs by a small build script, and a vendored design system kept as tokens so the page layer never hard-codes a value.',
     stack: ['HTML', 'CSS', 'design tokens', 'Python build script'],
     tags: ['Web', 'Client'],
     story: {
-      forWho: 'a family-run caterer in Colchester',
+      forWho: 'a family-run group of businesses in Colchester',
       steps: [
-        { icon: 'globe', title: 'One page', text: 'A Nigerian and intercontinental caterer, on a single page.' },
+        { icon: 'globe', title: 'Five businesses, one site', text: 'Catering, events, shawarma, a mobile bar and handmade beads.' },
         { icon: 'bolt', title: 'Loads fast', text: 'Light fonts, and photos sized for every screen.' },
         { icon: 'shield', title: 'Nothing to go stale', text: 'Plain web pages: no framework or server to keep updated.' },
       ],
     },
+    shots: [
+      {
+        src: '/work/dansville-catering/home.jpg',
+        alt: 'The Dansville Group homepage: the headline “Five businesses, one family table” beside the group’s gold crest.',
+      },
+      {
+        src: '/work/dansville-catering/businesses.jpg',
+        alt: 'Five cards, one for each Dansville business, each with its own logo, strapline and a link to enquire.',
+      },
+    ],
     live: 'https://dv-1.vercel.app',
     source: 'https://github.com/foayenix/dv-1',
   },
@@ -1035,6 +1131,7 @@ export const PROJECTS: Project[] = [
     name: 'Arena Lounge',
     year: 2026,
     status: 'client',
+    origin: 'client',
     statusNote:
       'Built to be handed over and edited without a developer. There is no deployment of mine to link.',
     oneLiner: 'A restaurant site for Arena Lounge, built to be handed over and edited without a developer.',
@@ -1057,6 +1154,7 @@ export const PROJECTS: Project[] = [
     name: 'Plave',
     year: 2025,
     status: 'live',
+    origin: 'own',
     statusNote:
       'Open and linked below. The source is private, so the row-level security claim below has to be taken on the walkthrough rather than read.',
     oneLiner:
@@ -1089,6 +1187,8 @@ export const PROJECTS: Project[] = [
     name: 'HouseMate',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner: 'A household-management app that replaces WhatsApp chaos for shared houses.',
     signature:
       'Automated weekly bin-rota rotation with swaps and reminders, photo-based maintenance reporting with status tracking, property-scoped group chat, and visitor logging. Landlords and tenants each get their own flows, not one screen with parts hidden.',
@@ -1115,6 +1215,7 @@ export const PROJECTS: Project[] = [
     name: 'PAL',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner: 'A gym companion: photograph a machine and get instant guidance on how to use it.',
     signature:
       'The recognition service sits behind a clean interface so a mock can be swapped for a hosted model or on-device TFLite without touching the app. Fifteen equipment types, each with step-by-step form, target muscles, safety notes and the mistakes people commonly make.',
@@ -1135,6 +1236,7 @@ export const PROJECTS: Project[] = [
     name: 'EDO',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'An agent that tests a website like a real user before launch, then upgrades its SEO into readiness for AI search.',
     signature:
@@ -1157,6 +1259,7 @@ export const PROJECTS: Project[] = [
     name: 'USPACE',
     year: 2025,
     status: 'built',
+    origin: 'own',
     oneLiner:
       'A WhatsApp tool that rewrites the heated message you are about to send into calmer alternatives. It is a writing tool, not therapy.',
     signature:
@@ -1183,6 +1286,8 @@ export const PROJECTS: Project[] = [
     name: 'SANA',
     year: 2025,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'closed' },
     oneLiner:
       'A dual-sided wellness platform connecting people with credible complementary-medicine practitioners, and measuring whether the treatment worked.',
     signature:
@@ -1209,6 +1314,7 @@ export const PROJECTS: Project[] = [
     name: 'Cork Podcast Studio',
     year: 2026,
     status: 'prototype',
+    origin: 'client',
     statusNote:
       'A working, database-backed demonstration of the whole workflow, and explicitly not ready for real customers: the staff names, studio capacity, slot lengths and delivery targets are illustrative, and there is no customer or staff authorisation yet.',
     oneLiner:
@@ -1243,6 +1349,8 @@ export const PROJECTS: Project[] = [
     name: 'Sanko Funding Radar',
     year: 2026,
     status: 'built',
+    origin: 'venture',
+    venture: { state: 'running' },
     statusNote:
       'Password-protected, and deliberately so: it is one person’s funding pipeline. The sign-in page is linked below, and that is as far as the link goes.',
     oneLiner:
@@ -1276,6 +1384,7 @@ export const PROJECTS: Project[] = [
     name: 'Yemkem School of Herbal Medicine',
     year: 2026,
     status: 'client',
+    origin: 'client',
     statusNote:
       'The pages are deployed and linked below. Nothing is accredited and nobody is enrolled: this is the specification and the design, not a running institution.',
     oneLiner:
@@ -1306,10 +1415,12 @@ export const PROJECTS: Project[] = [
     name: 'sanko.africa',
     year: 2026,
     status: 'live',
+    origin: 'venture',
+    venture: { state: 'running' },
     oneLiner:
       'Sanko’s public case: what documenting African traditional medicine properly would be worth, argued to practitioners, research teams and funders without claiming any of it has happened yet.',
     signature:
-      'The centre of the page is a record that does not exist. One formulation, projected eight years forward: 1,043 treatment episodes, 82% reporting meaningful improvement, 12 days to improvement, 9 named practitioners. Directly under it, in the same panel, the line that makes the page worth reading — projected figures, not observed data, and documentation is not evidence of efficacy. The argument it leaves is the honest one: a record like that cannot be assembled retrospectively, so it exists only if someone started years earlier. Beside it sits the opposite scale, day one of that same record: a 34-second Yorùbá voice note, “ewe dongoyaro”, resolved to Azadirachta indica with the local name kept primary and the practitioner’s name on it. The plant-name count on the page is read from the live resolver rather than typed into the copy.',
+      'The centre of the page is a record that does not exist. One formulation, projected eight years forward: 1,043 treatment episodes, 82% reporting meaningful improvement, 12 days to improvement, 9 named practitioners. Directly under it, in the same panel, the line that makes the page worth reading: projected figures, not observed data, and documentation is not evidence of efficacy. The argument it leaves is the honest one: a record like that cannot be assembled retrospectively, so it exists only if someone started years earlier. Beside it sits the opposite scale, day one of that same record: a 34-second Yorùbá voice note, “ewe dongoyaro”, resolved to Azadirachta indica with the local name kept primary and the practitioner’s name on it. The plant-name count on the page is read from the live resolver rather than typed into the copy.',
     stack: ['HTML', 'CSS', 'JavaScript', 'schema.org'],
     stackNote:
       'No framework: one stylesheet, a config and an app script, plus a small script whose only job is to fetch the current plant-name count so the page cannot drift from the data. Organization and WebSite structured data, area served Nigeria and West Africa.',
@@ -1336,6 +1447,8 @@ export const PROJECTS: Project[] = [
     name: 'Sanko Vision Demo',
     year: 2026,
     status: 'prototype',
+    origin: 'venture',
+    venture: { state: 'running' },
     statusNote:
       'A clickable demonstration with fixture data. Nothing in it is wired to the real Sanko backend.',
     oneLiner:
@@ -1360,6 +1473,7 @@ export const PROJECTS: Project[] = [
     name: 'Artisan',
     year: 2026,
     status: 'prototype',
+    origin: 'own',
     oneLiner:
       'A clickable mobile prototype for a local trades marketplace, built as screens you can tap through rather than a description of them.',
     signature:
@@ -1384,6 +1498,7 @@ export const PROJECTS: Project[] = [
     name: 'The Nazarites',
     year: 2026,
     status: 'live',
+    origin: 'client',
     statusNote:
       'Open, and the sign-up form is not wired to anything. It validates an email and then sends it nowhere, so every address typed into it is lost. The first event is in October and the form is the only way the page offers to hear about it.',
     oneLiner:
@@ -1415,6 +1530,7 @@ export const PROJECTS: Project[] = [
     name: 'Desi Tailors',
     year: 2026,
     status: 'live',
+    origin: 'client',
     statusNote:
       'A single page for a Barking tailor, deployed and linked below. It is my deployment rather than the shop’s own domain.',
     oneLiner:
@@ -1438,6 +1554,7 @@ export const PROJECTS: Project[] = [
     name: 'This site',
     year: 2026,
     status: 'live',
+    origin: 'own',
     oneLiner:
       'The catalogue you are reading, and the ledger behind it: every repository on the account, labelled for what it actually is.',
     signature:
@@ -1486,6 +1603,35 @@ export const COUNTS = {
   source: PROJECTS.filter((p) => p.source).length,
   live: PROJECTS.filter((p) => p.live).length,
 }
+
+/**
+ * The catalogue split by why each build exists. Within a group: the case
+ * studies first, then the picks, then the rest in the order written above.
+ */
+export const BY_ORIGIN: Record<Origin, Project[]> = (() => {
+  const rank = (p: Project) => (p.flagship ? 0 : p.caseStudy ? 1 : p.featured ? 2 : 3)
+  const of = (o: Origin) =>
+    PROJECTS.filter((p) => p.origin === o)
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+      .map((x) => x.p)
+  return { own: of('own'), client: of('client'), venture: of('venture') }
+})()
+
+/**
+ * Stack names with the version numbers taken off, counted across builds, so
+ * the profile can say what I work in without a hand-kept skills list.
+ */
+export const STACK_COUNTS: { name: string; n: number }[] = (() => {
+  const counts = new Map<string, number>()
+  for (const p of PROJECTS) {
+    const seen = new Set(p.stack.map((s) => s.replace(/\s+v?\d+(\.\d+)*\+?$/, '').trim()))
+    for (const s of seen) counts.set(s, (counts.get(s) ?? 0) + 1)
+  }
+  return [...counts.entries()]
+    .map(([name, n]) => ({ name, n }))
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name))
+})()
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug)

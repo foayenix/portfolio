@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { SITE } from '@/data/site'
-import { COUNTS, FLAGSHIPS } from '@/data/projects'
+import { COUNTS, FLAGSHIPS, ORIGIN, VENTURE_STATE } from '@/data/projects'
 import { DECIDED, PORTRAIT, SURFACES, inWords } from '@/data/portrait'
 import Catalogue from '@/components/Catalogue'
 import StatusTag from '@/components/StatusTag'
@@ -21,7 +21,20 @@ export default function Home() {
       <section className="mx-auto max-w-[1440px] px-5 pb-12 pt-14 md:px-10 md:pb-16 md:pt-20">
         <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
-            <p className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">{SITE.role}</p>
+            {/* Role, place and availability: the three things a reader hiring
+                someone looks for before reading a sentence. */}
+            <p className="ui flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.8125rem] text-[var(--ink-2)]">
+              <span>{SITE.role}</span>
+              <span aria-hidden>·</span>
+              <span>{SITE.location}</span>
+              <span aria-hidden className="hidden sm:inline">
+                ·
+              </span>
+              <span className="flex w-full items-center gap-2 text-[var(--ink)] sm:w-auto">
+                <span aria-hidden className="h-[7px] w-[7px] bg-[var(--flo)]" />
+                Open to roles and client work
+              </span>
+            </p>
             {/* A full sentence rather than three words, so it is set a step
                 down from the site's largest display size. At --text-h1 it runs
                 to five lines and pushes the three builds below the fold, which
@@ -65,6 +78,20 @@ export default function Home() {
               >
                 What I&rsquo;m looking for
               </Link>
+              <a
+                href={SITE.github}
+                className="ui flex h-9 items-center border border-[var(--ink)] px-3.5 text-[0.8125rem] transition-colors hover:border-[var(--flo)] hover:text-[var(--flo-deep)]"
+              >
+                GitHub
+              </a>
+              {SITE.cv && (
+                <a
+                  href={SITE.cv}
+                  className="ui flex h-9 items-center border border-[var(--ink)] px-3.5 text-[0.8125rem] transition-colors hover:border-[var(--flo)] hover:text-[var(--flo-deep)]"
+                >
+                  CV
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -83,10 +110,17 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-px md:grid-cols-3">
+        <div className="mt-8 grid gap-x-px gap-y-10 md:grid-cols-3">
           {FLAGSHIPS.map((p) => (
-            <article key={p.slug} className="border-t-[3px] border-[var(--flo)] pt-5 md:pr-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <article
+              key={p.slug}
+              className="flex flex-col border-t-[3px] border-[var(--flo)] pt-5 md:pr-8"
+            >
+              <p className="ui text-[length:var(--text-micro)] text-[var(--flo-deep)]">
+                {ORIGIN[p.origin].label}
+                {p.venture?.state && ` · ${VENTURE_STATE[p.venture.state]}`}
+              </p>
+              <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                 <h3 className="display text-[1.5rem]">{p.name}</h3>
                 <StatusTag status={p.status} />
               </div>
@@ -104,12 +138,31 @@ export default function Home() {
                 {p.stack.length > 4 && ` / +${p.stack.length - 4}`}
               </p>
 
-              <Link
-                href={`/work/${p.slug}`}
-                className="ui mt-5 inline-flex h-9 items-center border border-[var(--ink)] px-3.5 text-[0.8125rem] transition-colors hover:border-[var(--flo-deep)] hover:bg-[var(--flo-deep)] hover:text-[var(--on-flo)]"
-              >
-                Read the case study
-              </Link>
+              {/* The proof is one click from the card, not two. */}
+              <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="ui inline-flex h-9 items-center border border-[var(--ink)] px-3.5 text-[0.8125rem] transition-colors hover:border-[var(--flo-deep)] hover:bg-[var(--flo-deep)] hover:text-[var(--on-flo)]"
+                >
+                  Read the case study
+                </Link>
+                {p.live && (
+                  <a
+                    href={p.live}
+                    className="ui inline-flex h-9 items-center border border-[var(--rule)] px-3.5 text-[0.8125rem] transition-colors hover:border-[var(--flo)] hover:text-[var(--flo-deep)]"
+                  >
+                    Open it
+                  </a>
+                )}
+                {p.source && (
+                  <a
+                    href={p.source}
+                    className="ui inline-flex h-9 items-center border border-[var(--rule)] px-3.5 text-[0.8125rem] transition-colors hover:border-[var(--flo)] hover:text-[var(--flo-deep)]"
+                  >
+                    Source
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>
@@ -172,10 +225,10 @@ export default function Home() {
       <section aria-labelledby="catalogue" className="mx-auto max-w-[1440px] px-5 pt-16 md:px-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <h2 id="catalogue" className="display text-[length:var(--text-h2)]">
-            Everything else, in one list.
+            Everything, by why I built it.
           </h2>
           <p className="max-w-[44ch] text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
-            Move down the list to read each one. Or{' '}
+            {SITE.how} Move down the list to read each one. Or{' '}
             <Link
               href="/work"
               className="text-[var(--ink)] underline decoration-[var(--flo)] decoration-2 underline-offset-4 hover:text-[var(--flo-deep)]"

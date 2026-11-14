@@ -7,10 +7,10 @@ import Mark from './Mark'
 import ThemeToggle from './ThemeToggle'
 
 const LINKS = [
-  { href: '/', label: 'Index' },
+  { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
   { href: '/ledger', label: 'Ledger' },
-  { href: '/profile', label: 'Profile' },
+  { href: '/profile', label: 'About' },
 ]
 
 export default function Nav() {
@@ -21,7 +21,7 @@ export default function Nav() {
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-5 md:px-10">
         <Link href="/" className="ui flex items-center gap-2.5 text-[0.9375rem] tracking-tight">
           <Mark />
-          <span className="font-semibold">{SITE.name}</span>
+          <span className="font-semibold min-[340px]:whitespace-nowrap">{SITE.name}</span>
         </Link>
 
         <nav className="flex items-center gap-1 sm:gap-2">
@@ -32,13 +32,17 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? 'page' : undefined}
-                className={`ui relative px-2.5 py-1 text-[0.8125rem] transition-colors sm:px-3 ${
+                className={`ui relative px-1.5 py-1 text-[0.8125rem] transition-colors min-[400px]:px-2.5 sm:px-3 ${
+                  // The wordmark already goes home, so on the narrowest phones
+                  // the link that repeats it is the one to give up.
+                  l.href === '/' ? 'hidden min-[380px]:block ' : ''
+                }${
                   active ? 'text-[var(--ink)]' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
                 }`}
               >
                 {l.label}
                 {active && (
-                  <span className="absolute inset-x-2.5 -bottom-px h-[2px] bg-[var(--flo)] sm:inset-x-3" />
+                  <span className="absolute inset-x-1.5 -bottom-px h-[2px] bg-[var(--flo)] min-[400px]:inset-x-2.5 sm:inset-x-3" />
                 )}
               </Link>
             )
