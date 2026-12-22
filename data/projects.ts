@@ -191,6 +191,12 @@ export type Project = {
   stackNote?: string
   site?: Site
   live?: string
+  /**
+   * For a live build that refuses to run inside another page: what to say above
+   * a link that opens it in its own tab. Check with
+   * `curl -I <live>` for X-Frame-Options or frame-ancestors.
+   */
+  ownTab?: string
   source?: string
 }
 
@@ -213,6 +219,7 @@ export const PROJECTS: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Node', 'Ollama'],
     tags: ['Web', 'Tool', 'AI', 'Local-first'],
     live: 'https://proper-nu.vercel.app',
+    ownTab: 'The real Proper, running live.',
     story: {
       forWho: 'anyone taking over someone else’s code',
       before: 'Code arrives faster than anyone can read it, and the quick answers come from an AI you cannot check.',
@@ -787,6 +794,7 @@ export const PROJECTS: Project[] = [
     stack: ['TypeScript', 'React 19', 'Drizzle', 'Neon', 'Stripe', 'Resend', 'Vercel'],
     tags: ['Web', 'Commerce', 'Client', 'PWA'],
     live: 'https://dansville.co.uk',
+    ownTab: 'This is the real shop, so treat any order there as real.',
     diagram: {
       name: 'dansville',
       alt: 'The shop prices a bag through a serverless checkout route and hands off to Stripe Checkout, which holds the card details. A paid session becomes an order in the Stripe webhook, once, however many times it is delivered. The owner installs the admin to a phone home screen and signs in with an eight-digit emailed code, because a link would open in Safari and leave the installed app signed out.',
@@ -1087,43 +1095,55 @@ export const PROJECTS: Project[] = [
     status: 'client',
     origin: 'client',
     statusNote:
-      'The site is open at the link below; that deployment is mine rather than the bar’s own. The repository is private, so the admin side is shown on a walkthrough.',
+      'The site is open at the link below, on my address rather than the bar’s own. The repository is private, so the owner and staff side is shown on a walkthrough.',
     oneLiner:
-      'A wine bar’s public site and the owner’s admin backend in a single application, replacing an old static site.',
+      'A wine bar’s website, its owner’s admin and a phone app for its staff, in one application. It replaced an old static site.',
     signature:
-      'The homepage’s What’s On renders live from the database, so the owner’s edits appear without a redeploy and without a developer. Self-hostable on Coolify alongside self-hosted bookings and analytics, with a single bcrypt login and signed-cookie sessions, and no third-party auth dependency.',
-    stack: ['Next.js 15', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL'],
-    tags: ['Web', 'Client'],
+      'What’s On and the poster wall are read from the database, so the owner’s edits appear without a redeploy and without a developer. Guests ask for a table on the site and the bar calls to confirm. Staff open their rota with a private link and a PIN.',
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Web Push'],
+    tags: ['Web', 'Client', 'PWA'],
     live: 'https://crescentmoonbar.vercel.app',
+    ownTab: 'This is the bar’s real site. Look around, but only ask for a table if you want one.',
+    shots: [
+      {
+        src: '/worlds/moon-wall.webp',
+        alt: 'Three posters side by side: guided wine tasting, live music and themed nights, and slow dating socials.',
+        caption: 'Three prints from the poster wall.',
+        w: 1600,
+        h: 860,
+      },
+    ],
     story: {
-      forWho: 'a wine bar and its owner',
+      forWho: 'a wine bar, its owner and its staff',
       before: 'Every change to What’s On needed a developer and a redeploy.',
-      after: 'The owner edits it, and the website updates straight away.',
+      after: 'The owner changes it from a phone, and the website updates straight away.',
       steps: [
-        { icon: 'lock', title: 'The owner logs in', text: 'One private login.' },
-        { icon: 'pen', title: 'Edit What’s On', text: 'Change the listings in the admin.' },
-        { icon: 'globe', title: 'It is live', text: 'The homepage shows it at once. No developer involved.' },
+        { icon: 'pen', title: 'Put up a poster', text: 'The owner adds an event or a poster and it is on the site.' },
+        { icon: 'calendar', title: 'Take a table', text: 'A guest asks for a time. The bar holds the space and calls to confirm.' },
+        { icon: 'users', title: 'Swap a shift', text: 'Two people agree it, then the owner approves it.' },
+        { icon: 'check', title: 'Close the bar', text: 'Staff tick off the closing list and flag what is running low.' },
       ],
       promises: [
-        { icon: 'shield', text: 'Runs on servers the owner controls' },
+        { icon: 'shield', text: 'Guest details stay off the lock screen' },
+        { icon: 'offline', text: 'Visits are counted without cookies' },
       ],
     },
     caseStudy: {
       problem:
-        'A wine bar had a static site, so every change to What’s On needed a developer and a redeploy. The owner needed to be able to change it without either.',
+        'A wine bar had a static site, so every change to What’s On needed a developer and a redeploy. And a static site can do nothing about tables, the rota or what is running low.',
       role:
-        'Solo build: the public site, the owner’s admin backend, the schema, the authentication, and the self-hosted deployment.',
+        'Solo build: the public site and its poster wall, table requests, the owner’s admin, the staff app, the schema, the sign-in and the phone alerts.',
       hard:
-        'Authentication for exactly one person. A wine bar owner does not need a third-party identity provider, a cross-device reset flow, or a dependency that can change its pricing. It is a single bcrypt login and a signed-cookie session: a small amount of code to get exactly right instead of a large amount to configure and keep paying for.',
+        'Swapping a shift. Both people stay on their own shifts until the owner approves, and the checks for clashes, times and days off run again inside the transaction that moves them. If either shift changed in the meantime, the swap has to be agreed afresh.',
       decision:
-        'The public site and the admin backend are one application reading one database, rather than a CMS sitting behind the site, which is why an edit appears without a redeploy. Self-hosting it on Coolify beside the bookings and the analytics keeps the running cost predictable and the data on infrastructure the owner controls. It costs the convenience of a managed platform, which is a real cost when the owner is not a developer.',
+        'The site, the admin and the staff app are one application reading one database. Bookings began in a separate scheduling tool and moved in later, because a table that lives in someone else’s system cannot be shown to staff or counted against the room. It means the rules that stop the bar being overbooked are now mine to get right.',
       verify: [
-        'Open the live site and read What’s On: it is rendered from the database on each request.',
-        'Ask for a walkthrough of the admin routes, the session handling and the schema.',
-        'In it, change a What’s On row and reload the homepage. No redeploy is involved.',
+        'Open the live site and read What’s On and the poster wall. Both come from the database.',
+        'Ask for a walkthrough of the admin, the staff app and the schema.',
+        'In it, change a What’s On entry and reload the homepage. No redeploy is involved.',
       ],
       limits:
-        'The repository is private, so the admin side is checked on a call and not from a link. It is built for a single administrator: a second login, and a record of who changed what, would both be new work.',
+        'The repository is private, so the owner and staff side is checked on a call and not from a link. A guest sees a confirmation on screen but is not sent an email. The menu and its prices still live in the code, so changing a price still needs me.',
     },
   },
   {

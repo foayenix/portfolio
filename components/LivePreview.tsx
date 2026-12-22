@@ -9,9 +9,18 @@ type Device = 'desktop' | 'phone'
  * The live build, inside the page, in a browser frame. Nothing loads until the
  * visitor asks for it: a page view never runs someone else's app, and a slow
  * app never slows this page. The new-tab link is always there, because a site
- * can refuse to be framed and a frame is never the whole experience.
+ * can refuse to be framed and a frame is never the whole experience. One that
+ * does refuse has `ownTab`, and only ever opens there.
  */
-export default function LivePreview({ name, url }: { name: string; url: string }) {
+export default function LivePreview({
+  name,
+  url,
+  ownTab,
+}: {
+  name: string
+  url: string
+  ownTab?: string
+}) {
   const [loaded, setLoaded] = useState(false)
   const [device, setDevice] = useState<Device>('desktop')
   const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
@@ -25,13 +34,17 @@ export default function LivePreview({ name, url }: { name: string; url: string }
               Try it
             </h2>
             <p className="mt-2 text-[1.0625rem] text-[var(--ink-2)]">
-              The real {name}, running live. Click around: nothing here is a mock-up.
+              {ownTab ?? `The real ${name}, running live. Click around: nothing here is a mock-up.`}
             </p>
           </div>
 
           {/* A phone frame needs room beside it to mean anything, so the
               switch only appears where there is room. */}
-          <div role="group" aria-label="Preview size" className="ui hidden gap-1 md:flex">
+          <div
+            role="group"
+            aria-label="Preview size"
+            className={`ui hidden gap-1 ${ownTab ? '' : 'md:flex'}`}
+          >
             {(['desktop', 'phone'] as const).map((d) => (
               <button
                 key={d}
@@ -102,22 +115,24 @@ export default function LivePreview({ name, url }: { name: string; url: string }
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center md:hidden"
+                  className={`group flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center ${ownTab ? '' : 'md:hidden'}`}
                 >
                   <Poster name={name} verb="Open" note="It opens in a new tab." />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => setLoaded(true)}
-                  className="group hidden h-full w-full flex-col items-center justify-center gap-4 px-6 text-center md:flex"
-                >
-                  <Poster
-                    name={name}
-                    verb="Load"
-                    suffix=" here"
-                    note="It runs inside this page. For the full experience, open it in a new tab."
-                  />
-                </button>
+                {!ownTab && (
+                  <button
+                    type="button"
+                    onClick={() => setLoaded(true)}
+                    className="group hidden h-full w-full flex-col items-center justify-center gap-4 px-6 text-center md:flex"
+                  >
+                    <Poster
+                      name={name}
+                      verb="Load"
+                      suffix=" here"
+                      note="It runs inside this page. For the full experience, open it in a new tab."
+                    />
+                  </button>
+                )}
               </>
             )}
           </div>

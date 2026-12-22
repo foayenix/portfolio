@@ -109,7 +109,7 @@ export const SHELVES: Shelf[] = [
     id: 'places',
     name: 'Shops, venues and communities',
     items: [
-      ['crescent-moon', 'A wine bar’s site and its owner’s admin'],
+      ['crescent-moon', 'A wine bar’s site, and the app behind it'],
       ['dansville-accessories', 'A bracelet shop its owner runs from a phone'],
       ['dansville-catering', 'One family, five businesses, in Colchester'],
       ['arena-lounge', 'A restaurant site its owner can edit'],

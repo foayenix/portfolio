@@ -32,10 +32,17 @@ const STOPS = [
   { id: 'left-running', name: 'Left Running' },
   { id: 'proper', name: 'Proper' },
   { id: 'football-frenzy', name: 'Football Frenzy' },
-  { id: 'dansville-accessories', name: 'Dansville' },
+  { id: 'crescent-moon', name: 'Crescent Moon' },
   { id: 'tesi', name: 'Tesi' },
   { id: 'meanwhile', name: 'Meanwhile' },
   { id: 'more', name: `${REST.length} more` },
+]
+
+// Three prints from the bar's own poster wall.
+const POSTERS = [
+  ['wine', 'Poster: guided wine tasting. Six pours, one theme.'],
+  ['music', 'Poster: live music and themed nights.'],
+  ['dating', 'Poster: slow dating socials.'],
 ]
 
 function World({
@@ -287,28 +294,33 @@ export default function Home() {
         </div>
       </World>
 
-      <World
-        id="dansville-accessories"
-        label="Dansville Accessories"
-        className={s.beads}
-      >
-        <img
-          className={s.ring}
-          src="/worlds/bracelet.webp"
-          alt="A bracelet of polished black beads with two amber ones, laid in a ring around the dial."
-          decoding="async"
-          fetchPriority="low"
-        />
+      <World id="crescent-moon" label="Crescent Moon" className={s.moon}>
+        <span className={s.crescent} aria-hidden="true" />
         <div className={s.copy}>
-          <h2 className={s.big}>A shop run from a phone</h2>
+          <h2 className={s.big}>
+            <span>Crescent</span> <span>Moon</span>
+          </h2>
           <p className={s.text}>
-            Dansville sells beaded bracelets. The owner photographs one, sets the price, and it’s in
-            the shop about thirty seconds later. No developer.
+            A wine bar’s website, and the app behind it. The owner puts up a poster from a phone and
+            it’s on the site at once. Guests ask for a table, and staff swap their shifts.
           </p>
           <p className={s.links}>
-            <a href="https://dansville.co.uk">Visit the shop</a>
-            <Link href="/work/dansville-accessories">How it works</Link>
+            <a href="https://crescentmoonbar.vercel.app">Visit the bar’s site</a>
+            <Link href="/work/crescent-moon">How it works</Link>
           </p>
+        </div>
+        <div className={s.wall}>
+          {POSTERS.map(([file, alt]) => (
+            <img
+              key={file}
+              src={`/worlds/moon-${file}.webp`}
+              alt={alt}
+              width={540}
+              height={720}
+              decoding="async"
+              fetchPriority="low"
+            />
+          ))}
         </div>
       </World>
 

@@ -27,7 +27,7 @@ export const WORLDS: World[] = [
   { slug: 'left-running', ground: '#b34700', ink: '#ffffff' },
   { slug: 'proper', ground: '#ffffff', ink: '#0b0b0b', dot: '#0b0b0b' },
   { slug: 'football-frenzy', ground: '#050a10', ink: '#cdff4f', dot: '#8ccc00' },
-  { slug: 'dansville-accessories', ground: '#f4b9c0', ink: '#3b0d18', dot: '#e58a96' },
+  { slug: 'crescent-moon', ground: '#4a0f1e', ink: '#fff6de' },
   { slug: 'tesi', ground: '#17513b', ink: '#ffffff' },
   { slug: 'meanwhile', ground: '#bd1b0a', ink: '#ffffff' },
 ]

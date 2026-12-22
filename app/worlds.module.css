@@ -428,37 +428,74 @@
   max-width: 31ch;
 }
 
-/* ── Dansville ────────────────────────────────────────────────────────────── */
+/* ── Crescent Moon ────────────────────────────────────────────────────────── */
 
-.beads {
-  background: #f4b9c0;
-  color: #3b0d18;
+/* The dial sits in the dark part of the moon. The lit part is a disc the same
+   size, slid out from behind it, so the moon waxes as the world opens. */
+.moon {
+  background: #4a0f1e;
+  color: #fff6de;
+  --r: calc(var(--d) * 1.36);
+  --x: calc(var(--r) * 0.5 * var(--open));
+  --y: calc(var(--r) * 0.2 * var(--open));
 }
 
-/* Laid out so the middle of the bracelet is the middle of the dial. */
-.beads .ring {
+.crescent {
   position: absolute;
-  max-width: none;
-  width: calc(var(--d) * 4.52);
-  left: calc(100% - var(--dx) - var(--d) * 2.315);
-  top: calc(100% - var(--dy) - var(--d) * 2.2);
-  transform: rotate(calc((var(--open) - 1) * 70deg));
-  transform-origin: 51.2% 58.9%;
+  left: calc(100% - var(--dx) - var(--r) - var(--x));
+  top: calc(100% - var(--dy) - var(--r) + var(--y));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  background: #fff6de;
+  mask-image: radial-gradient(
+    circle at calc(50% + var(--x)) calc(50% - var(--y)),
+    transparent calc(var(--r) - 0.5px),
+    #000 calc(var(--r) + 0.5px)
+  );
 }
 
-.beads .copy {
+.moon .copy {
   left: var(--pad);
   top: 14cqh;
-  width: 56cqw;
-  gap: 28px;
+  width: 42cqw;
+  gap: 26px;
 }
 
-.beads h2 {
-  font-size: clamp(60px, min(9.6cqw, 17cqh), 170px);
+.moon h2 {
+  font-size: clamp(56px, min(8.6cqw, 17cqh), 160px);
 }
 
-.beads .text {
-  max-width: 38ch;
+.moon h2 span {
+  display: block;
+}
+
+.moon .text {
+  max-width: 36ch;
+}
+
+/* The poster wall. As big as the room above the moon allows. */
+.wall {
+  --top: 84px;
+  position: absolute;
+  top: var(--top);
+  right: var(--pad);
+  display: flex;
+  gap: clamp(10px, 1.4cqw, 24px);
+}
+
+.wall img {
+  width: min(15cqw, (100cqh - var(--top) - var(--dy) - var(--r) * 0.86) * 0.75);
+  height: auto;
+  transform: translateY(calc((1 - var(--open)) * var(--drop, -30cqh)));
+}
+
+.wall img:nth-child(2) {
+  --drop: -60cqh;
+}
+
+.wall img:nth-child(3) {
+  --drop: -90cqh;
 }
 
 /* ── Tesi ─────────────────────────────────────────────────────────────────── */
@@ -805,8 +842,23 @@
     font-size: clamp(40px, 12.4cqw, 108px);
   }
 
-  .beads h2 {
-    font-size: clamp(46px, 14cqw, 124px);
+  .moon h2 {
+    font-size: clamp(42px, 14cqw, 124px);
+  }
+
+  .wall {
+    position: static;
+    flex: 0 1 auto;
+    min-height: 0;
+    margin-top: 16px;
+  }
+
+  /* Short of room, the posters get smaller. They never stretch. */
+  .wall img {
+    width: calc((100% - 20px) / 3);
+    max-height: 100%;
+    object-fit: contain;
+    object-position: 0 0;
   }
 
   .tesi h2 {
@@ -852,6 +904,15 @@
   .sanko .columns {
     gap: 12px;
   }
+
+  /* On one line, which leaves the posters their full size. */
+  .moon h2 {
+    font-size: 12.6cqw;
+  }
+
+  .moon h2 span {
+    display: inline;
+  }
 }
 
 /* A small window that is no taller than it is wide. There is room beside the
@@ -873,6 +934,23 @@
   .quire .shot,
   .uspass .shot {
     overflow: hidden;
+  }
+
+  .moon h2 {
+    font-size: 12.6cqw;
+  }
+
+  .moon h2 span {
+    display: inline;
+  }
+
+  .moon .text {
+    max-width: none;
+  }
+
+  /* Beside the moon, not behind it. */
+  .wall {
+    width: calc(100cqw - var(--pad) * 2 - var(--dx) - var(--r) * 1.5);
   }
 }
 
@@ -1039,8 +1117,12 @@
     width: 68cqw;
   }
 
-  .beads h2 {
-    font-size: min(7.6cqw, 16cqh);
+  .moon h2 {
+    font-size: min(7cqw, 16cqh);
+  }
+
+  .wall {
+    --top: 52px;
   }
 
   .tesi .copy {

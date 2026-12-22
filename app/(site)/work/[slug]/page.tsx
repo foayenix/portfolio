@@ -159,7 +159,7 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      {p.live && <LivePreview name={p.name} url={p.live} />}
+      {p.live && <LivePreview name={p.name} url={p.live} ownTab={p.ownTab} />}
       {p.story && <StoryVisual name={p.name} story={p.story} />}
 
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">

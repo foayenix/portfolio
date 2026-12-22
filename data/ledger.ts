@@ -65,7 +65,7 @@ export const LEDGER: LedgerRow[] = [
   { repo: 'pank', kind: 'build', slug: 'pank', private: true, note: 'The private money plan.' },
   { repo: 'ybs', kind: 'build', slug: 'ybs', note: 'Yemkem branch stock and sales, phase 1.' },
   { repo: 'jibewa', kind: 'build', slug: 'jibewa', private: true, note: 'JÍBẸ́WÀ clock software, with the CAD drafts and project archive beside it.' },
-  { repo: 'CrMn', kind: 'build', slug: 'crescent-moon', private: true, note: 'The wine bar’s site and the owner’s admin backend.' },
+  { repo: 'CrMn', kind: 'build', slug: 'crescent-moon', private: true, note: 'The wine bar’s site, the owner’s admin and the staff app.' },
   { repo: 'plave', kind: 'build', slug: 'plave', private: true, note: 'Private client build.' },
   { repo: 'dansville-accessories', kind: 'build', slug: 'dansville-accessories', private: true, note: 'The bracelet shop and its phone-installable admin.' },
   { repo: 'icareer', kind: 'imported', note: 'A single commit: “Import career-ops v1.35.0 from upstream”. It is santifer’s open-source job-search agent, imported to read. The README is still his, down to the byline. Not a build of mine.' },
