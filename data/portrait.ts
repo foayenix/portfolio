@@ -20,8 +20,8 @@ import { PROJECTS } from './projects'
  * These are not themes read into the work after the fact. Each is a concrete
  * mechanism described in that entry's `signature`: a guard, a predicate, a
  * blank left blank, a button not built. They are listed because the same
- * decision recurring across twelve unrelated builds (a training log, a
- * backtester, a stock system, a bedside clock) is a fact about how somebody
+ * decision recurring across twelve different builds (a backtester, a
+ * gift list, a shop, a bedside clock) is a fact about how somebody
  * works. A job title is not.
  */
 export type Decision = {
@@ -32,9 +32,9 @@ export type Decision = {
 }
 
 export const DECISIONS: Decision[] = [
-  { slug: 'sett', decision: 'A training log with no streaks, no badges and no confetti.' },
+  { slug: 'left-running', decision: 'A Mac app that shows what is still running, and never says a thing is safe to stop.' },
   { slug: 'tbot', decision: 'A backtester with an explicit lookahead guard, so a strategy that peeked at tomorrow is thrown out.' },
-  { slug: 'ybs', decision: 'A stock system whose phones are never sent the figure a count would otherwise be made to agree with.' },
+  { slug: 'investment-os', decision: 'A trading lab where every strategy has to beat plain weekly buying, on the same days and at the same fees.' },
   { slug: 'pank', decision: 'A money plan in which no model produces any amount and no model produces any date.' },
   { slug: 'proper', decision: 'A repository scanner whose explanation layer is fenced off from the findings underneath it.' },
   { slug: 'sanko', decision: 'An evaluation set that makes no model call until a practitioner has approved a hundred cases.' },
@@ -87,10 +87,10 @@ const BUILT_WITH: { label: string; entries: string[] }[] = [
       'HTML', 'standalone HTML',
     ],
   },
-  { label: 'iOS', entries: ['Swift', 'SwiftUI', 'iOS 17+', 'WidgetKit', 'watchOS', 'XcodeGen', 'Share Extension', 'Screen Time'] },
+  { label: 'iOS', entries: ['Swift', 'SwiftUI', 'iOS 17+', 'XcodeGen', 'Share Extension'] },
   { label: 'Flutter', entries: ['Flutter', 'Riverpod', 'Drift', 'go_router', 'home_widget', 'Hive'] },
   { label: 'Python', entries: ['Python', 'Python 3.12', 'FastAPI', 'SQLAlchemy', 'vectorised backtester'] },
-  { label: 'Graphics and GPU', entries: ['WebGL2', 'HTML Canvas', 'Canvas 2D', 'TFLite', 'Stability AI'] },
+  { label: 'Graphics and GPU', entries: ['WebGL2', 'HTML Canvas', 'Canvas 2D', 'Stability AI'] },
   { label: 'Desktop', entries: ['Tauri 2', 'Rust', 'rusqlite', 'SwiftUI on macOS', 'Swift shell for macOS'] },
   { label: 'WhatsApp', entries: ['WhatsApp Cloud API'] },
   { label: 'Hardware', entries: ['Raspberry Pi 5', 'CAD'] },

@@ -1,24 +1,24 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { LEDGER, LEDGER_COUNTS, LEDGER_KINDS, LEDGER_ORDER } from '@/data/ledger'
+import { LEDGER, LEDGER_COUNTS, LEDGER_KINDS, LEDGER_ORDER, LEFT_OFF } from '@/data/ledger'
 import { inWords } from '@/data/portrait'
 import { COUNTS, getProject } from '@/data/projects'
 import StatusTag from '@/components/StatusTag'
 
 export const metadata: Metadata = {
   title: 'Ledger',
-  description: `All ${LEDGER_COUNTS.repos} repositories on the account, read on 21 October 2026 and labelled for what each one actually is.`,
+  description: `${LEDGER_COUNTS.repos} repositories, read on 21 October 2026 and labelled for what each one is.`,
 }
 
 /** Begun after the account was read. Empty this when the ledger is read again. */
 const SINCE = ['uspass', 'left-running', 'meanwhile', 'tesi', 'tower']
 
 /**
- * The whole account, not the good half.
+ * What sits behind the catalogue, not only the good half.
  *
  * The catalogue is a selection, and a selection can flatter by omission. This
- * page is the defence against that: every repository, in one table, with the
- * empty ones and the imports named as such. It is deliberately plainer than
+ * page is the defence against that: the repositories in one table, with the
+ * empty ones and the imports named as such, and a count of any left off. It is deliberately plainer than
  * the catalogue: a register, read down a column, with no card and no image.
  */
 export default function LedgerPage() {
@@ -27,18 +27,19 @@ export default function LedgerPage() {
       <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-14 md:px-10 md:pt-20">
         <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <h1 className="display text-[length:var(--text-h1)]">
-            Every repository,
+            The repositories,
             <br />
             including the empty ones.
           </h1>
 
           <div className="lg:pt-2">
             <p className="text-[length:var(--text-lede)] leading-[1.5]">
-              All {LEDGER_COUNTS.repos} repositories on the account, read on 21 October 2026.
+              {LEDGER_COUNTS.repos} repositories, read on 21 October 2026.
             </p>
             <p className="mt-4 max-w-[48ch] leading-[1.6] text-[var(--ink-2)]">
-              The catalogue shows {COUNTS.builds} builds. This shows everything behind it, so
-              you can see what was left out and why. {LEDGER_COUNTS.empty} repositories hold
+              The catalogue shows {COUNTS.builds} builds. This shows the repositories
+              behind it. I’ve taken {inWords(LEFT_OFF)} off, with the builds they held.{' '}
+              {LEDGER_COUNTS.empty} repositories hold
               no files. {LEDGER_COUNTS.imported} hold code I did not write. The rest are
               either a build or an earlier run at one, and nothing is counted twice.
             </p>

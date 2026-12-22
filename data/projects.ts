@@ -272,6 +272,15 @@ export const PROJECTS: Project[] = [
       'The Agreement Spine runs through every screen, from Draft to Review, Signed, Active and Complete, so the state of an agreement is legible without reading a document. A counterparty change arrives as an explicit, attributable diff. An amendment is added while the signed version stays as it was. Agreement Check raises completeness and clarity warnings, and stops short of implying legal validity. A counterparty reviews, negotiates and signs from a private link with nothing installed.',
     stack: ['Next.js 16', 'React 19', 'TypeScript'],
     tags: ['Web'],
+    shots: [
+      {
+        src: '/work/pact/screen.webp',
+        w: 1600,
+        h: 1000,
+        alt: 'Pact’s home page: three things that need attention, £8,200 due in, £3,400 owed, and a list of agreements.',
+        caption: 'The prototype, with made-up people and sums.',
+      },
+    ],
     diagram: {
       name: 'pact',
       alt: 'An author writes an agreement in plain words and a counterparty reviews, negotiates and signs it from a private link with nothing installed. The agreement moves through draft, review, signed, active and complete, and every change in review arrives as a diff with a name on it. Agreement Check flags what is missing without claiming validity, and an amendment is a new version alongside the signed one rather than an edit of it.',
@@ -413,62 +422,12 @@ export const PROJECTS: Project[] = [
       name: 'sanko',
       alt: 'A message arrives from the WhatsApp Cloud API or from a browser simulator running the same agent loop. Intake turns text, a voice note or a photograph into the same content blocks. A tool-calling loop with twenty-two tools runs over them, and every executor resolves records by short code scoped to the calling practitioner, so an invented code returns not found.',
     },
+    site: {
+      url: 'https://sanko.africa',
+      label: 'Visit sanko.africa',
+      note: 'Sanko’s own site, with a demo of the record it keeps.',
+    },
     source: 'https://github.com/foayenix/sanko-core',
-  },
-  {
-    slug: 'ybs',
-    name: 'Yemkem Branch Stock and Sales',
-    year: 2026,
-    status: 'built',
-    origin: 'client',
-    featured: true,
-    statusNote:
-      'Phase 1 is built. The repository is private, so the checks below are run on a walkthrough. No branch is running on it: the WhatsApp receipt channel is waiting on Meta approval, and the seeded sign-ins are development-only and never deployed.',
-    oneLiner:
-      'A stock and sales system for a Nigerian herbal-medicine manufacturer and its branches, run from staff phones that keep working with no signal and that are never told what the books expect them to find.',
-    signature:
-      'Blind counting is enforced by the architecture, not by policy. A branch or store phone is never sent stock-on-hand or an expected cash figure, so somebody counting a till or a shelf has nothing to reconcile towards and a count cannot be quietly made to agree. Differences are computed on the server only after the declaration is locked; offline, the phone says the differences will appear when the count reaches the office rather than showing a number it should not have. The ledger is append-only and SQL enforces it, so a correction is a new signed row carrying a reason and an approver and never an edit over the top of the old one. Eighteen migrations carry the schema, the rules, row-level read access and the sync handlers. SQL is the authority; the TypeScript copy in packages/domain exists only so a phone can preview a rule offline, and both are tested against the same vectors. Record references are composed per phone, so S-OJT1-0143 cannot collide with a reference another phone invented while both were offline, and the sync flags the clock offset it measured and any impossible ordering instead of trusting the handset’s own clock.',
-    stack: ['TypeScript', 'Supabase', 'PostgreSQL', 'PWA', 'Playwright', 'Cloudflare Workers'],
-    stackNote:
-      'A wrangler.jsonc is committed, serving the built app as static assets from Cloudflare with single-page fallback, so the hosting decision is made and reviewable rather than pending.',
-    diagram: {
-      name: 'ybs',
-      alt: 'A Cloudflare Worker serves the app to a phone that works with no signal; the phone carries a TypeScript copy of the rules used only for offline previews. The phone signs in through a Supabase edge function, pushes locked declarations into an append-only ledger, and the rules in SQL compute the differences. Row-level read access decides what returns to the phone, and it never returns stock on hand.',
-    },
-    tags: ['Web', 'PWA', 'Tool', 'Client', 'Local-first'],
-    story: {
-      forWho: 'a manufacturer and its shop branches',
-      before: 'Stock and takings kept on paper, and a count that can be made to agree with whatever the office expects.',
-      after: 'Every sale, delivery and count recorded on a phone that works with no signal, and no way to fudge a count.',
-      steps: [
-        { icon: 'phone', title: 'Record it on the phone', text: 'Sales, deliveries and stock counts, with or without a signal.' },
-        { icon: 'lock', title: 'Count blind', text: 'The phone never shows what the office expects, so a count cannot be nudged to match.' },
-        { icon: 'check', title: 'Lock the declaration', text: 'Once it is locked, the server works out the difference.' },
-        { icon: 'shield', title: 'Nothing is overwritten', text: 'A mistake is corrected by a new signed entry with a reason, not by changing the old one.' },
-      ],
-      promises: [
-        { icon: 'offline', text: 'Works with no signal' },
-        { icon: 'archive', text: 'Nothing is ever edited away' },
-      ],
-    },
-    caseStudy: {
-      problem:
-        'A manufacturer sells through branches it cannot stand in. What sold, what arrived, what is on the shelf, what is in the till: the records that matter are produced by the same people the records exist to check, on phones that spend part of the day with no signal.',
-      role:
-        'Solo build: the schema and its eighteen migrations, the append-only enforcement and row-level read access, the rule engine in SQL with its offline TypeScript twin, the sync handlers, the phone app, and the test vectors both sides are held to.',
-      hard:
-        'A phone that cannot be trusted with the answer. Sending a branch its expected stock or cash makes every count a reconciliation, and a reconciliation can be made to agree. Withholding it breaks the design’s own comparison screens, which showed differences on the phone before the count was locked. The resolution puts the lock first: counts are declared, then the server returns the differences in one round trip for a read-only view, and offline the copy promises the differences later instead of inventing them. The phones are never sent stock-on-hand at all.',
-      decision:
-        'SQL is the authority for every rule, and the TypeScript domain package is a copy used only for offline previews. The alternative, one shared rule module both sides import, would mean a single definition to maintain. It was rejected because the phone is the one place the rules cannot be enforced: a handset that can decide a rule can be made to decide it differently. The cost is two implementations of the same arithmetic, which is why the test vectors in tests/vectors are run against both the TypeScript and the SQL.',
-      verify: [
-        'Run pnpm db:start and pnpm test: the domain tests, the rule tests against the local API with real user tokens, and the browser tests at 360 by 760.',
-        'Read the append-only enforcement in supabase/migrations and try an UPDATE against a ledger row.',
-        'Read DECISIONS.md: every conflict between the spec, the brief and the designs is listed with the call made and whether it is still open.',
-        'Sign in on a seeded phone number, then watch the first sign-in be refused until the phone is approved.',
-      ],
-      limits:
-        'Phase 1. No branch is using it, and the seed data is for local development only. The WhatsApp receipt says queued rather than sent, because that channel is a later milestone waiting on Meta. A split payment is limited to cash plus one other method. Several decisions in DECISIONS.md are still marked as needing an answer.',
-    },
   },
   {
     slug: 'pank',
@@ -490,6 +449,15 @@ export const PROJECTS: Project[] = [
       alt: 'A single allowlisted owner signs in against a scrypt hash checked on every request. One Next.js instance holds SQLite and the upload worker in the same process. An uploaded payslip is read by a model and shown beside the original for confirmation before any value counts. The forecast engine computes in integer pence on Europe/London dates, with no model producing an amount or a date.',
     },
     tags: ['Web', 'Local-first', 'Finance', 'Productivity'],
+    shots: [
+      {
+        src: '/work/pank/screen.webp',
+        w: 1600,
+        h: 1000,
+        alt: 'Pank’s Today page: £35 available to spend, where the cash is, the next payments and a laptop fund.',
+        caption: 'The sample data that ships with it. None of it is mine.',
+      },
+    ],
     story: {
       forWho: 'one person planning their own money',
       before: 'A large purchase you cannot date, and a weekly allowance you are guessing at.',
@@ -767,6 +735,15 @@ export const PROJECTS: Project[] = [
     stack: ['JavaScript', 'Node', 'HTML', 'CSS', 'Swift shell for macOS'],
     stackNote: 'There is no framework and no build step in the interface. The Mac app wraps the same pages.',
     tags: ['Tool', 'Productivity', 'Local-first'],
+    shots: [
+      {
+        src: '/work/tower/screen.webp',
+        w: 780,
+        h: 952,
+        alt: 'A pixel-art tower at night, with a lit office on every floor.',
+        caption: 'The top floor is my desk. Each one below it is for a venture.',
+      },
+    ],
     story: {
       forWho: 'a founder with too many good ideas',
       before: 'Ideas scattered across a dozen conversations, and no clear place to start.',
@@ -847,6 +824,15 @@ export const PROJECTS: Project[] = [
       'An explicit lookahead guard means a decision taken on bar t applies only to the t+1 return. Around it sit a chronological train/test split, walk-forward validation that reports a distribution of out-of-sample results instead of one headline number, and a spread-plus-slippage cost model. Reports are self-contained HTML with inline SVG charts: no charting library, safe to commit, opens offline.',
     stack: ['Python', 'requests', 'vectorised backtester'],
     tags: ['Tool', 'Finance'],
+    shots: [
+      {
+        src: '/work/tbot/screen.webp',
+        w: 1600,
+        h: 1362,
+        alt: 'A report comparing two trading strategies on ten measures. Both lose money after costs.',
+        caption: 'Run on random prices, where neither strategy should win. Neither did.',
+      },
+    ],
     story: {
       forWho: 'testing a currency-trading strategy',
       before: 'A trading bot went live with no testing behind it.',
@@ -976,42 +962,6 @@ export const PROJECTS: Project[] = [
     source: 'https://github.com/foayenix/Bob',
   },
   {
-    slug: 'sett',
-    name: 'SETT',
-    year: 2026,
-    status: 'live',
-    origin: 'own',
-    oneLiner:
-      'A calm, local-first record of everything you train. It keeps the log and leaves the coaching to you.',
-    signature:
-      'No streaks, badges, confetti or red dots. Start a lift you have done before and SETT ghosts the next set from your own history using one progression rule it can always show you: add 2.5 kg if you hit every rep last time, otherwise repeat. One transition dims the room as you enter the live set; everything else stays quiet.',
-    stack: ['React', 'IndexedDB'],
-    tags: ['Web', 'Local-first', 'Health'],
-    story: {
-      forWho: 'people who lift weights',
-      before: 'Fitness apps chase you with streaks, badges, confetti and red dots.',
-      after: 'A quiet log that tells you what to lift next, and shows you why.',
-      steps: [
-        { icon: 'weight', title: 'Start a lift', text: 'Pick an exercise you have done before.' },
-        { icon: 'history', title: 'Get your next set', text: 'Hit every rep last time? Add 2.5 kg. If not, repeat it.' },
-        { icon: 'check', title: 'Log it', text: 'The room dims while you lift. Everything else stays quiet.' },
-      ],
-      promises: [
-        { icon: 'bell', text: 'No streaks, badges or nagging' },
-        { icon: 'offline', text: 'Works with the internet off' },
-      ],
-    },
-    shots: [
-      {
-        src: '/work/sett/record.jpg',
-        alt: 'The SETT logbook showing two training sessions, each led by its heaviest set in large numerals with the lifts listed underneath.',
-        caption: 'The logbook, filled from the sample record the app ships with.',
-      },
-    ],
-    live: 'https://sett-swart.vercel.app',
-    source: 'https://github.com/foayenix/sett',
-  },
-  {
     slug: 'the-deposit-ledger',
     name: 'The Deposit Ledger',
     year: 2026,
@@ -1023,6 +973,15 @@ export const PROJECTS: Project[] = [
       'Records form a single graph: a daily entry points at the monograph written that day, which carries sourced claims citing references, which feed the outputs published. Because they connect, one query answers which plants you have written about that have no human-trial evidence and that you have never published on. The migrations belong to the Python side and the Rust core never runs one. The frontend is vanilla DOM and hand-written CSS, held to a set of artboards that settle any disagreement between the build contract and the design. No server, no account, no sync, no second user.',
     stack: ['Tauri 2', 'Rust', 'rusqlite', 'TypeScript', 'Python 3.12', 'SQLite'],
     tags: ['Tool', 'Local-first', 'Research'],
+    shots: [
+      {
+        src: '/work/the-deposit-ledger/screen.webp',
+        w: 1600,
+        h: 800,
+        alt: 'Nine plants in a table, each with its family, the part used, its status and its level of evidence.',
+        caption: 'A demo ledger of nine plants.',
+      },
+    ],
     story: {
       forWho: 'a researcher writing about medicinal plants',
       steps: [
@@ -1037,27 +996,6 @@ export const PROJECTS: Project[] = [
       ],
     },
     source: 'https://github.com/foayenix/tdl',
-  },
-  {
-    slug: 'margin',
-    name: 'margin',
-    year: 2026,
-    status: 'built',
-    origin: 'own',
-    oneLiner: 'Time budgets, placed in advance, and a record of whether they happened.',
-    signature:
-      'Six targets across app, widgets, Live Activity, Dynamic Island and watch, with project.yml as the source of truth and the .xcodeproj generated from it. That keeps every target-membership decision reviewable: which files the widget can see, which the watch can, and where each App Group attaches. The engine’s test suite runs without a simulator.',
-    stack: ['Swift', 'SwiftUI', 'WidgetKit', 'watchOS', 'Screen Time', 'XcodeGen'],
-    tags: ['Mobile', 'Productivity'],
-    story: {
-      forWho: 'people who plan their time',
-      steps: [
-        { icon: 'calendar', title: 'Budget your time', text: 'Set time aside for things, in advance.' },
-        { icon: 'phone', title: 'See it everywhere', text: 'In the app, on widgets, the lock screen, the Dynamic Island and the watch.' },
-        { icon: 'check', title: 'Record what happened', text: 'Did the time you planned actually happen?' },
-      ],
-    },
-    source: 'https://github.com/foayenix/margin',
   },
   {
     slug: 'fathom',
@@ -1158,6 +1096,15 @@ export const PROJECTS: Project[] = [
       'It generates modules and lessons, then auto-links concepts across every plan you own by embedding similarity: cosine at or above 0.85 merges, 0.70 to 0.85 relates. The result is a concept graph with XP, levels and streaks on top. Runs entirely on your machine with no accounts, no cloud and no telemetry, and ships a deterministic offline mock provider so the tests never call a model.',
     stack: ['Express', 'better-sqlite3', 'React', 'Vite', 'Ollama', 'Whisper'],
     tags: ['Web', 'Local-first', 'AI'],
+    shots: [
+      {
+        src: '/work/study-local/screen.webp',
+        w: 1600,
+        h: 676,
+        alt: 'study.local’s capture page: a short passage pasted in, and a button to make a study plan from it.',
+        caption: 'Paste something in and it becomes a study plan. This passage is a sample.',
+      },
+    ],
     story: {
       forWho: 'people teaching themselves',
       steps: [
@@ -1184,6 +1131,15 @@ export const PROJECTS: Project[] = [
       'Each bookmark is enriched with thread text, article summaries and YouTube transcripts, auto-tagged with Claude, and indexed in full-text search. The sync resumes after a crash or a rate limit, and can run unattended on a schedule. Runs on your own machine with your own keys; there is no hosting, no account and no multi-user auth.',
     stack: ['Python', 'FastAPI', 'SQLite FTS5', 'Claude', 'OAuth 2.0 PKCE'],
     tags: ['Tool', 'Local-first', 'AI'],
+    shots: [
+      {
+        src: '/work/xbm/screen.webp',
+        w: 1600,
+        h: 1105,
+        alt: 'A list of saved posts with their tags, a search box above and all the tags down the side.',
+        caption: 'Sample bookmarks. The accounts are made up.',
+      },
+    ],
     story: {
       forWho: 'people with too many X bookmarks',
       steps: [
@@ -1210,6 +1166,15 @@ export const PROJECTS: Project[] = [
       'Smart reflow with anchor blocks: fixed commitments stay put while flexible ones flow around them. An impromptu-task parser reads “Meeting 10:00 30m” as written. Clean architecture with functional Either error handling and around 39 unit tests across the parser, schedule and summary logic.',
     stack: ['Flutter', 'Riverpod', 'go_router', 'Drift', 'home_widget'],
     tags: ['Mobile', 'Health', 'Productivity'],
+    shots: [
+      {
+        src: '/work/trueday/screen.webp',
+        w: 780,
+        h: 1688,
+        alt: 'TrueDay on a phone: reading now, on track, with the time gone so far and the planned end.',
+        caption: 'Typed in as one line: “Read 20:00 90m”.',
+      },
+    ],
     story: {
       forWho: 'people who want to keep to their plan',
       steps: [
@@ -1225,21 +1190,31 @@ export const PROJECTS: Project[] = [
     slug: 'iris',
     name: 'Iris',
     year: 2025,
-    status: 'built',
+    status: 'prototype',
+    statusNote: 'The guided camera and the screens are built. Finding the iris and making the art are stand-ins for now.',
     origin: 'venture',
     venture: { state: 'closed' },
     oneLiner:
-      'Turn a photograph of your iris into AI art while exploring wellness insights drawn from traditional iridology.',
+      'A guided camera for your iris, built to turn the photo into AI art and to show what traditional iridology says about it.',
     signature:
-      'Guided capture runs real-time image-quality analysis: sharpness by Laplacian variance, plus glare and blur detection. Then iridology zone mapping in polar coordinates and art generation, all local-first, with GDPR and MHRA-compliant “not a medical device” wording in place of health claims. Built across seven phases with analytics and backup/restore.',
-    stack: ['Flutter', 'Riverpod', 'Hive', 'Stability AI', 'TFLite'],
+      'Guided capture runs real-time image-quality analysis: sharpness by Laplacian variance, plus glare and blur detection. The zones of traditional iridology are mapped in polar coordinates. It says it is not a medical device before you can start, and makes no health claim. The app has a place for an image model to make the art; today it hands your own photo back.',
+    stack: ['Flutter', 'Riverpod', 'Hive', 'Stability AI'],
     tags: ['Mobile', 'AI', 'Health'],
+    shots: [
+      {
+        src: '/work/iris/screen.webp',
+        w: 780,
+        h: 1688,
+        alt: 'The first screen of Iris: an eye symbol above the words Welcome to Iris.',
+        caption: 'The first screen. Three screens on, it says plainly that it is not a medical device.',
+      },
+    ],
     story: {
       forWho: 'the curious (wellness, not medicine)',
       steps: [
         { icon: 'camera', title: 'Photograph your eye', text: 'The app guides you, and checks the photo is sharp, without glare or blur.' },
         { icon: 'map', title: 'Map the zones', text: 'The iris is mapped to the zones of traditional iridology.' },
-        { icon: 'spark', title: 'Make it art', text: 'Your iris, turned into an AI artwork.' },
+        { icon: 'spark', title: 'Make it art', text: 'Choose a style. The model that draws it is not connected yet.' },
       ],
       promises: [
         { icon: 'shield', text: 'Not a medical device, and says so' },
@@ -1261,6 +1236,15 @@ export const PROJECTS: Project[] = [
       'Answer matching tolerates typos and British or American spelling, so a right answer is never marked wrong on a technicality. User-submitted riddles pass SHA-256 and SimHash duplicate detection into a moderation queue, and the whole economy (timer, caps, coin values) is tunable from Remote Config. Monetisation is rewarded ads only, with daily caps.',
     stack: ['Flutter', 'Firebase', 'Remote Config', 'AdMob'],
     tags: ['Mobile', 'Game'],
+    shots: [
+      {
+        src: '/work/i-am/screen.webp',
+        w: 780,
+        h: 1688,
+        alt: 'I AM on a phone: a large Play button above a leaderboard, a daily challenge and a place to submit riddles.',
+        caption: 'The home screen.',
+      },
+    ],
     story: {
       forWho: 'riddle lovers',
       steps: [
@@ -1282,11 +1266,20 @@ export const PROJECTS: Project[] = [
     status: 'built',
     origin: 'own',
     oneLiner:
-      'An AI inbox manager that connects to Gmail, cleans and sorts mail, and visualises where your inbox goes.',
+      'An inbox manager that connects to Gmail, cleans and sorts mail, and shows where your inbox goes.',
     signature:
-      'Syncs the last 90 days over Gmail OAuth, classifies into Finance, Promo, Social, Important and Personal, flags the mail that needs a reply, and drives a dashboard of volume, categories and top senders with bulk actions and background incremental sync.',
+      'Syncs the last 90 days over Gmail OAuth, sorts it into Finance, Promo, Social, Important and Personal by rules, with a place kept for a model, flags the mail that needs a reply, and drives a dashboard of volume, categories and top senders with bulk actions and background incremental sync.',
     stack: ['Next.js 14', 'TypeScript', 'PostgreSQL', 'Prisma', 'NextAuth v5', 'Gmail API', 'Recharts'],
     tags: ['Web', 'AI', 'Tool'],
+    shots: [
+      {
+        src: '/work/bishop/screen.webp',
+        w: 1600,
+        h: 1000,
+        alt: 'Bishop’s email list, each message labelled Important, Personal, Finance or Promo.',
+        caption: 'A made-up inbox. The labels here were filled in by hand.',
+      },
+    ],
     story: {
       forWho: 'people drowning in email',
       steps: [
@@ -1309,6 +1302,15 @@ export const PROJECTS: Project[] = [
       'Five-tier weighted voting with role weights from 1 to 16, automatic promotion at reputation thresholds, and an approval gate that needs both a weighted score and reviewer sign-off before an article publishes. Articles are MDX with full version history, and citations between them build a knowledge graph.',
     stack: ['Next.js 14', 'TypeScript', 'Tailwind', 'shadcn/ui', 'NextAuth', 'PostgreSQL', 'Prisma', 'MDX'],
     tags: ['Web', 'Community'],
+    shots: [
+      {
+        src: '/work/ai-engineering-commons/screen.webp',
+        w: 1600,
+        h: 1000,
+        alt: 'A page of article cards on fine-tuning, prompt injection and deployment, with categories down the side.',
+        caption: 'The sample articles it ships with.',
+      },
+    ],
     story: {
       forWho: 'AI and machine-learning engineers',
       steps: [
@@ -1334,6 +1336,15 @@ export const PROJECTS: Project[] = [
       'A weighted momentum score across water, workout, study and reading, and a smart-prompt priority chain that changes the journal question depending on how the day went. Entirely local: no backend, no auth, no network call anywhere.',
     stack: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
     tags: ['Mobile', 'Local-first', 'Health'],
+    shots: [
+      {
+        src: '/work/fast-journal/screen.webp',
+        w: 780,
+        h: 1688,
+        alt: 'Day one of the fast: a score of 0 out of 100, when the fast began, and the day’s four goals.',
+        caption: 'Day one, before anything is done.',
+      },
+    ],
     story: {
       forWho: 'people doing a 30-day fast',
       steps: [
@@ -1451,6 +1462,15 @@ export const PROJECTS: Project[] = [
       'Automated weekly bin-rota rotation with swaps and reminders, photo-based maintenance reporting with status tracking, property-scoped group chat, and visitor logging. Landlords and tenants each get their own flows, not one screen with parts hidden.',
     stack: ['Flutter', 'Riverpod', 'Firebase', 'Hive', 'go_router'],
     tags: ['Mobile', 'Consumer'],
+    shots: [
+      {
+        src: '/work/housemate/screen.webp',
+        w: 780,
+        h: 1688,
+        alt: 'HouseMate’s bin rota: your turn is tomorrow, then two other tenants, then you again.',
+        caption: 'The rota, with three sample tenants.',
+      },
+    ],
     story: {
       forWho: 'shared houses, tenants and landlords',
       before: 'House admin lost in a WhatsApp group.',
@@ -1471,18 +1491,28 @@ export const PROJECTS: Project[] = [
     slug: 'pal',
     name: 'PAL',
     year: 2025,
-    status: 'built',
+    status: 'prototype',
+    statusNote: 'The equipment guide works. The camera part is a stand-in that picks a machine at random.',
     origin: 'own',
-    oneLiner: 'A gym companion: photograph a machine and get instant guidance on how to use it.',
+    oneLiner: 'A gym companion: find the machine in front of you and learn how to use it.',
     signature:
-      'The recognition service sits behind a clean interface so a mock can be swapped for a hosted model or on-device TFLite without touching the app. Fifteen equipment types, each with step-by-step form, target muscles, safety notes and the mistakes people commonly make.',
+      'Fifteen types of equipment, each with step-by-step form, target muscles, safety notes and the mistakes people commonly make. Recognising a machine from a photo sits behind one small interface, so a real model can replace the stand-in without touching the rest of the app.',
     stack: ['Flutter', 'Riverpod', 'go_router', 'Firebase'],
     tags: ['Mobile', 'AI'],
+    shots: [
+      {
+        src: '/work/pal/screen.webp',
+        w: 780,
+        h: 1688,
+        alt: 'PAL’s page for the leg press: the muscles it works, then numbered steps.',
+        caption: 'One of the fifteen machines.',
+      },
+    ],
     story: {
       forWho: 'gym-goers unsure of a machine',
       steps: [
-        { icon: 'camera', title: 'Photograph the machine', text: 'Point your phone at it.' },
-        { icon: 'search', title: 'Identify it', text: 'It matches the photo to one of 15 types of equipment.' },
+        { icon: 'search', title: 'Find the machine', text: 'Browse or search 15 types of equipment.' },
+        { icon: 'camera', title: 'Or photograph it', text: 'The screen is there. The matching is still a stand-in.' },
         { icon: 'weight', title: 'Learn to use it', text: 'Step-by-step form, the muscles it works, safety notes and common mistakes.' },
       ],
     },
@@ -1492,21 +1522,32 @@ export const PROJECTS: Project[] = [
     slug: 'edo',
     name: 'EDO',
     year: 2025,
-    status: 'built',
+    status: 'prototype',
+    statusNote:
+      'The screens run. Every result in them is a placeholder: it does not visit a real site yet.',
     origin: 'own',
     oneLiner:
-      'An agent that tests a website like a real user before launch, then upgrades its SEO into readiness for AI search.',
+      'The screens for an agent that tests a website like a real user before launch, then gets it ready for AI search.',
     signature:
-      'It simulates a visitor clicking every page, form and button to surface broken flows, audits Core Web Vitals, accessibility and SEO, then scores each page on its likelihood of appearing in AI overviews and hands back a step-by-step upgrade plan to act on.',
+      'One report covers broken journeys, speed, accessibility and search basics. A second scores how ready each page is to be quoted in an AI answer, and turns the gaps into a plan. I built every screen first, to find out whether the report was worth reading. The part that visits a site and measures it is not written yet.',
     stack: ['Next.js 14', 'TypeScript', 'Tailwind', 'Zustand', 'Zod'],
     tags: ['Web', 'AI', 'Tool'],
+    shots: [
+      {
+        src: '/work/edo/screen.webp',
+        w: 1600,
+        h: 815,
+        alt: 'EDO’s first page: a box for a website address, and the six checks it lists.',
+        caption: 'The start of a test. The results that follow are placeholders for now.',
+      },
+    ],
     story: {
       forWho: 'website owners before launch',
       steps: [
-        { icon: 'search', title: 'Visits like a person', text: 'Clicks every page, form and button.' },
-        { icon: 'shield', title: 'Finds what is broken', text: 'Broken journeys, speed, accessibility and search basics.' },
-        { icon: 'chart', title: 'Scores for AI search', text: 'How likely each page is to appear in AI answers.' },
-        { icon: 'report', title: 'Hands you a plan', text: 'Step by step, what to fix.' },
+        { icon: 'search', title: 'Give it an address', text: 'The plan is that it clicks every page, form and button.' },
+        { icon: 'shield', title: 'See what is broken', text: 'Journeys, speed, accessibility and search basics, in one report.' },
+        { icon: 'chart', title: 'See the AI search score', text: 'How ready each page is to be quoted in an AI answer.' },
+        { icon: 'report', title: 'Work through a plan', text: 'Step by step, what to fix.' },
       ],
     },
     source: 'https://github.com/foayenix/s',
@@ -1523,6 +1564,15 @@ export const PROJECTS: Project[] = [
       'You send the message you were thinking of sending, choose Pause, Explain, Apologise or Boundary, and get three calmer options. It never messages the other person; you stay in control of sending. A keyword safety classifier routes self-harm, threat and abuse language to helplines, phone numbers are SHA-256 hashed, and /delete wipes everything.',
     stack: ['Node.js', 'TypeScript', 'Express', 'WhatsApp Cloud API', 'Prisma', 'Zod'],
     tags: ['WhatsApp', 'AI', 'Health'],
+    shots: [
+      {
+        src: '/work/uspace/screen.webp',
+        w: 1600,
+        h: 1486,
+        alt: 'A conversation set out as text. Someone sends an angry message. USPACE asks what they want, then offers a gentle, a direct and a short version.',
+        caption: 'There is no app to photograph, because it lives in WhatsApp. These are the code’s own replies in its offline test mode.',
+      },
+    ],
     story: {
       forWho: 'anyone about to send a message they may regret',
       steps: [
@@ -1552,6 +1602,15 @@ export const PROJECTS: Project[] = [
     stack: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'pgvector', 'Flutter', 'Stripe'],
     stackNote: 'An earlier MVP of the same platform was built on NestJS, Prisma and Flutter.',
     tags: ['Web', 'Mobile', 'AI', 'Health'],
+    shots: [
+      {
+        src: '/work/sana/screen.webp',
+        w: 780,
+        h: 856,
+        alt: 'SANA’s intake score: 63.6 overall, then a bar each for physical, emotional, social, cognitive and spiritual.',
+        caption: 'The scoring model, run on a made-up person.',
+      },
+    ],
     story: {
       forWho: 'people seeking complementary therapy, and practitioners',
       steps: [
@@ -1637,37 +1696,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'yemkem-school',
-    name: 'Yemkem School of Herbal Medicine',
-    year: 2026,
-    status: 'client',
-    origin: 'client',
-    statusNote:
-      'The pages are deployed and linked below. Nothing is accredited and nobody is enrolled: this is the specification and the design, not a running institution.',
-    oneLiner:
-      'The programme specification and public pages for a Nigerian herbal-medicine school: nine curriculum documents down to module level, and nine designed pages that say honestly what each award does and does not confer.',
-    signature:
-      'The hard part is not the website. It is a curriculum written to be defensible: 1,920 learning hours, 735 supervised clinical hours, externally examined and benchmarked against international curricula. It is carried through a master programme specification, module specifications at three levels, a clinical placement and internship handbook and a quality-assurance handbook. The positioning brief then forbids the two easy exits: it is not a weekend certificate mill and not a wellness brand, and the content rule is that the institution leads while the founder appears inside the heritage story rather than in front of it. What an award confers is stated on the page, which is the sentence most schools in this space leave out.',
-    stack: ['HTML', 'design canvas', 'curriculum specification'],
-    tags: ['Web', 'Education', 'Client', 'Design'],
-    live: 'https://yemkem-school.vercel.app',
-    diagram: {
-      name: 'yemkem-school',
-      alt: 'Three awards in a ladder: a certificate, the Diploma in African Herbal Medicine the school is built around, and a professional diploma with an open track of short courses. Each rests on 1,920 learning hours benchmarked against international curricula, 735 supervised clinical hours with their own placement handbook, and external examination described in a quality-assurance handbook.',
-    },
-    story: {
-      forWho: 'a herbal-medicine school and its students',
-      steps: [
-        { icon: 'book', title: 'The programme, written down', text: 'Hours, modules, clinical placement and examination, in nine documents.' },
-        { icon: 'shield', title: 'Standards stated plainly', text: 'What the award does and does not confer is on the page.' },
-        { icon: 'person', title: 'The school leads', text: 'Not the founder. The heritage story carries him, not the homepage.' },
-      ],
-      promises: [
-        { icon: 'blank', text: 'Claims no accreditation it does not have' },
-      ],
-    },
-  },
-  {
     slug: 'sanko-africa',
     name: 'sanko.africa',
     year: 2026,
@@ -1731,26 +1759,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'yemkem-apothecary',
-    name: 'Yemkem Apothecary',
-    year: 2026,
-    status: 'prototype',
-    origin: 'client',
-    statusNote: 'It is a design for a shop. You can browse the shelves, but there is no basket and nothing can be bought.',
-    oneLiner:
-      'A shop design for a Lagos herbal house: tinctures, tonics, capsules and teas, browsed by how they are made.',
-    signature:
-      'The shelves are sorted by preparation first, so a tincture sits with tinctures and a tea with teas. The other way in is by what people reach for, and the page says that one is for convenience and is not a treatment plan. Every label carries the Latin names of what is in the bottle.',
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    stackNote: 'Written from the deployed pages.',
-    tags: ['Web', 'Commerce', 'Client', 'Design'],
-    site: {
-      url: 'https://yemkem-apothecary.vercel.app',
-      label: 'Look round the shop',
-      note: 'It is a design, so nothing is for sale.',
-    },
-  },
-  {
     slug: 'fieldwork',
     name: 'Fieldwork',
     year: 2026,
@@ -1765,6 +1773,15 @@ export const PROJECTS: Project[] = [
     stackNote:
       'The searchable library of 542 lessons is not mine. It is AI Engineering from Scratch by Rohit Ghumare and contributors, used under its MIT licence. The path, the project briefs, the security track and the tutor are mine.',
     tags: ['Web', 'Education', 'AI', 'Productivity'],
+    shots: [
+      {
+        src: '/work/fieldwork/screen.webp',
+        w: 1600,
+        h: 1227,
+        alt: 'Fieldwork’s overview: the next thing to learn, this week’s hours and progress so far.',
+        caption: 'A fresh copy, before the first lesson.',
+      },
+    ],
     source: 'https://github.com/foayenix/PLS',
     story: {
       forWho: 'me, and anyone teaching themselves to build',
@@ -1792,6 +1809,15 @@ export const PROJECTS: Project[] = [
       'Every strategy gets the same pretend money on the same days, and pays the same fees and the same bad prices as the plain weekly buyer it has to beat. Each test keeps an exact copy of the prices and settings it used, so a result can’t quietly change later. Paper trades need a written, approved reason before they can buy.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Cloudflare D1', 'Swift'],
     tags: ['Web', 'Finance', 'Research', 'AI'],
+    shots: [
+      {
+        src: '/work/investment-os/screen.webp',
+        w: 1600,
+        h: 1000,
+        alt: 'A finished replay: the strategy made £24.54, which is £52.03 less than buying every week.',
+        caption: 'A replay on made-up prices. The strategy made money and still lost to buying a little every week.',
+      },
+    ],
     story: {
       forWho: 'me, before I trust a clever idea with money',
       before: 'A chart that went up looks like proof.',
@@ -1810,32 +1836,6 @@ export const PROJECTS: Project[] = [
   },
 
   {
-    slug: 'sanko-vision-demo',
-    name: 'Sanko Vision Demo',
-    year: 2026,
-    status: 'prototype',
-    origin: 'venture',
-    venture: { state: 'running' },
-    statusNote:
-      'A clickable demonstration with fixture data. Nothing in it is wired to the real Sanko backend.',
-    oneLiner:
-      'The Sanko argument shown rather than described: the same evidence record seen in turn by a practitioner, a researcher, a regulator and the public.',
-    signature:
-      'It is built in six numbered phases, one per audience, which is also the point it is making: the practitioner’s vault, the researcher’s view, the regulator’s view and the public view are the same records under different permissions, so the demo argues that documenting traditional medicine properly is worth something to four different people at once. Fixture data throughout, labelled as such.',
-    stack: ['React', 'Vite'],
-    tags: ['Web', 'Health', 'Social impact'],
-    story: {
-      forWho: 'explaining Sanko to someone in five minutes',
-      steps: [
-        { icon: 'archive', title: 'A practitioner’s vault', text: 'The remedies and patients they have recorded.' },
-        { icon: 'chart', title: 'A researcher’s view', text: 'The same records, as evidence.' },
-        { icon: 'shield', title: 'A regulator’s view', text: 'The same records again, for oversight.' },
-        { icon: 'globe', title: 'And the public’s', text: 'What anyone is allowed to see.' },
-      ],
-    },
-    source: 'https://github.com/foayenix/swab',
-  },
-  {
     slug: 'artisan',
     name: 'Artisan',
     year: 2026,
@@ -1847,6 +1847,15 @@ export const PROJECTS: Project[] = [
       'It ships as a single standalone HTML file alongside the screen sources, so the prototype can be sent to someone and opened with nothing installed and no build step, which is the only property that matters for a prototype whose job is to be looked at. The screens are drawn inside an iOS frame so the thing being judged is the app and not the browser around it.',
     stack: ['React', 'standalone HTML'],
     tags: ['Web', 'Design'],
+    shots: [
+      {
+        src: '/work/artisan/screen.webp',
+        w: 780,
+        h: 1458,
+        alt: 'Artisan’s first screen on a phone. It says: Fix anything in your home, in 24 hours.',
+        caption: 'The first of nineteen screens.',
+      },
+    ],
     story: {
       forWho: 'finding a local tradesperson',
       steps: [
@@ -1923,9 +1932,9 @@ export const PROJECTS: Project[] = [
     status: 'live',
     origin: 'own',
     oneLiner:
-      'The catalogue you are reading, and the ledger behind it: every repository on the account, labelled for what it actually is.',
+      'The catalogue you are reading, and the ledger behind it: the repositories on the account, labelled for what each one is.',
     signature:
-      'Every claim on this site is traceable to a repository or to the previous portfolio, and the one field that is never allowed to flatter is status: live, client work, built but unreleased, prototype and experiment are separate things, and no entry claims usage, revenue or a measured outcome, because none can be shown. A link is only rendered where the URL was checked. The ledger page then lists all seventy-four repositories on the account, including eight that are empty and three that hold other people’s code or a generator’s output, labelled as such, because a catalogue that quietly drops its own shells is not a record.',
+      'Every claim on this site is traceable to a repository or to the previous portfolio, and the one field that is never allowed to flatter is status: live, client work, built but unreleased, prototype and experiment are separate things, and no entry claims usage, revenue or a measured outcome, because none can be shown. A link is only rendered where the URL was checked. The ledger page lists the repositories behind it, including eight that are empty and two that hold other people’s code or a generator’s output. It says how many I have left off.',
     stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4'],
     tags: ['Web', 'Design'],
     live: 'https://foayenix.vercel.app',
@@ -1934,7 +1943,7 @@ export const PROJECTS: Project[] = [
       steps: [
         { icon: 'archive', title: 'Read the catalogue', text: 'Every build, with what stage it actually reached.' },
         { icon: 'target', title: 'Check a claim', text: 'Each entry says how to verify it, and what is missing.' },
-        { icon: 'ruler', title: 'Read the ledger', text: 'All seventy-four repositories, including the empty ones.' },
+        { icon: 'ruler', title: 'Read the ledger', text: 'The repositories, including the empty ones.' },
       ],
       promises: [
         { icon: 'blank', text: 'No usage or revenue figures, because there are none to show' },

@@ -11,11 +11,12 @@
 export const SITE = {
   name: 'Felix Ayeni',
 
-  // Two answers to "what do you do", for two readers. `title` is what somebody
-  // who makes a clock, a compass and a magazine is, and it leads the site.
-  // `role` is the job, in the words a recruiter searches for, and it leads the
+  // Two answers to "what do you do", for two readers. `title` is the old trade
+  // that made clocks, compasses and dials, and it leads the site. On its own it
+  // can be heard as guitars, so the line under it always says "out of software".
+  // `role` is the job, in the words a recruiter searches for, and it is in the
   // About page and the structured data.
-  title: 'inventor',
+  title: 'instrument maker',
   role: 'AI Engineer · Full-stack Developer',
   location: 'United Kingdom',
 
@@ -23,27 +24,28 @@ export const SITE = {
   // this is the one printed in metadata, the sitemap and the share card.
   url: 'https://felixayeni.vercel.app',
 
-  // The first thing the homepage says. Each sentence is one of the worlds on
-  // the dial: JÍBẸ́WÀ, Uspass, Sanko.
+  // The first thing the homepage says. After the first sentence, each one is a
+  // world on the dial: JÍBẸ́WÀ, Uspass, Sanko.
   opening:
-    'A clock with 32 worlds inside it. A compass for two people. A notebook for healers that listens.',
+    'I make mine out of software. A clock with 32 worlds inside it. A compass for two people. A notebook for healers that listens.',
 
   // The search-result and share-card sentence. What I make, then what I can be
   // hired for.
   description:
-    'Inventor in the UK. A clock with 32 worlds inside it, a compass for two people, a notebook for healers that listens. AI engineer and full-stack developer, open to a job or client work.',
+    'I make instruments out of software: a clock with 32 worlds inside it, a compass for two people, a notebook for healers that listens. AI engineer and full-stack developer in the UK, open to a job or client work.',
 
-  // The claim the rest of the site has to back up. Keep it literal.
-  lede: 'I build software you can check. You can inspect the records, reproduce the results, and keep using the apps with the network off.',
+  // Why the title is the title. It sits under the About page's heading.
+  lede: 'Clocks and compasses used to come from instrument makers. It’s still the best name I have for what I do, except that mine are made of software.',
 
   // The person, before the software. The site used to describe the builds
   // and never who made them or why. The paragraph about what the builds have
   // in common is not here: the About page makes that argument twelve times over,
   // from the builds themselves.
   bio: [
-    'I’m an AI engineer and full-stack developer in the United Kingdom. I work across web, iOS and Flutter, on agents, games and developer tooling.',
-    'Most of what I build starts as a problem I have. I wanted a training log that would not nag me, a backtester for a trading bot that had gone live without one, and somewhere to keep the AI answers worth rereading. Nobody asked for those. I built them because I wanted them to exist.',
-    'I also build for clients, mostly small businesses that need to run their own site or stock without calling a developer. And I start ventures. Sanko is still going and Proper is just starting; others have closed, and each one says so. All three kinds are in the catalogue, labelled as what they are.',
+    'I’m an AI engineer and full-stack developer in the United Kingdom. I work across web, iOS and Flutter, on agents, games and developer tools.',
+    'Most of what I make starts as something I want and can’t find. I had a trading bot running with no way to test it, so I built the test. I wanted somewhere to keep the AI answers worth rereading, so I built a shelf. Nobody asked for those.',
+    'I like an instrument you can check. Where I can, I keep the records open, show how a number was reached, and let the thing work with the network off.',
+    'I also build for other people. A wine bar, a bracelet shop, a podcast studio and a tailor are all in here. And I start ventures. Sanko, the notebook for healers, is still going, and Proper is just starting. Others have closed, and each one says so.',
   ],
 
   // The hiring route, said plainly rather than implied by a contact link.

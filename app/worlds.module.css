@@ -115,13 +115,14 @@
 
 .opening .copy {
   left: 57cqw;
-  top: 13cqh;
+  top: 11cqh;
   width: 40cqw;
   gap: 22px;
 }
 
 .opening h1 {
-  font-size: clamp(52px, min(7.3cqw, 13cqh), 128px);
+  /* Three lines, and the text under them has to end above the dial. */
+  font-size: clamp(44px, min(6.4cqw, 10.4cqh), 112px);
 }
 
 .opening .text {
@@ -893,6 +894,13 @@
   }
 }
 
+/* A short phone. The title keeps to one line, so the whale keeps its room. */
+@container (orientation: portrait) and (max-height: 700px) {
+  .opening h1 {
+    font-size: 10.8cqw;
+  }
+}
+
 /* A small phone. The names and the links matter more than the heading, which
    the line above it has already said. */
 @container (orientation: portrait) and (max-height: 700px) {
@@ -997,8 +1005,8 @@
 
   /* The name may run over the dial's column. It sits well above the dial. */
   .opening h1 {
-    width: 44cqw;
-    font-size: min(5.6cqw, 13cqh);
+    width: 45cqw;
+    font-size: min(5.3cqw, 13cqh); /* small enough for the title to keep to one line */
   }
 
   .jibewa h2,

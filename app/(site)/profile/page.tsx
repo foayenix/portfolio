@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 const PRINCIPLES = [
   {
     heading: 'A record you can check',
-    body: 'A log that flatters you is not much use. SETT ships with no streaks, badges or confetti, and shows its reasoning for every suggested set. tbot throws out a strategy that peeked at tomorrow. Bob prints a regulation value only once someone has verified it. Proper scores a codebase from a deterministic scan, and keeps the explanation layer where it cannot reach the finding underneath.',
-    cites: ['sett', 'tbot', 'bob', 'proper'],
+    body: 'A tool that flatters you is not much use. Left Running shows what a process is connected to, and never says it is safe to stop. tbot throws out a strategy that peeked at tomorrow. Bob prints a regulation value only once someone has verified it. Proper scores a codebase from a deterministic scan, and keeps the explanation layer where it cannot reach the finding underneath.',
+    cites: ['left-running', 'tbot', 'bob', 'proper'],
   },
   {
     heading: 'It works with the network off',
@@ -56,9 +56,9 @@ export default function ProfilePage() {
               {SITE.name}, {SITE.title}
             </p>
             <h1 className="display mt-4 text-[length:var(--text-h1)]">
-              I build for
+              I build what
               <br />
-              myself first.
+              I wish existed.
             </h1>
             <p className="ui mt-8 max-w-[44ch] text-[length:var(--text-lede)] leading-[1.42]">
               {SITE.lede}
@@ -308,8 +308,8 @@ export default function ProfilePage() {
             The same decision, {inWords(PORTRAIT.decisions)} times.
           </h2>
           <p className="max-w-[44ch] text-[1.0625rem] leading-[1.6] text-[var(--ink-2)]">
-            These {PORTRAIT.decisions} builds have nothing else in common: a training log, a backtester, a
-            stock system, a bedside clock. In each one the software declines to tell its user what
+            These {PORTRAIT.decisions} builds have little else in common: a backtester, a gift list, a
+            shop, a bedside clock. In each one the software declines to tell its user what
             they would rather hear. Every line below names the mechanism that does it, so you can
             open the build and check rather than take my word for it.
           </p>

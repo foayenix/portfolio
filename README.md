@@ -1,6 +1,6 @@
-# Felix Ayeni, inventor
+# Felix Ayeni, instrument maker
 
-A brass dial with worlds behind it, a list of 51 builds, and a ledger of the
+A brass dial with worlds behind it, a list of 45 builds, and a ledger of the
 repositories they came from. Next.js 15 (App Router) + React 19 + TypeScript +
 Tailwind v4. No database and no CMS: every page renders from the files in
 `data/` and ships as static HTML.
@@ -68,11 +68,11 @@ worlds on the dial, whose words are part of their drawing and live in
 
 | File | What it holds |
 |---|---|
-| `data/projects.ts` | All 51 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, an optional `venture` state, `featured`, `flagship`, `shots`, an optional `caseStudy`, and optional `live` / `site` / `source` URLs. `live` is the build itself, running. `site` is a public page about it, for a build a visitor cannot open. |
+| `data/projects.ts` | All 45 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, an optional `venture` state, `featured`, `flagship`, `shots`, an optional `caseStudy`, and optional `live` / `site` / `source` URLs. `live` is the build itself, running. `site` is a public page about it, for a build a visitor cannot open. |
 | `data/shelves.ts` | The groups on `/work`, and one plain line for each build. A build missing from it, or on two shelves, fails the build. |
 | `data/worlds.ts` | Which builds have a world on the dial, and its two colours. |
 | `data/site.ts` | Name, title, role, the opening line, canonical URL, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
-| `data/ledger.ts` | Every repository on the account, each labelled `build`, `lineage`, `imported` or `empty`. A `build` row must name a slug that exists in `data/projects.ts`, and that is asserted at build time, so an entry cannot quietly fall out of the ledger. |
+| `data/ledger.ts` | The repositories behind the builds, each labelled `build`, `lineage`, `imported` or `empty`. A `build` row must name a slug that exists in `data/projects.ts`, and that is asserted at build time, so an entry cannot quietly fall out of the ledger. `LEFT_OFF` is how many were taken off with their builds, and the page prints it. |
 
 ### The argument is computed, not written
 
@@ -81,7 +81,7 @@ every number in it is counted from `data/projects.ts` when the site builds.
 Nothing there is typed in, because a figure that disagrees with the catalogue is
 the exact failure this site exists to avoid.
 
-`DECISIONS` is the argument: twelve builds with nothing else in common, each
+`DECISIONS` is the argument: twelve builds with little else in common, each
 one named with the decision it takes, each linking to the entry that backs it.
 They are mechanisms the entries' own `signature` fields already describe — a
 lookahead guard, a blank left blank, a fence, a predicate — not themes read
@@ -96,7 +96,9 @@ catalogue actually uses, so a typo fails the build instead of inventing a
 platform. The counts are floors: a build is counted only where it named the
 thing itself.
 
-`SITE.title` is "inventor" and leads the site. `SITE.role` is the job title, in
+`SITE.title` is "instrument maker" and leads the site: the old trade that made
+clocks, compasses and dials. On its own it can be heard as guitars, so the line
+under it always says "out of software". `SITE.role` is the job title, in
 the words a recruiter searches for, and is on the About page, in the page's
 description and in the structured data.
 
@@ -178,12 +180,14 @@ with no `live` renders no live button. A build with none of `live`,
 `site` or public `source` renders an "Ask for a walkthrough" button, so every page ends in something a reader can do.
 
 **Check a source link without being signed in.** A private repository returns
-200 to its owner and 404 to everyone else. `ybs` and `CrMn` were both linked
-as public source while private, and both links are gone;
+200 to its owner and 404 to everyone else. `CrMn` was once linked
+as public source while private, and the link is gone;
 `git ls-remote <url>` from a machine with no credentials is the test.
 
 `shots` are real captures of the running build, kept in `public/work/<slug>/`
-and shown at the top of the build's page. Every claim in the catalogue comes from
+and shown at the top of the build's page. A caption says so when the people,
+sums or messages in one are samples. USPACE has no screen of its own, so its
+picture is the code's own replies set out as text. Every claim in the catalogue comes from
 `foayenix/cv-site` (the twenty oldest entries) or from the repository itself
 (every later one).
 
@@ -224,7 +228,7 @@ app/
   (site)/             every other page, inside the nav and footer
     work/page.tsx     all the builds, by what they are for
     work/[slug]/      one page per build (generateStaticParams)
-    ledger/page.tsx   every repository on the account, labelled
+    ledger/page.tsx   the repositories behind the builds, labelled
     profile/page.tsx  About: bio, the hiring route, the three to read first,
                       the stack counted from the builds, the status key
   globals.css         tokens, both themes, and the component layer

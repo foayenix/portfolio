@@ -1,13 +1,14 @@
 import { PROJECTS } from './projects'
 
-// Every repository on the GitHub account, read on 21 October 2026.
+// The repositories on the GitHub account, read on 21 October 2026.
 //
 // This file exists because a catalogue is a selection and a selection can
-// flatter. The catalogue in data/projects.ts holds the builds; this holds all
-// seventy-four repositories behind it, including the eight that are empty and
-// the three that contain somebody else's code or a generator's output. Nothing
-// is hidden here and nothing is padded: an empty repository is labelled empty,
-// and an import is labelled an import and is not counted as a build.
+// flatter. The catalogue in data/projects.ts holds the builds; this holds
+// the repositories behind it, including the eight that are empty and the two
+// that contain somebody else's code or a generator's output. An empty repository
+// is labelled empty, and an import is labelled an import and is not counted as a
+// build. The account held seventy-four that day. The ones whose builds I have
+// since taken off the site are not listed, and the page says how many.
 //
 // `kind` is the one field that must never flatter:
 //
@@ -63,7 +64,6 @@ export type LedgerRow = {
 /** Newest first, by the date each repository was last pushed to. */
 export const LEDGER: LedgerRow[] = [
   { repo: 'pank', kind: 'build', slug: 'pank', private: true, note: 'The private money plan.' },
-  { repo: 'ybs', kind: 'build', slug: 'ybs', note: 'Yemkem branch stock and sales, phase 1.' },
   { repo: 'jibewa', kind: 'build', slug: 'jibewa', private: true, note: 'JÍBẸ́WÀ clock software, with the CAD drafts and project archive beside it.' },
   { repo: 'CrMn', kind: 'build', slug: 'crescent-moon', private: true, note: 'The wine bar’s site, the owner’s admin and the staff app.' },
   { repo: 'plave', kind: 'build', slug: 'plave', private: true, note: 'Private client build.' },
@@ -81,14 +81,12 @@ export const LEDGER: LedgerRow[] = [
   { repo: 'volley', kind: 'empty', note: 'No files.' },
   { repo: 'Bob', kind: 'build', slug: 'bob', note: 'The construction-output experiment, all seven phases.' },
   { repo: 'tdl', kind: 'build', slug: 'the-deposit-ledger', note: 'The Deposit Ledger: Tauri, Rust and one SQLite file.' },
-  { repo: 'yshm', kind: 'build', slug: 'yemkem-school', private: true, note: 'Nine curriculum documents and nine designed pages for the herbal-medicine school.' },
   { repo: '30-sec-wknd', kind: 'uncatalogued', note: 'A five-day itinerary compiled from a design canvas by a build script. Dates, places and bookings for a trip that is not mine to publish.' },
   { repo: 'dv-1', kind: 'build', slug: 'dansville-catering', note: 'The catering landing page.' },
   { repo: 'dv-2', kind: 'lineage', slug: 'dansville-catering', note: 'A second landing page for the same client, built from a different design export.' },
   { repo: 'arena-opai', kind: 'build', slug: 'arena-lounge', note: 'Arena Lounge.' },
   { repo: 'arena-cld', kind: 'lineage', slug: 'arena-lounge', note: 'The same brief built a second way, to compare the two.' },
   { repo: 'arena', kind: 'empty', note: 'No files. The name was taken before either Arena build started.' },
-  { repo: 'margin', kind: 'build', slug: 'margin', note: 'margin: six Swift targets generated from project.yml.' },
   { repo: 'XBM', kind: 'build', slug: 'xbm', note: 'The X bookmark tool.' },
   { repo: 'cv-site', kind: 'uncatalogued', note: 'The previous portfolio: twenty builds as an engineering instrument, near-black with one signal-amber accent. Superseded by this site, and the source for its twenty oldest entries.' },
   { repo: 'shelf', kind: 'build', slug: 'shelf', note: 'Shelf: the offline reading library for saved answers.' },
@@ -98,7 +96,6 @@ export const LEDGER: LedgerRow[] = [
   { repo: 'Quire', kind: 'build', slug: 'quire', note: 'Quire: the thesis canvas.' },
   { repo: 'tbot', kind: 'build', slug: 'tbot', note: 'The backtester with the lookahead guard.' },
   { repo: 'amu30', kind: 'uncatalogued', note: 'A thirtieth-birthday invitation set as a fashion magazine: cover, issue number, masthead, marquee. It carries the guest of honour\u2019s name, the date and the venue.' },
-  { repo: 'sett', kind: 'build', slug: 'sett', note: 'SETT: the quiet training log.' },
   { repo: 'node', kind: 'build', slug: 'study-local', note: 'study.local: the local-first learning app.' },
   { repo: 'avatar', kind: 'empty', note: 'No files.' },
   { repo: 'behonest', kind: 'empty', note: 'No files.' },
@@ -107,7 +104,6 @@ export const LEDGER: LedgerRow[] = [
   { repo: 'sanko-mvpp', kind: 'lineage', slug: 'sanko', note: 'Sanko Vault: the Node keyword bot the agent replaced.' },
   { repo: 'sanko-web', kind: 'lineage', slug: 'sanko', note: 'The first public Sanko page.' },
   { repo: 'anni', kind: 'empty', private: true, note: 'No files.' },
-  { repo: 'swab', kind: 'build', slug: 'sanko-vision-demo', note: 'The four-audience Sanko demo, built in six phases.' },
   { repo: 'fixaroo', kind: 'build', slug: 'artisan', note: 'The Artisan trades-marketplace prototype.' },
   { repo: 'sanko-mvp', kind: 'lineage', slug: 'sanko', private: true, note: 'Three files. Superseded before it held anything.' },
   { repo: 'dans-birthday', kind: 'uncatalogued', note: 'An RSVP page for a twenty-fourth birthday dinner. One name, one date, one restaurant.' },
@@ -127,7 +123,7 @@ export const LEDGER: LedgerRow[] = [
   { repo: 'bishop-abc1', kind: 'build', slug: 'bishop', note: 'Bishop: the inbox manager.' },
   { repo: 'blog-aieng', kind: 'build', slug: 'ai-engineering-commons', note: 'The AI engineering commons.' },
   { repo: 'pal-t1', kind: 'build', slug: 'pal', note: 'PAL: the gym app.' },
-  { repo: 's', kind: 'build', slug: 'edo', note: 'Edo: the geography platform.' },
+  { repo: 's', kind: 'build', slug: 'edo', note: 'EDO: screens for testing a website before launch.' },
   { repo: 'tbx-ffzy', kind: 'uncatalogued', note: 'The 2025 fantasy draft game: Express, Socket.IO and React, drafting real Premier League players into matches that finish in minutes. A separate codebase from FF-101.' },
   { repo: 'tbx-iam', kind: 'build', slug: 'i-am', note: 'I AM: the riddle game.' },
   { repo: 'sana-wtldp2', kind: 'lineage', slug: 'sana', note: 'A SANA waitlist page, second attempt.' },
@@ -153,6 +149,9 @@ for (const row of LEDGER) {
     throw new Error(`data/ledger.ts: "${row.repo}" is a build with no catalogue entry`)
   }
 }
+
+/** Read that day, and since taken off the site along with their builds. */
+export const LEFT_OFF = 5
 
 export const LEDGER_COUNTS = {
   repos: LEDGER.length,
