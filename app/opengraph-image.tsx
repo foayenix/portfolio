@@ -10,10 +10,10 @@ export const contentType = 'image/png'
 // Prerendered, so the static export can write it to a file.
 export const dynamic = 'force-static'
 
-const PAPER = '#e6e5df'
-const INK = '#12233d'
-const INK_2 = '#4e5c72'
-const FLO = '#e0316b'
+const PAPER = '#081c9b'
+const INK = '#fff7df'
+const INK_2 = '#fff7df'
+const FLO = '#ffdf71'
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -50,11 +50,11 @@ export default function OpengraphImage() {
               lineHeight: 1,
             }}
           >
-            <span>AI engineer and</span>
-            <span>full-stack developer.</span>
+            <span>Creative technologist</span>
+            <span>& inventor</span>
           </div>
           <div style={{ display: 'flex', marginTop: 28, fontSize: 32, color: INK_2 }}>
-            AI agents, local-first apps, and the software a business runs on.
+            I make things I wish existed.
           </div>
         </div>
 

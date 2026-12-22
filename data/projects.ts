@@ -1,16 +1,5 @@
+import { RECENT } from './recent'
 import type { IconName } from '@/components/Icon'
-
-// Single source of truth for the catalogue.
-//
-// Every claim here comes from foayenix/cv-site (the twenty oldest entries) or
-// from the repository itself (every later one), read on whichever branch
-// carries the newest work, which for several builds is not the default branch.
-// The one exception is `nazarites`, which has no repository and was written
-// from its deployed pages; its stackNote says so.
-// The wording has been edited since; the facts have not. `live` and `source`
-// are only set where the URL was checked and returned 200, last on 22 October
-// 2026 against every entry at once; a missing link means no link is rendered. A build whose code is private gets no `source`, and
-// never a link to a nearby public repository standing in for it.
 
 /**
  * How far a build actually got. This is the one field that must never flatter.
@@ -27,9 +16,11 @@ import type { IconName } from '@/components/Icon'
  * revenue or measured outcomes, the live and client builds included. Where a build is waiting on something
  * outside the code, `statusNote` says what.
  */
-export type Status = 'live' | 'client' | 'built' | 'prototype' | 'experiment'
+export type Status = 'live' | 'client' | 'built' | 'prototype' | 'experiment' | 'concept' | 'development'
 
 export const STATUS: Record<Status, { label: string; blurb: string }> = {
+  concept: { label: 'Concept', blurb: 'An idea or design study, still at the proposal stage.' },
+  development: { label: 'In progress', blurb: 'Work is underway. The finished project has yet to be released.' },
   live: {
     label: 'Live',
     blurb: 'Deployed and open to anyone. The link is on this page.',
@@ -65,9 +56,9 @@ export type Origin = 'own' | 'client' | 'venture'
 
 export const ORIGIN: Record<Origin, { label: string; short: string; blurb: string }> = {
   own: {
-    label: 'Built for myself',
-    short: 'For myself',
-    blurb: 'I had the problem first. Nobody asked for these; I wanted them to exist.',
+    label: 'Personal projects',
+    short: 'Personal',
+    blurb: 'My own ideas, experiments and collaborations with family.',
   },
   client: {
     label: 'Client work',
@@ -182,6 +173,7 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
+  ...RECENT,
   {
     slug: 'proper',
     name: 'Proper',
@@ -272,14 +264,14 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: 'quire',
-    name: 'Quire',
+    name: 'Tokasi',
     year: 2026,
     status: 'live',
     origin: 'own',
     flagship: 1,
     featured: true,
     oneLiner:
-      'A local-first thesis-production canvas for PhD researchers: source papers, highlights and your writing on one infinite canvas, connected by hand-drawn citation threads.',
+      'Formerly Quire. A local-first thesis-production canvas for PhD researchers: source papers, highlights and your writing on one infinite canvas, connected by hand-drawn citation threads.',
     signature:
       'Dragging a thread from a source, or from a highlight inside it, onto a sentence is the citation, and it produces an inline footnote. Exports a properly cited .docx, LaTeX or PDF. Fully offline, no login, no cloud.',
     stack: ['React 19', 'TypeScript', 'Vite', 'React Flow', 'pdf.js', 'IndexedDB', 'Ollama'],
@@ -324,7 +316,7 @@ export const PROJECTS: Project[] = [
       alt: 'Sources, highlights and the draft on one canvas. A pdf.js reader produces highlights that are stable references into a source; dragging a thread from one onto a sentence becomes an inline footnote. The library is held in IndexedDB with an optional local Ollama model beside it, and exports go out to .docx, LaTeX and PDF. Sync, sharing and collaboration are not built.',
     },
     live: 'https://myquire.vercel.app',
-    source: 'https://github.com/foayenix/Quire',
+    source: 'https://github.com/foayenix/Quire/tree/codex/tokasi-beta',
   },
   {
     slug: 'sanko',
@@ -335,7 +327,7 @@ export const PROJECTS: Project[] = [
     venture: { state: 'running' },
     flagship: 3,
     statusNote:
-      'The pilot is blocked on a Meta production number, so no practitioner is using it yet. A browser simulator runs the same agent loop, every tool call and its result shown beside the reply.',
+      'The agent and practitioner records are private. The public Sanko website describes the project and its aims.',
     featured: true,
     oneLiner:
       'A WhatsApp agent that lets African traditional-medicine practitioners document herbal formulations and track the patients they treat, by text, voice note or photograph, in English, Yorùbá, Igbo, Hausa or Pidgin.',
@@ -1352,14 +1344,14 @@ export const PROJECTS: Project[] = [
     origin: 'venture',
     venture: { state: 'running' },
     statusNote:
-      'Password-protected, and deliberately so: it is one person’s funding pipeline. The sign-in page is linked below, and that is as far as the link goes.',
+      'Password-protected, and deliberately so: it is one person’s funding pipeline. Access is restricted to the project owner.',
     oneLiner:
       'A funding pipeline for Sanko: a source-checked register of grant opportunities with deadlines, eligibility, fit assessments, private notes and application stages, refreshed by a daily research watch.',
     signature:
       'A front end on one host reading a database and a scheduled research watch that stay on another, which is the unusual part: it is a deliberate bridge rather than a migration, so the daily 08:00 research run and the authoritative records were never copied or duplicated. The backend credential is used server-side only and never reaches the browser, requests are restricted to three known endpoints at one fixed origin, redirects are refused and cross-origin writes rejected. Every page sits behind a signed, HttpOnly session cookie and every API route re-validates it independently, so a route is not protected merely because the page in front of it was. Weak or missing configuration blocks access and explains itself, rather than failing open.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Zod', 'Vercel'],
     tags: ['Web', 'Tool', 'Research'],
-    live: 'https://sanko-funding-radar.vercel.app',
+
     diagram: {
       name: 'funding-radar',
       alt: 'One person signs in with a password and no username. Every API route re-checks the signed session for itself rather than trusting the page in front of it. A server-side bridge holds the backend credential, which never reaches the browser, and speaks only to three known endpoints at one fixed origin with redirects refused. The register and the daily 08:00 research watch stay on the original deployment.',
@@ -1555,10 +1547,8 @@ export const PROJECTS: Project[] = [
     year: 2026,
     status: 'live',
     origin: 'own',
-    oneLiner:
-      'The catalogue you are reading, and the ledger behind it: every repository on the account, labelled for what it actually is.',
-    signature:
-      'Every claim on this site is traceable to a repository or to the previous portfolio, and the one field that is never allowed to flatter is status: live, client work, built but unreleased, prototype and experiment are separate things, and no entry claims usage, revenue or a measured outcome, because none can be shown. A link is only rendered where the URL was checked. The ledger page then lists all seventy-four repositories on the account, including eight that are empty and three that hold other people’s code or a generator’s output, labelled as such, because a catalogue that quietly drops its own shells is not a record.',
+    oneLiner: 'An illustrated worktable, gallery and journal for the things I make.',
+    signature: 'A clock, a book and a magazine each give you a different way into the work. The index lets you go straight to a project by name, including early ideas that have yet to become products.',
     stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind v4'],
     tags: ['Web', 'Design'],
     live: 'https://foayenix.vercel.app',
@@ -1567,7 +1557,7 @@ export const PROJECTS: Project[] = [
       steps: [
         { icon: 'archive', title: 'Read the catalogue', text: 'Every build, with what stage it actually reached.' },
         { icon: 'target', title: 'Check a claim', text: 'Each entry says how to verify it, and what is missing.' },
-        { icon: 'ruler', title: 'Read the ledger', text: 'All seventy-four repositories, including the empty ones.' },
+        { icon: 'ruler', title: 'Read the ledger', text: 'A snapshot of the repositories in October 2026.' },
       ],
       promises: [
         { icon: 'blank', text: 'No usage or revenue figures, because there are none to show' },
@@ -1579,7 +1569,7 @@ export const PROJECTS: Project[] = [
 ]
 
 export const TAG_ORDER = [
-  'Web', 'Mobile', 'AI', 'Local-first', 'Tool', 'Game', 'Client',
+  'Objects', 'Botanicals', 'Publishing', 'Writing', 'Film', 'Web', 'Mobile', 'AI', 'Local-first', 'Tool', 'Game', 'Client',
   'WhatsApp', 'Health', 'Research', 'Productivity', 'Consumer',
   'PWA', 'Community', 'Finance', 'Social impact',
   'Design', 'Commerce', 'Education', 'Events',

@@ -1,0 +1,156 @@
+import type { Project } from './projects'
+
+// Short, public descriptions. Private builds intentionally omit hosted and source links.
+export const RECENT: Project[] = [
+  {
+    slug: 'meanwhile', name: 'Meanwhile', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Publishing","Design","Web"], stack: [],
+    oneLiner: 'A magazine studio where companies turn the week’s work into an issue readers can keep.',
+    signature: 'I wanted to follow a company the way I follow a magazine. In the studio, a team can collect updates and review a draft. On the other side, a reader can save the issue, listen to a story and return to the same page.',
+  },
+  {
+    slug: 'womi', name: 'Womi', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Mobile","Film","Design"], stack: ["iOS 17"],
+    oneLiner: 'An iPhone camera for filming yourself and choosing the close-ups afterwards.',
+    signature: 'A shot can start wide, move in to show an earring or a pair of trainers, and pull back out. Womi keeps the original take and saves the framing decisions separately. I can change my mind about the edit without filming again.',
+  },
+  {
+    slug: 'tesi', name: 'Tesi', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["AI","Productivity","Web"], stack: ["MCP"],
+    oneLiner: 'A place to pick up a project where you left it, even when you switch AI assistants.',
+    signature: 'I kept explaining the same project at the start of a new chat. Tesi carries the last decision and the next step between conversations. Proposed changes wait for the project owner to approve them.',
+  },
+  {
+    slug: 'tower', name: 'Ayeni Tower', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Productivity","Tool"], stack: ["macOS","Node.js"],
+    oneLiner: 'A Mac workspace for deciding what to work on across several ventures.',
+    signature: 'Nightfall gives me the overview. I take one task into Daylight for a focused session, then use Briefing to record a finding. The useful part is leaving a next step that still makes sense tomorrow morning.',
+  },
+  {
+    slug: 'ayeni', name: 'AYENI', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Botanicals","Design"], stack: [],
+    oneLiner: 'Botanical drinks exploring two expressions of the family name, AYENI 0.0 and House Bitters.',
+    signature: 'I’m exploring how far one family identity can stretch across a zero-alcohol drink and a bitters bottle. The studies play with the weight of the wordmark, amber glass and the shape of the label. The bottle in the gallery is a visual study.',
+  },
+  {
+    slug: 'omitutu', name: 'Omitutu', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Objects","Design"], stack: [],
+    oneLiner: 'A kitchen water system that brings filtered, chilled water to the tap.',
+    signature: 'I’m interested in how little of a water dispenser needs to live on the worktop. The design brief puts the filter and cooling unit beneath the sink and leaves the part you touch within easy reach.',
+  },
+  {
+    slug: 'sanko-field', name: 'Sanko Field', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Research","Mobile","Health"], stack: [],
+    oneLiner: 'A field notebook for agents visiting traditional medicine practitioners.',
+    signature: 'A field visit may involve a conversation, a photograph and several local names for a plant. I’m designing a way to keep those materials together through offline capture, synchronisation and human review.',
+  },
+  {
+    slug: 'sanko-atlas', name: 'Sanko Plant Atlas', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Research","Botanicals","Health"], stack: [],
+    oneLiner: 'A reference for exploring medicinal plants, their local names and the sources behind them.',
+    signature: 'A local name can point to more than one species. The Atlas brings names, botanical identities and references together so a reviewer can investigate an uncertain match.',
+  },
+  {
+    slug: 'sanko-importer', name: 'Sanko Manuscript Importer', year: 2026, status: 'development', origin: 'own',
+    tags: ["Research","Tool"], stack: [],
+    oneLiner: 'A way to review handwritten pages before accepting a transcription into a private archive.',
+    signature: 'The original page and its proposed reading belong side by side. The aim is to let the custodian correct uncertain passages locally and approve what enters the Vault.',
+  },
+  {
+    slug: 'sanko-daily', name: 'Sanko Daily', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Publishing","Research","PWA"], stack: [],
+    oneLiner: 'A private morning paper for following developments in African traditional medicine.',
+    signature: 'I wanted to read the day’s research alongside funding and project updates. The newspaper format gives each day an edition that I can return to later.',
+  },
+  {
+    slug: 'sanko-growth', name: 'Sanko Growth Desk', year: 2026, status: 'development', origin: 'own',
+    tags: ["Productivity","Research"], stack: [],
+    oneLiner: 'A weekly planning desk for turning research opportunities into concrete next steps.',
+    signature: 'A funding call is useful only if I can see who needs to be involved and what needs to happen before the deadline. The desk brings those decisions into the same weekly review. Sanko Progress Watch tracks changes between reviews.',
+  },
+  {
+    slug: 'sanko-vault', name: 'Sanko Vault', year: 2026, status: 'development', origin: 'own',
+    tags: ["Research","Health"], stack: [],
+    oneLiner: 'A private archive for practitioners to review and keep their own knowledge.',
+    signature: 'I’m interested in what happens after a voice note, photograph or manuscript becomes a digital record. The design keeps the original source attached and gives its custodian a say in what is accepted.',
+  },
+  {
+    slug: 'yemkem-apothecary', name: 'Yemkem Apothecary', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Botanicals","Design","Commerce"], stack: [],
+    oneLiner: 'A UK apothecary concept for our family’s Nigerian herbal business.',
+    signature: 'My siblings and I are part of a family business. My contribution here explores how Àgbo, tinctures and everyday household objects might sit together on a British shelf, each with a clear place in the range.',
+  },
+  {
+    slug: 'from-manuscript-to-practice', name: 'From Manuscript to Practice', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Research","Writing","Botanicals"], stack: [],
+    oneLiner: 'A proposed study of how a handwritten medicine book relates to the practice behind it.',
+    signature: 'The plan is to read entries alongside interviews with my father. I want to understand which details he writes down, which ones he explains in conversation and where the two accounts differ.',
+  },
+  {
+    slug: 'the-sound-no-one-hears', name: 'The Sound No One Hears', year: 2026, status: 'development', origin: 'own',
+    tags: ["Writing","Publishing"], stack: [],
+    oneLiner: 'A fiction project that opens with My Sister Heard It First.',
+    signature: 'The title of the first book gives away a small contradiction. Someone has heard the sound. I’m writing towards the question of what it takes for anyone else to believe her.',
+  },
+  {
+    slug: 'fieldwork', name: 'Fieldwork', year: 2026, status: 'built', origin: 'own',
+    tags: ["AI","Education","Research"], stack: [],
+    oneLiner: 'My learning studio for applied AI engineering and mobile robotics.',
+    signature: 'I organised the learning path around checkpoints and practice projects. A separate lesson library lets me look up a particular technique without losing my place in the path.',
+    source: 'https://github.com/foayenix/PLS',
+  },
+  {
+    slug: 'left-running', name: 'Left Running', year: 2026, status: 'built', origin: 'own',
+    tags: ["Tool","Local-first"], stack: ["macOS","Docker"],
+    oneLiner: 'A Mac app for keeping track of local projects, containers and remote services.',
+    signature: 'After switching between projects I wanted a single place to see what I had left running. The same window covers services on the Mac, Docker containers and services on a Linux machine.',
+  },
+  {
+    slug: 'uspass', name: 'Uspass', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Mobile","PWA"], stack: [],
+    oneLiner: 'A compass for two people that points from one person to the other.',
+    signature: 'Distance becomes a direction you can hold in your hand. The prototype pairs that simple gesture with short messages and ten-second voice notes.',
+  },
+  {
+    slug: 'dinner-mission', name: 'Dinner Mission', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Game","Web"], stack: [],
+    oneLiner: 'A playful invitation that turns dinner preferences into a menu brief.',
+    signature: 'I borrowed the opening screen of a game for a small questionnaire. The guest makes a few choices and the cook gets a private brief to plan the meal.',
+  },
+  {
+    slug: 'investment-os', name: 'Investment OS', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Finance","Research"], stack: [],
+    oneLiner: 'A personal workspace for studying Bitcoin markets with simulated capital.',
+    signature: 'The project separates market observations from simulated decisions. It is a research exercise with no live execution.',
+  },
+  {
+    slug: 'kiplu', name: 'KIPLU', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Objects","Design","Consumer"], stack: [],
+    oneLiner: 'A paired design for a foot spray and a small reusable shoe pod.',
+    signature: 'I’m exploring two moments that fit into the same routine. One product travels with you. The other stays inside the shoes between wears.',
+  },
+  {
+    slug: 'swippa', name: 'Swippa', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Objects","Design","Consumer"], stack: [],
+    oneLiner: 'A portable body wipe concept for freshening up away from home.',
+    signature: 'The design starts with the size of a pocket and works backwards to the folded wipe, its wrapper and how someone would open it on the move.',
+  },
+  {
+    slug: 'ata-toda', name: 'ATA TODA', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Design","Consumer"], stack: [],
+    oneLiner: 'A pocket-sized Nigerian Scotch bonnet sauce.',
+    signature: 'I want to take the pepper I miss when I eat out and give it a place in a bag. The packaging study centres on portion size and carrying a small amount of sauce.',
+  },
+  {
+    slug: 'build-back-home', name: 'Build Back Home', year: 2026, status: 'concept', origin: 'own',
+    tags: ["Commerce","Design"], stack: [],
+    oneLiner: 'A service concept for people in the diaspora starting a company in Nigeria.',
+    signature: 'The idea brings my sister’s legal background and my software work together. I’m exploring how a founder abroad could follow each step of setting up a company back home.',
+  },
+  {
+    slug: 'afterwork', name: 'Afterwork', year: 2026, status: 'prototype', origin: 'own',
+    tags: ["Mobile","Productivity"], stack: [],
+    oneLiner: 'A checklist for the hours after work, designed for the iPhone lock screen.',
+    signature: 'I wanted to see the next small thing to do without opening a planner and deciding all over again how to spend the evening.',
+  },
+]

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/profile' },
 }
 
-/** Three arguments the builds keep making, each cited from the builds themselves. */
+/** Three arguments the projects keep making, each cited from the projects themselves. */
 const PRINCIPLES = [
   {
     heading: 'A record you can check',
@@ -30,7 +30,7 @@ const PRINCIPLES = [
   },
   {
     heading: 'It works with the network off',
-    body: 'Most of what I build runs on your own machine with your own keys, and keeps running when the connection drops. Quire is a full thesis canvas with no login and no cloud. The Deposit Ledger is one SQLite file. Shelf stores notes as plain Markdown so the library outlives the app that made it.',
+    body: 'Most of what I build runs on your own machine with your own keys, and keeps running when the connection drops. Tokasi is a full thesis canvas with no login and no cloud. The Deposit Ledger is one SQLite file. Shelf stores notes as plain Markdown so the library outlives the app that made it.',
     cites: ['quire', 'the-deposit-ledger', 'shelf'],
   },
   {
@@ -40,7 +40,7 @@ const PRINCIPLES = [
   },
 ]
 
-/** The stack names that turn up in at least this many builds. */
+/** The stack names that turn up in at least this many projects. */
 const STACK_FLOOR = 3
 
 export default function ProfilePage() {
@@ -55,9 +55,7 @@ export default function ProfilePage() {
               {SITE.name} · {SITE.role}
             </p>
             <h1 className="display mt-4 text-[length:var(--text-h1)]">
-              I build for
-              <br />
-              myself first.
+              I make things I wish existed.
             </h1>
             <div className="prose-body mt-8 text-[1.0625rem]">
               {SITE.bio.map((para, i) => (
@@ -124,9 +122,9 @@ export default function ProfilePage() {
               {[
                 { k: 'Role', v: SITE.role },
                 { k: 'Based', v: SITE.location },
-                { k: 'Catalogued', v: `${COUNTS.builds} builds, ${PORTRAIT.from} to ${PORTRAIT.to}` },
-                { k: 'Source public', v: `${COUNTS.source} builds` },
-                { k: 'Live to open', v: `${COUNTS.live} builds` },
+                { k: 'Catalogued', v: `${COUNTS.builds} projects, ${PORTRAIT.from} to ${PORTRAIT.to}` },
+                { k: 'Source public', v: `${COUNTS.source} projects` },
+                { k: 'Live to open', v: `${COUNTS.live} projects` },
                 { k: 'Email', v: SITE.email },
               ].map((row) => (
                 <div
@@ -142,7 +140,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      {/* The three reasons a build exists, each with the builds that show it.
+      {/* The three reasons a build exists, each with the projects that show it.
           This is the part of the story the catalogue could not tell on its
           own: the same person, working three different ways. */}
       <section aria-labelledby="three-ways" className="mx-auto max-w-[1440px] px-5 md:px-10">
@@ -159,7 +157,7 @@ export default function ProfilePage() {
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="display text-[1.3rem]">{ORIGIN[o].label}</h3>
                 <span className="mono text-[length:var(--text-micro)] text-[var(--ink-2)]">
-                  {BY_ORIGIN[o].length} builds
+                  {BY_ORIGIN[o].length} projects
                 </span>
               </div>
               <p className="mt-3 text-[0.9375rem] leading-[1.65] text-[var(--ink-2)]">
@@ -191,7 +189,7 @@ export default function ProfilePage() {
         </div>
       </section>
 
-      {/* Counted from the stack lines of the builds, not kept by hand, so it
+      {/* Counted from the stack lines of the projects, not kept by hand, so it
           cannot list something the catalogue does not use. */}
       <section aria-labelledby="stack" className="mx-auto max-w-[1440px] px-5 pt-16 md:px-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-[var(--rule)] pt-10">
@@ -199,7 +197,7 @@ export default function ProfilePage() {
             What I work in
           </h2>
           <p className="max-w-[44ch] text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
-            Counted from the builds themselves. The number is how many of the{' '}
+            Counted from the projects themselves. The number is how many of the{' '}
             {COUNTS.builds} use it.
           </p>
         </div>
@@ -219,7 +217,7 @@ export default function ProfilePage() {
 
       <section className="mx-auto max-w-[1440px] px-5 pt-16 md:px-10">
         <h2 className="display border-t border-[var(--rule)] pt-10 text-[length:var(--text-h2)]">
-          What the builds keep arguing
+          What the projects keep arguing
         </h2>
 
         <div className="mt-8 grid gap-x-px gap-y-10 md:grid-cols-3">
@@ -256,7 +254,7 @@ export default function ProfilePage() {
             What the labels mean
           </h2>
           <p className="max-w-[44ch] text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
-            Every build says how far it got. I don’t quote usage or revenue figures
+            Every project says how far it got. I don’t quote usage or revenue figures
             anywhere on this site.
           </p>
         </div>
@@ -276,7 +274,7 @@ export default function ProfilePage() {
                   {STATUS[s].blurb}
                 </dd>
                 <dd className="mono text-[length:var(--text-micro)] text-[var(--ink-2)] md:text-right">
-                  {n} {n === 1 ? 'build' : 'builds'}
+                  {n} {n === 1 ? 'project' : 'projects'}
                 </dd>
               </div>
             )

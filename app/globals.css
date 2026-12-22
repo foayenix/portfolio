@@ -14,14 +14,14 @@
    ─────────────────────────────────────────────────────────────────────────── */
 
 @theme {
-  --color-paper: #e6e5df;
+  --color-paper: #fff9ec;
   --color-paper-hi: #f2f1ec;
   --color-paper-lo: #dad9d1;
-  --color-ink: #12233d;
-  --color-ink-2: #4e5c72;
+  --color-ink: #171511;
+  --color-ink-2: #585651;
   --color-rule: #c6c5bb;
   --color-flo: #e0316b;
-  --color-flo-deep: #c0184f;
+  --color-flo-deep: #bc164d;
   --color-on-flo: #fffdf9;
 
   --font-display: var(--font-archivo), 'Archivo', system-ui, sans-serif;
@@ -256,3 +256,4 @@
     }
   }
 }
+.upRight { display:inline-block; transform:rotate(-45deg);font-family:Arial,sans-serif }

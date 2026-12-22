@@ -25,7 +25,7 @@ export default function LivePreview({ name, url }: { name: string; url: string }
               Try it
             </h2>
             <p className="mt-2 text-[1rem] text-[var(--ink-2)]">
-              The real {name}, running live. Click around: nothing here is a mock-up.
+              Open the hosted version of {name} here or in a separate tab.
             </p>
           </div>
 

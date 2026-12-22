@@ -33,8 +33,7 @@ export default function LedgerPage() {
               All {LEDGER_COUNTS.repos} repositories on the account, read on 21 October 2026.
             </p>
             <p className="mt-4 max-w-[48ch] leading-[1.6] text-[var(--ink-2)]">
-              The catalogue shows {COUNTS.builds} builds. This shows everything behind it, so
-              you can see what was left out and why. {LEDGER_COUNTS.empty} repositories hold
+              The current catalogue includes {COUNTS.builds} projects. This earlier snapshot covers the software repositories at the time. {LEDGER_COUNTS.empty} repositories hold
               no files. {LEDGER_COUNTS.imported} hold code I did not write. The rest are
               either a build or an earlier run at one, and nothing is counted twice.
             </p>

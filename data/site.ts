@@ -10,7 +10,7 @@
 
 export const SITE = {
   name: 'Felix Ayeni',
-  role: 'AI Engineer · Full-stack Developer',
+  role: 'Creative Technologist & Inventor',
   location: 'United Kingdom',
 
   // The canonical address. Both this and foayenix.vercel.app serve the site;
@@ -19,7 +19,7 @@ export const SITE = {
 
   // The search-result and share-card sentence. One line, role first.
   description:
-    'AI engineer and full-stack developer in the UK. I build AI agents, local-first apps and the software a business runs on: for myself, for clients, and as ventures.',
+    'Explore Felix Ayeni’s worktable, from African traditional medicine and software to new objects, botanical drinks and stories.',
 
   // How I work, in one line, for the place the catalogue is introduced.
   how: 'I build for myself first. The rest is work for clients, and ventures I started.',
@@ -36,9 +36,9 @@ export const SITE = {
   // in common is not here: the homepage makes that argument twelve times over
   // and the profile makes it again below.
   bio: [
-    'I’m an AI engineer and full-stack developer in the United Kingdom. I work across web, iOS and Flutter, on agents, games and developer tooling.',
-    'Most of what I build starts as a problem I have. I wanted a training log that would not nag me, a backtester for a trading bot that had gone live without one, and somewhere to keep the AI answers worth rereading. Nobody asked for those. I built them because I wanted them to exist.',
-    'I also build for clients, mostly small businesses that need to run their own site or stock without calling a developer. And I start ventures. Sanko is still going and Proper is just starting; others have closed, and each one says so. All three kinds are in the catalogue, labelled as what they are.',
+    'I’m Felix, a Nigerian creative technologist and inventor based in England. I make things I wish existed.',
+    'My family works in herbal medicine. My own path has taken me through finance, data science and herbal medicine. All three show up here, sometimes in the same project.',
+    'I build software for clients and for myself. I also sketch objects, develop ideas with my family and write. The worktable is where I keep those parts of my life within reach of each other.',
   ],
 
   // The hiring route, said plainly rather than implied by a contact link.
@@ -62,5 +62,5 @@ export const SITE = {
 
 /** A mailto that opens with the build named, for the ones nobody can open. */
 export function walkthroughHref(buildName: string) {
-  return `mailto:${SITE.email}?subject=${encodeURIComponent(`Walkthrough: ${buildName}`)}`
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(`Enquiry about ${buildName}`)}`
 }

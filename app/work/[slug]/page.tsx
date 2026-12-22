@@ -1,3 +1,4 @@
+import { exhibits } from '@/data/exhibits'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -59,6 +60,8 @@ export default async function ProjectPage({ params }: Params) {
         >
           Back to the work
         </Link>
+        {exhibits.some(e => e.slug === slug) && <Link href={'/gallery/' + slug} className="ui ml-5 text-sm underline">Gallery view</Link>}
+        {slug === 'sanko' && <Link href="/notes" className="ui ml-5 text-sm underline">Field notes</Link>}
 
         <div className="mt-8 grid gap-8 border-b border-[var(--rule)] pb-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
@@ -134,7 +137,7 @@ export default async function ProjectPage({ params }: Params) {
               is the part of the page making a claim. */}
           <section className="self-start border-l-[3px] border-[var(--flo)] pl-6 md:pl-8">
             <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">
-              {p.story ? 'In more detail' : 'What makes it worth reading'}
+              {p.story ? 'In more detail' : 'The idea'}
             </h2>
             <p className="prose-body mt-3 text-[1.1875rem] leading-[1.62]">{p.signature}</p>
           </section>
@@ -158,11 +161,11 @@ export default async function ProjectPage({ params }: Params) {
                 </p>
               )}
               <p className="mono mt-3 text-[length:var(--text-micro)] text-[var(--ink-2)]">
-                Built {p.year}
+                {p.year}
               </p>
             </section>
 
-            <section>
+            {p.stack.length > 0 && <section>
               <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">Built with</h2>
               <ul className="mt-3 border-t border-[var(--rule)]">
                 {p.stack.map((s) => (
@@ -179,7 +182,7 @@ export default async function ProjectPage({ params }: Params) {
                   {p.stackNote}
                 </p>
               )}
-            </section>
+            </section>}
 
             {/* Every build ends in something a reader can do. Where there is
                 nothing to open, that is a walkthrough, and the page asks for
@@ -187,17 +190,16 @@ export default async function ProjectPage({ params }: Params) {
             {!p.live && !p.source && (
               <section>
                 <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">
-                  See it running
+                  Curious about this project?
                 </h2>
                 <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
-                  There is no public link for this one. I’ll show it to you on a call, code
-                  included.
+                  Get in touch to ask about the work and its current stage.
                 </p>
                 <a
                   href={walkthroughHref(p.name)}
                   className="ui mt-3 inline-flex h-9 items-center bg-[var(--flo-deep)] px-3.5 text-[0.8125rem] font-medium text-[var(--on-flo)] transition-opacity hover:opacity-90"
                 >
-                  Ask for a walkthrough
+                  Ask about {p.name}
                 </a>
               </section>
             )}

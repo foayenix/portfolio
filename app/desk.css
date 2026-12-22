@@ -1,0 +1,112 @@
+.desk {
+  --blue:#031497;
+  --print:url('/studio/table.webp');
+  height:100svh; min-height: max(540px, 49vw); max-height:90vw;
+  isolation:isolate; position:relative; overflow:hidden;
+  color:#fff7df; background:var(--blue); font-family:var(--font-display);
+}
+.desk::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  opacity:.62; mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23f)' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+}
+.desk nav {display:flex; align-items:center; gap:clamp(22px,3.25vw,80px); position:absolute; top:1%; width:100%; padding:0 3%;z-index:6; font-size:clamp(16px,1.5vw,30px); font-weight:550}
+.desk nav a {padding:9px 0}
+.desk nav a:hover {text-decoration:underline; text-underline-offset:5px}
+.desk a:focus-visible {outline:3px solid #ffed53; outline-offset:4px}
+.autograph {width:clamp(55px,6vw,135px); aspect-ratio:94/78; margin-right:auto;transform:rotate(-6deg);padding:0!important}
+.hello {position:absolute;top:49%; left:50%; transform:translate(-50%,-50%); width:max-content;text-align:center;pointer-events:none}
+.hello h1 {font-weight:900;font-size:9.1vw;letter-spacing:-.058em;word-spacing:.025em;line-height:1.02;padding-right:.05em}
+.hello p {font-weight:510;font-size:2.55vw;line-height:1.28;letter-spacing:-.02em}
+.hello span {display:block;position:absolute;top:111%;width:100%;font-size:min(3.1vw,5vh);line-height:1;transform:rotate(-3deg)}
+.hello svg {margin:.55vw auto 0;width:min(4.5vw,5vh)}
+.prop {position:absolute;display:block}
+.print,.leaf,.sprig,.clip {background-image:var(--print);background-repeat:no-repeat;background-size:var(--scale) auto;background-position:var(--pos)}
+.print {display:block;width:100%;height:100%;position:relative;clip-path:var(--cut);transition:transform .3s cubic-bezier(.2,.8,.25,1),filter .25s}
+a.prop {filter:drop-shadow(.6vw 1vw 0 #030e52);transition:filter .3s}
+a.prop:is(:hover,:focus-visible) {z-index:4;filter:drop-shadow(1vw 1.7vw 0 #030d50)}
+a.prop:is(:hover,:focus-visible) .print {transform:translateY(-1vw) rotate(var(--tilt,3deg)) scale(1.045);filter:brightness(1.08)}
+.caption {position:absolute;bottom:20%;left:50%;transform:translate(-50%,8px) rotate(-3deg);width:max-content;max-width:80vw;background:#fff7df;color:#12100c;padding:7px 14px;font-size:clamp(15px,1.3vw,24px);font-weight:620;opacity:0;pointer-events:none;transition:opacity .18s,transform .2s}
+.prop:is(:hover,:focus-visible) .caption {opacity:1;transform:translate(-50%,0) rotate(-3deg)}
+/* The percentages below use the original 1586 × 992 print.
+   scale = sheet width / crop width. Position = offset / remaining space. */
+.sanko {left:-1%;top:3%;width:min(36vw,58vh);aspect-ratio:633/516;--scale:250.55%;--pos:0 0;--cut:polygon(0 23%,43% 10%,48% 10%,78% 0,85% 0,88% 4%,99% 57%,98% 62%,55% 78%,56% 84%,50% 80%,0 99%)}
+.meanwhile {right:-1%;top:10%;width:min(26vw,43vh);aspect-ratio:470/480;--scale:337.45%;--pos:100% 11.5%;--tilt:-5deg;--cut:polygon(1% 65%,27% 5%,31% 6%,33% 3%,100% 15%,100% 72%,84% 99%,5% 69%)}
+.jibewa {bottom:2%;left:-.5%;width:min(38vw,62vh);aspect-ratio:592/269;--scale:267.9%;--pos:0 97%;--tilt:-3deg;--cut:polygon(0 18%,85% 1%,93% 2%,98% 8%,100% 61%,98% 71%,92% 75%,92% 80%,83% 81%,82% 77%,0 100%)}
+.time {position:absolute;width:57%;left:6%;top:39%;transform:rotate(-5.7deg)}
+.ayeni {bottom:-.5%;left:49%;transform:translateX(-50%);width:min(10.6vw,16vh);aspect-ratio:170/261;--scale:932.94%;--pos:47.5% 100%;--cut:polygon(20% 35%,31% 30%,33% 5%,38% 2%,63% 1%,70% 5%,71% 30%,85% 35%,94% 42%,98% 93%,86% 99%,17% 100%,6% 95%,5% 48%,9% 40%)}
+.proper {bottom:0;right:0;width:min(37vw,57vh);aspect-ratio:578/468;--scale:274.39%;--pos:100% 100%;--tilt:-3deg;--cut:polygon(0 100%,23% 73%,38% 4%,41% 0,100% 12%,100% 100%)}
+.ayeni .caption {bottom:70%}
+.proper .caption,.meanwhile .caption {left:41%}
+.jibewa .caption {bottom:57%}
+.sprig,.leaf,.clip {pointer-events:none;clip-path:var(--cut)}
+.sprig {left:46%;top:2%;width:20%;aspect-ratio:351/251;--scale:451.85%;--pos:59.2% 2%;--cut:polygon(4% 4%,18% 8%,42% 9%,56% 14%,69% 22%,78% 40%,81% 65%,88% 88%,86% 92%,75% 74%,44% 68%,25% 50%)}
+.leaf {left:2%;top:53%;width:min(17vw,25vh);aspect-ratio:281/195;--scale:564.4%;--pos:1.9% 65%;--cut:polygon(12% 98%,19% 65%,28% 34%,48% 12%,57% 4%,79% 4%,100% 15%,89% 25%,84% 53%,65% 73%,31% 86%)}
+.clip {left:57%;bottom:12%;width:8%;aspect-ratio:123/87;--scale:1289.43%;--pos:61.35% 86.4%;mix-blend-mode:lighten}
+@media(max-aspect-ratio: 6/5) {
+  .desk {max-height:127vw}
+  .sanko {top:5%;width:44vw}
+  .meanwhile {width:32vw;top:9%}
+  .sprig {left:47%;top:14%;width:17vw}
+  .leaf {top:59%;width:15vw}
+  .hello h1 {font-size:12.9vw}
+  .hello p {font-size:3.6vw}
+  .hello span {font-size:4.1vw}
+  .jibewa {bottom:9%;width:43vw}
+  .ayeni {width:15vw;left:51%}
+  .proper {width:42vw}
+  .clip {bottom:24%;left:55%}
+}
+@media(max-aspect-ratio: 4/5), (max-width:640px) and (orientation:portrait) {
+  .desk {max-height:235vw;min-height:158vw}
+  .desk nav {font-size:clamp(13px,3.65vw,18px);gap:4vw;padding:0 4vw;top:1.4%}
+  .autograph {width:13vw}
+  .sanko {top:10%;width:61vw;left:-5%}
+  .meanwhile {width:44vw;top:16%;right:-2%}
+  .sprig {top:8.5%;left:56%;width:21vw}
+  .hello {top:48%}
+  .hello h1 {font-size:16.4vw}
+  .hello p {font-size:5vw}
+  .hello span {font-size:7.2vw;top:130%}
+  .hello svg {width:10vw;margin-top:2vw}
+  .leaf {top:56%;width:18vw;left:1%}
+  .jibewa {width:53vw;bottom:17%}
+  .proper {width:55vw;bottom:0}
+  .ayeni {width:20vw;left:31%;bottom:0}
+  .clip {width:14%;bottom:29%;left:73%}
+  .caption {font-size:14px;max-width:50vw;line-height:1.2}
+  .ayeni .caption {left:54%}
+}
+@media(max-width:760px) and (orientation:landscape) {
+  .desk {min-height:340px}
+  .desk nav {font-size:14px}
+  .autograph {width:39px}
+  .meanwhile {top:12%}
+}
+.fresh {padding:6vw 5vw 0;max-width:1600px;margin:auto}
+.fresh div,.fresh>a {display:flex;justify-content:space-between;gap:24px;align-items:baseline;font-family:var(--font-display)}
+.fresh h2 {font-weight:800;font-size:clamp(2.4rem,6vw,6rem);line-height:1;letter-spacing:-.065em}
+.fresh div {padding:3rem 0;flex-wrap:wrap}
+.fresh>a {border-top:1px solid var(--rule);padding:1.5rem 0}
+.fresh strong {width:35%;font-size:clamp(1.25rem,2.4vw,2.45rem);line-height:1.1;letter-spacing:-.045em}
+.fresh span {flex:1;max-width:48ch;font:1.21rem/1.4 var(--font-body)}
+.fresh a:hover {color:var(--flo-deep)}
+.fresh div a,.fresh .seeAll {font-weight:600;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:650px){.fresh>a {display:grid;grid-template-columns:1fr auto;gap:10px}.fresh span {grid-column:1/3}.fresh strong {width:auto}.fresh b {grid-area:1/2}}
+@media(prefers-reduced-motion:reduce){.desk *, .desk a.prop {transition:none!important}.desk a.prop:is(:hover,:focus-visible) .print {transform:none}}
+@media (min-aspect-ratio: 13/20) and (max-aspect-ratio: 4/5) {
+ .desk {min-height:100svh}
+ .sanko {width:51vw;top:10%}
+ .meanwhile {width:36vw;top:13%}
+ .hello h1 {font-size:14.3vw}
+ .hello p {font-size:4.3vw}
+ .hello span {font-size:5.4vw}
+ .jibewa {width:42vw;bottom:9%}
+ .ayeni {width:13vw;left:49%}
+ .proper {width:45vw}
+ .clip {bottom:23%}
+ .leaf {width:15vw}
+}
+@media (max-width: 360px) {.desk nav {gap:3vw}}
+.proper {--cut:polygon(0 100%,23% 73%,38% 4%,41% 0,100% 16%,100% 100%)}
+.sanko .caption {bottom:32%}

@@ -1,16 +1,7 @@
-/**
- * The registration target: two plates, one navy, one fluorescent, offset by
- * the amount a real press would miss by. It appears exactly once per page, in
- * the wordmark.
- */
-export default function Mark({ className = '' }: { className?: string }) {
+export default function Mark() {
   return (
-    <span
-      aria-hidden
-      className={`relative inline-block h-[11px] w-[11px] shrink-0 ${className}`}
-    >
-      <span className="absolute left-0 top-0 h-[8px] w-[8px] bg-[var(--ink)]" />
-      <span className="absolute left-[3px] top-[3px] h-[8px] w-[8px] bg-[var(--flo)] mix-blend-multiply dark:mix-blend-screen" />
-    </span>
+    <svg width="32" height="29" viewBox="0 0 100 80" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M6 23L66 6M29 12Q19 32 12 72M6 47L51 31M24 68Q59 42 86 10L82 69M44 50L97 39"/>
+    </svg>
   )
 }
