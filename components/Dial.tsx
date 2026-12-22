@@ -376,12 +376,12 @@ export default function Dial({
         <div className={s.track} data-track aria-hidden="true" style={{ height: `${last * TRAVEL * 100 + 100}cqh` }} />
       </div>
 
-      {/* No JavaScript, no dial: the worlds become an ordinary page. */}
+      {/* No JavaScript, no dial: the worlds stack in the same scroller. It keeps
+          its size, which is what their layouts are chosen by. */}
       <noscript>
         <style>{`
-          [data-dial-root],[data-stage]{height:auto!important;overflow:visible!important;container-type:inline-size!important}
-          [data-scroller],[data-pin]{position:static!important;height:auto!important;overflow:visible!important}
-          [data-world]{position:relative!important;height:100vh!important;visibility:visible!important}
+          [data-pin],[data-stage]{position:static!important;height:auto!important;overflow:visible!important}
+          [data-world]{position:relative!important;height:100cqh!important;visibility:visible!important}
           [data-dial],[data-hint],[data-track]{display:none!important}
         `}</style>
       </noscript>
