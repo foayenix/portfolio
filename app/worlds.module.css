@@ -1,4 +1,4 @@
-/* The eight worlds on the homepage. The dial's own measurements (--d, --dx,
+/* The worlds on the homepage. The dial's own measurements (--d, --dx,
    --dy, --pad) come from components/Dial.module.css, which these sit inside. */
 
 .world {
@@ -221,7 +221,7 @@
 /* ── Sanko ────────────────────────────────────────────────────────────────── */
 
 .sanko {
-  background: #0d6638;
+  background: #080840;
   color: #fff;
 }
 
@@ -258,7 +258,7 @@
   font-size: clamp(21px, min(2.7cqw, 4.2cqh), 44px);
   font-weight: 600;
   line-height: 1.15;
-  color: #d9f58a;
+  color: #c8f35b;
 }
 
 .sanko .about {
@@ -273,7 +273,7 @@
 }
 
 .sanko .stage {
-  color: #d9f58a;
+  color: #c8f35b;
 }
 
 /* ── Quire ────────────────────────────────────────────────────────────────── */
@@ -353,6 +353,152 @@
 
 .left .text {
   max-width: 38ch;
+}
+
+/* ── Proper ───────────────────────────────────────────────────────────────── */
+
+.proper {
+  background: #fff radial-gradient(circle, #cfcfcf 1px, transparent 1.2px) 0 0 / 12px 12px;
+  color: #0b0b0b;
+}
+
+.proper .copy {
+  left: var(--pad);
+  top: 14cqh;
+  width: 37cqw;
+  gap: 26px;
+}
+
+.proper h2 {
+  font-size: clamp(42px, min(6.3cqw, 11cqh), 112px);
+}
+
+.proper .text {
+  max-width: 34ch;
+}
+
+.proper .layers {
+  position: absolute;
+  left: 43cqw;
+  top: 10cqh;
+  width: min(40cqw, 66cqh);
+}
+
+/* ── Football Frenzy ──────────────────────────────────────────────────────── */
+
+.pitch {
+  background: #050a10;
+  color: #fff;
+}
+
+.pitch .art {
+  position: absolute;
+  max-width: none;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 78cqw;
+  object-fit: cover;
+  object-position: 62% 40%;
+  mask-image: linear-gradient(90deg, transparent 0, #000 34%);
+}
+
+/* Keeps the words under the dial readable over the grass, and the links at the
+   top readable over the floodlights. */
+.pitch .wash {
+  inset: 0;
+  background:
+    radial-gradient(28cqw 26cqh at 86% 100%, rgba(3, 8, 10, 0.94) 24%, rgba(3, 8, 10, 0) 100%),
+    linear-gradient(180deg, rgba(5, 10, 16, 0.9) 58px, rgba(5, 10, 16, 0) 150px);
+}
+
+.pitch .copy {
+  left: var(--pad);
+  top: 15cqh;
+  width: 37cqw;
+  gap: 24px;
+}
+
+.pitch h2 {
+  font-size: clamp(56px, min(8.4cqw, 15cqh), 150px);
+  color: #cdff4f;
+}
+
+.pitch .text {
+  max-width: 31ch;
+}
+
+/* ── Dansville ────────────────────────────────────────────────────────────── */
+
+.beads {
+  background: #f4b9c0;
+  color: #3b0d18;
+}
+
+/* Laid out so the middle of the bracelet is the middle of the dial. */
+.beads .ring {
+  position: absolute;
+  max-width: none;
+  width: calc(var(--d) * 4.52);
+  left: calc(100% - var(--dx) - var(--d) * 2.315);
+  top: calc(100% - var(--dy) - var(--d) * 2.2);
+  transform: rotate(calc((var(--open) - 1) * 70deg));
+  transform-origin: 51.2% 58.9%;
+}
+
+.beads .copy {
+  left: var(--pad);
+  top: 14cqh;
+  width: 56cqw;
+  gap: 28px;
+}
+
+.beads h2 {
+  font-size: clamp(60px, min(9.6cqw, 17cqh), 170px);
+}
+
+.beads .text {
+  max-width: 38ch;
+}
+
+/* ── Tesi ─────────────────────────────────────────────────────────────────── */
+
+.tesi {
+  background: #17513b;
+  color: #fff;
+}
+
+.tesi .copy {
+  left: var(--pad);
+  bottom: 7cqh;
+}
+
+.tesi h2 {
+  font-size: clamp(56px, min(9.4cqw, 16cqh), 168px);
+}
+
+.tesi h2 span {
+  display: block;
+}
+
+.tesi .beside {
+  position: absolute;
+  left: var(--pad);
+  top: 13cqh;
+  width: 35cqw;
+}
+
+.tesi .beside .links {
+  margin-top: 14px;
+}
+
+.tesi .sheet {
+  position: absolute;
+  max-width: none;
+  right: var(--pad);
+  top: 13cqh;
+  width: min(53cqw, 84cqh);
+  border-radius: 6px;
 }
 
 /* ── Meanwhile ────────────────────────────────────────────────────────────── */
@@ -478,6 +624,7 @@
 
   /* A picture that bleeds off the top and melts into the ground. */
   .opening .shot,
+  .pitch .shot,
   .meanwhile .shot {
     position: relative;
     margin: -76px calc(var(--pad) * -1) -28px;
@@ -488,6 +635,7 @@
   }
 
   .opening .art,
+  .pitch .art,
   .meanwhile .art {
     inset: 0;
     width: 100%;
@@ -502,6 +650,7 @@
   }
 
   .opening .copy,
+  .pitch .copy,
   .meanwhile .copy {
     position: relative;
     inset: auto;
@@ -631,12 +780,99 @@
     border-radius: 12px;
   }
 
+  .proper h2 {
+    font-size: clamp(34px, 10.2cqw, 88px);
+  }
+
+  .proper .layers {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .pitch .wash {
+    inset: 0 0 auto;
+    width: auto;
+    height: 118px;
+    background: linear-gradient(180deg, rgba(5, 10, 16, 0.92) 28%, rgba(5, 10, 16, 0));
+  }
+
+  .pitch .art {
+    object-position: 50% 30%;
+  }
+
+  .pitch h2 {
+    font-size: clamp(40px, 12.4cqw, 108px);
+  }
+
+  .beads h2 {
+    font-size: clamp(46px, 14cqw, 124px);
+  }
+
+  .tesi h2 {
+    font-size: clamp(42px, 12.6cqw, 110px);
+  }
+
+  .tesi .beside {
+    position: static;
+    width: auto;
+    margin-top: 12px;
+  }
+
+  .tesi .beside .links {
+    margin-top: 6px;
+  }
+
+  .tesi .sheet {
+    position: static;
+    width: 100%;
+    height: 100%;
+    margin-top: 12px;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
   .meanwhile h2 {
     font-size: clamp(46px, 14.4cqw, 124px);
   }
 
   .rest .names {
     font-size: clamp(14.5px, min(4.3cqw, 2.35cqh), 27px);
+  }
+}
+
+/* A small phone. The names and the links matter more than the heading, which
+   the line above it has already said. */
+@container (orientation: portrait) and (max-height: 700px) {
+  .links .roomOnly,
+  .sanko h2 {
+    display: none;
+  }
+
+  .sanko .columns {
+    gap: 12px;
+  }
+}
+
+/* A small window that is no taller than it is wide. There is room beside the
+   dial here and not much above it, so the pictures go down the side. */
+@container (min-aspect-ratio: 1/1) and (max-width: 700px) and (min-height: 521px) {
+  .world {
+    padding-bottom: 24px;
+  }
+
+  .proper .layers,
+  .tesi .sheet,
+  .quire .canvas,
+  .left .window,
+  .uspass .phone {
+    width: calc(100cqw - var(--pad) * 2 - var(--dx) - var(--d) * 0.65);
+  }
+
+  .tesi .shot,
+  .quire .shot,
+  .uspass .shot {
+    overflow: hidden;
   }
 }
 
@@ -689,7 +925,21 @@
 
   .jibewa h2,
   .rest h2 {
-    font-size: min(9cqw, 18cqh);
+    font-size: min(9cqw, 17cqh);
+  }
+
+  /* Wider, so the links stay above the clock. */
+  .world.jibewa .copy {
+    width: 74cqw;
+    gap: 4px;
+  }
+
+  .jibewa .text {
+    max-width: none;
+  }
+
+  .jibewa .links {
+    gap: 0 16px;
   }
 
   .uspass h2 {
@@ -704,12 +954,12 @@
 
   .sanko .columns {
     top: 52px;
-    grid-template-columns: 47cqw 1fr;
+    grid-template-columns: 43cqw 1fr;
     gap: 3cqw;
   }
 
   .sanko .names {
-    font-size: min(6.8cqw, 14cqh);
+    font-size: min(6.2cqw, 14cqh);
   }
 
   .sanko .names small {
@@ -727,10 +977,10 @@
 
   .sanko .about .text,
   .sanko .about .links {
-    max-width: calc(50cqw - var(--pad) - var(--dx) - var(--d) * 0.65 - 12px);
+    max-width: calc(54cqw - var(--pad) - var(--dx) - var(--d) * 0.65 - 12px);
   }
 
-  .sanko .stage span {
+  .links .roomOnly {
     display: none;
   }
 
@@ -769,6 +1019,50 @@
     left: 47cqw;
     top: calc(52px + 24cqh);
     width: calc(53cqw - var(--dx) - var(--d) * 0.65 - 10px);
+  }
+
+  .proper h2 {
+    font-size: min(5cqw, 10.6cqh);
+  }
+
+  .proper .layers {
+    left: 46cqw;
+    top: 48px;
+    width: min(calc(54cqw - var(--dx) - var(--d) * 0.65 - 12px), calc(100cqh - 60px));
+  }
+
+  .pitch h2 {
+    font-size: min(7.4cqw, 15cqh);
+  }
+
+  .pitch .art {
+    width: 68cqw;
+  }
+
+  .beads h2 {
+    font-size: min(7.6cqw, 16cqh);
+  }
+
+  .tesi .copy {
+    bottom: auto;
+  }
+
+  .tesi h2 {
+    font-size: min(5.8cqw, 12cqh);
+  }
+
+  .tesi .beside {
+    top: calc(52px + 28cqh);
+    width: 41cqw;
+  }
+
+  .tesi .beside .links {
+    margin-top: 6px;
+  }
+
+  .tesi .sheet {
+    top: 52px;
+    width: min(49cqw, 88cqh);
   }
 
   .meanwhile h2 {

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import Dial from '@/components/Dial'
+import Layers from '@/components/Layers'
 import { COUNTS } from '@/data/projects'
 import { IN_ORDER } from '@/data/shelves'
 import { getWorld } from '@/data/worlds'
@@ -12,6 +13,10 @@ import s from './worlds.module.css'
 //
 // A new world is a section here, a line in STOPS, and its colours in
 // data/worlds.ts. The dial counts them for itself.
+//
+// There are twelve, like the hours on a clock, and that is the limit. Past it
+// the marks around the dial run together and the last worlds are too far away
+// to reach. To add one, take one off: it is still in the list.
 
 // When a screen is upright enough for worlds.module.css to stack each world.
 const UPRIGHT = '(orientation: portrait), (max-width: 700px) and (min-height: 521px)'
@@ -22,9 +27,13 @@ const STOPS = [
   { id: 'start', name: SITE.name },
   { id: 'jibewa', name: 'JÍBẸ́WÀ' },
   { id: 'uspass', name: 'Uspass' },
-  { id: 'sanko', name: 'Sanko' },
   { id: 'quire', name: 'Quire' },
+  { id: 'sanko', name: 'Sanko' },
   { id: 'left-running', name: 'Left Running' },
+  { id: 'proper', name: 'Proper' },
+  { id: 'football-frenzy', name: 'Football Frenzy' },
+  { id: 'dansville-accessories', name: 'Dansville' },
+  { id: 'tesi', name: 'Tesi' },
   { id: 'meanwhile', name: 'Meanwhile' },
   { id: 'more', name: `${REST.length} more` },
 ]
@@ -144,46 +153,6 @@ export default function Home() {
         </picture>
       </World>
 
-      <World id="sanko" label="Sanko" className={s.sanko}>
-        <div className={s.columns}>
-          <div>
-            <ul className={`${s.big} ${s.names}`}>
-              <li>
-                <span lang="yo">Ewúro</span>
-                <small>Yorùbá</small>
-              </li>
-              <li>
-                <span lang="ig">Onugbu</span>
-                <small>Igbo</small>
-              </li>
-              <li>
-                <span lang="ha">Shuwaka</span>
-                <small>Hausa</small>
-              </li>
-              <li>
-                <span>Bitter leaf</span>
-                <small>English</small>
-              </li>
-            </ul>
-            <p className={s.filed}>One plant. Sanko files it as Vernonia amygdalina.</p>
-          </div>
-          <div className={s.about}>
-            <h2 className={s.big}>Sanko</h2>
-            <p className={s.text}>
-              Practitioners of African traditional medicine send a WhatsApp message in their own
-              language. Sanko turns it into a record they won’t lose.
-            </p>
-            <p className={`${s.text} ${s.stage}`}>
-              Built, not yet in use.
-              <span className={s.wideOnly}> The pilot is waiting on a WhatsApp number.</span>
-            </p>
-            <p className={s.links}>
-              <Link href="/work/sanko">How Sanko works</Link>
-            </p>
-          </div>
-        </div>
-      </World>
-
       <World id="quire" label="Quire" className={s.quire}>
         <div className={s.copy}>
           <h2 className={s.big}>Quire</h2>
@@ -209,6 +178,47 @@ export default function Home() {
         </picture>
       </World>
 
+      <World id="sanko" label="Sanko" className={s.sanko}>
+        <div className={s.columns}>
+          <div>
+            <ul className={`${s.big} ${s.names}`}>
+              <li>
+                <span lang="yo">Ewúro</span>
+                <small>Yorùbá</small>
+              </li>
+              <li>
+                <span lang="ig">Onugbu</span>
+                <small>Igbo</small>
+              </li>
+              <li>
+                <span lang="ha">Shuwaka</span>
+                <small>Hausa</small>
+              </li>
+              <li>
+                <span>Bitter leaf</span>
+                <small>English</small>
+              </li>
+            </ul>
+            <p className={s.filed}>One plant. Sanko files it as Gymnanthemum amygdalinum.</p>
+          </div>
+          <div className={s.about}>
+            <h2 className={s.big}>Sanko</h2>
+            <p className={s.text}>
+              Practitioners of African medicine send a WhatsApp message in their own language. Sanko
+              drafts a record for them to check.
+            </p>
+            <p className={`${s.text} ${s.stage}`}>In private testing.</p>
+            <p className={s.links}>
+              <a href="https://www.sanko.africa">Visit sanko.africa</a>
+              <a href="https://www.sanko.africa/plants/">Look up a plant</a>
+              <Link href="/work/sanko" className={s.roomOnly}>
+                How it works
+              </Link>
+            </p>
+          </div>
+        </div>
+      </World>
+
       <World id="left-running" label="Left Running" className={s.left}>
         <img
           className={s.window}
@@ -232,6 +242,102 @@ export default function Home() {
             <Link href="/work/left-running">How it works</Link>
           </p>
         </div>
+      </World>
+
+      <World id="proper" label="Proper" className={s.proper}>
+        <div className={s.copy}>
+          <h2 className={s.big}>You built it. Now know how it works.</h2>
+          <p className={s.text}>
+            Proper reads a project you made with AI. It shows what each part does, what’s missing,
+            and the file behind every finding.
+          </p>
+          <p className={s.links}>
+            <a href="https://proper-nu.vercel.app">Try the demo</a>
+            <Link href="/work/proper">How it works</Link>
+          </p>
+        </div>
+        <Layers className={`${s.shot} ${s.layers}`} />
+      </World>
+
+      <World id="football-frenzy" label="Football Frenzy" className={s.pitch}>
+        <picture className={s.shot}>
+          <source media={UPRIGHT} srcSet="/worlds/pitch-tall.webp" />
+          <img
+            className={s.art}
+            src="/worlds/pitch-wide.webp"
+            alt="Two blocky footballers chasing a ball under floodlights, one in lime green and one in purple."
+            decoding="async"
+            fetchPriority="low"
+          />
+        </picture>
+        <div className={s.wash} aria-hidden="true" />
+        <div className={s.copy}>
+          <h2 className={s.big}>Settle it on the pitch</h2>
+          <p className={s.text}>
+            Football Frenzy is five-a-side football you manage. Win cups, survive the wage bill, or
+            send a friend your share code.
+          </p>
+          <p className={`${s.text} ${s.wideOnly}`}>
+            These two are from the new version, now in private beta.
+          </p>
+          <p className={s.links}>
+            <a href="https://ff-101.vercel.app">Play the open version</a>
+            <Link href="/work/football-frenzy">How it works</Link>
+          </p>
+        </div>
+      </World>
+
+      <World
+        id="dansville-accessories"
+        label="Dansville Accessories"
+        className={s.beads}
+      >
+        <img
+          className={s.ring}
+          src="/worlds/bracelet.webp"
+          alt="A bracelet of polished black beads with two amber ones, laid in a ring around the dial."
+          decoding="async"
+          fetchPriority="low"
+        />
+        <div className={s.copy}>
+          <h2 className={s.big}>A shop run from a phone</h2>
+          <p className={s.text}>
+            Dansville sells beaded bracelets. The owner photographs one, sets the price, and it’s in
+            the shop about thirty seconds later. No developer.
+          </p>
+          <p className={s.links}>
+            <a href="https://dansville.co.uk">Visit the shop</a>
+            <Link href="/work/dansville-accessories">How it works</Link>
+          </p>
+        </div>
+      </World>
+
+      <World id="tesi" label="Tesi" className={s.tesi}>
+        <div className={s.copy}>
+          <h2 className={s.big}>
+            <span>New chat.</span> <span>Same project.</span>
+          </h2>
+        </div>
+        <div className={s.beside}>
+          <p className={s.text}>
+            Tesi keeps your plan and the place you stopped, so a different AI can carry on. The plan
+            changes only when you approve it.
+          </p>
+          <p className={s.links}>
+            <a href="https://tesi-drab.vercel.app">Try the sample</a>
+            <Link href="/work/tesi">How it works</Link>
+          </p>
+        </div>
+        <picture className={s.shot}>
+          <source media={UPRIGHT} srcSet="/worlds/tesi-tall.webp" />
+          <img
+            className={s.sheet}
+            src="/worlds/tesi-wide.webp"
+            alt="A sample project in Tesi: the approved plan for a weekend food market, beside the next step and an idea that isn’t in the plan yet."
+            decoding="async"
+            fetchPriority="low"
+          />
+        </picture>
       </World>
 
       <World id="meanwhile" label="Meanwhile" className={s.meanwhile}>

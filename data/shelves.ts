@@ -38,12 +38,14 @@ export const SHELVES: Shelf[] = [
     name: 'Traditional medicine',
     items: [
       ['sanko', 'Practitioners’ records, kept by WhatsApp'],
-      ['sanko-africa', 'Why African traditional medicine is worth documenting'],
+      ['sanko-atlas', 'Finds the plant behind a local name'],
+      ['sanko-africa', 'Sanko’s own site, with a demo to try'],
       ['sanko-funding-radar', 'Finds grants for Sanko, with sources and deadlines'],
       ['sanko-vision-demo', 'One record, seen by four different people'],
       ['the-deposit-ledger', 'Logs daily research and a medicinal-plant corpus'],
       ['yemkem-school', 'A herbal-medicine school’s courses and public pages'],
       ['ybs', 'Stock and sales for a herbal-medicine maker'],
+      ['yemkem-apothecary', 'A shop design for a Lagos herbal house'],
     ],
   },
   {
@@ -68,6 +70,7 @@ export const SHELVES: Shelf[] = [
       ['study-local', 'Turns a text, PDF or video into a study plan'],
       ['ai-engineering-commons', 'A community knowledge hub for AI engineers'],
       ['xbm', 'Makes your X bookmarks searchable'],
+      ['fieldwork', 'My own study portal for AI and robotics'],
     ],
   },
   {
@@ -80,6 +83,7 @@ export const SHELVES: Shelf[] = [
       ['edo', 'Tests a website like a real user before launch'],
       ['bob', 'Can software draw a house an engineer would sign off?'],
       ['tbot', 'Tests a currency-trading bot against the past'],
+      ['investment-os', 'Tests Bitcoin ideas with pretend money'],
       ['portfolio', 'The site you’re on'],
     ],
   },

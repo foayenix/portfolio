@@ -1,0 +1,19 @@
+/* How far each plate is lifted off the bottom one, in the drawing's own units. */
+
+.data {
+  transform: none;
+}
+
+.server {
+  transform: translateY(calc((1 - var(--open, 1)) * 92px));
+}
+
+.screen {
+  transform: translateY(calc((1 - var(--open, 1)) * 184px));
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+}

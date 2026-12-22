@@ -1,11 +1,11 @@
 # Felix Ayeni, inventor
 
-A brass dial with worlds behind it, a list of 47 builds, and a ledger of the
+A brass dial with worlds behind it, a list of 51 builds, and a ledger of the
 repositories they came from. Next.js 15 (App Router) + React 19 + TypeScript +
 Tailwind v4. No database and no CMS: every page renders from the files in
 `data/` and ships as static HTML.
 
-The homepage is one dial. Turning it opens eight worlds: an opening, six builds
+The homepage is one dial. Turning it opens twelve worlds: an opening, ten builds
 each in its own colours, and everything else by name. The rest of the site is
 quieter on purpose, and every build carries a `status`, so nothing on the dial
 can look more finished than it is.
@@ -42,7 +42,8 @@ swap instead of growing.
   `--d`, `--dx` and `--dy` in `Dial.module.css` are for: change the dial's size
   or place there and the picture follows.
 - **Four layouts**, all in `app/worlds.module.css`: wide, upright (phones, and
-  tablets held up), phones on their side, and nearly square. They are container
+  tablets held up), phones on their side, and nearly square, with small changes
+  for a very small phone and a small squarish window. They are container
   queries. The one in `UPRIGHT` in `app/page.tsx` picks the upright pictures and
   has to say the same thing as the upright layout.
 
@@ -67,7 +68,7 @@ worlds on the dial, whose words are part of their drawing and live in
 
 | File | What it holds |
 |---|---|
-| `data/projects.ts` | All 47 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, an optional `venture` state, `featured`, `flagship`, `shots`, an optional `caseStudy`, and optional `live` / `site` / `source` URLs. `live` is the build itself, running. `site` is a public page about it, for a build a visitor cannot open. |
+| `data/projects.ts` | All 51 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, an optional `venture` state, `featured`, `flagship`, `shots`, an optional `caseStudy`, and optional `live` / `site` / `source` URLs. `live` is the build itself, running. `site` is a public page about it, for a build a visitor cannot open. |
 | `data/shelves.ts` | The groups on `/work`, and one plain line for each build. A build missing from it, or on two shelves, fails the build. |
 | `data/worlds.ts` | Which builds have a world on the dial, and its two colours. |
 | `data/site.ts` | Name, title, role, the opening line, canonical URL, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
@@ -150,7 +151,7 @@ card always resolves to a definition a reader can find.
 
 `built` is the honest majority: finished, running, never released. The way to
 move a build out of it is to deploy it, not to reword it. Where a build is held up by something outside the code, `statusNote` says
-what — a blocked pilot, a private repository, a site only the owner runs.
+what: a pilot that has not started, a private repository, a site only the owner runs.
 
 ### Case studies
 
@@ -207,8 +208,9 @@ Adding a build is one object in `data/projects.ts` and one line in
 routes, the last world on the dial and every count on the site derive from them.
 
 Giving a build a world is a row in `data/worlds.ts`, a `<World>` in
-`app/page.tsx` and its styles in `app/worlds.module.css`. The dial turns 45
-degrees a world, so eight fills the circle: a new one should replace one.
+`app/page.tsx` and its styles in `app/worlds.module.css`. The dial counts the
+worlds and turns one mark for each. Twelve is the limit, like the hours on a
+clock: a new one should replace one, and the one it replaces is still in the list.
 
 The share card, `app/opengraph-image.jpg`, is a picture of the opening at
 1200 × 630. Take it again if the opening changes.
@@ -217,7 +219,7 @@ The share card, `app/opengraph-image.jpg`, is a picture of the opening at
 
 ```
 app/
-  page.tsx            the dial and its eight worlds
+  page.tsx            the dial and its twelve worlds
   worlds.module.css   how each world is drawn, in four layouts
   (site)/             every other page, inside the nav and footer
     work/page.tsx     all the builds, by what they are for

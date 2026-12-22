@@ -9,7 +9,8 @@ import type { IconName } from '@/components/Icon'
 // from its deployed pages; its stackNote says so.
 // The wording has been edited since; the facts have not. `live` and `source`
 // are only set where the URL was checked and returned 200, last on 22 October
-// 2026 against every entry at once; a missing link means no link is rendered. A build whose code is private gets no `source`, and
+// 2026 against every entry at once, and on 22 December 2026 for the ones that
+// changed that day; a missing link means no link is rendered. A build whose code is private gets no `source`, and
 // never a link to a nearby public repository standing in for it.
 
 /**
@@ -203,7 +204,7 @@ export const PROJECTS: Project[] = [
     venture: { state: 'starting' },
     flagship: 2,
     statusNote:
-      'The hosted prototype is open and linked below. It is the GitHub-scanning build rather than the local one most of this page describes, and the source for either is private, so the determinism still has to be taken on a walkthrough.',
+      'A beta is open and linked below. It runs on sample projects and needs no sign-in. Most of this page describes the local version. The source for both is private, so the determinism still has to be taken on a walkthrough.',
     featured: true,
     oneLiner:
       'A reader for software built with AI: point it at a repository and it returns project intelligence you can inspect, from a health score down to the individual checks behind it, the findings and their evidence, and a map of how the files connect.',
@@ -211,7 +212,7 @@ export const PROJECTS: Project[] = [
       'The scanner is deterministic and offline. It uses the Node standard library and nothing else, makes no network call, and never writes to the repository it reads. The optional local explanation layer sits on top of those facts and cannot change a finding or a score. On the project map a solid line was read from the import graph and a dashed one is only the scanner’s own grouping of file paths, so a line never looks more certain than the evidence behind it. Comprehension is left unscored: each area reads “No evidence yet” until you answer for it.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Node', 'Ollama'],
     tags: ['Web', 'Tool', 'AI', 'Local-first'],
-    live: 'https://proper-product-prototype.vercel.app',
+    live: 'https://proper-nu.vercel.app',
     story: {
       forWho: 'anyone taking over someone else’s code',
       before: 'Code arrives faster than anyone can read it, and the quick answers come from an AI you cannot check.',
@@ -223,8 +224,8 @@ export const PROJECTS: Project[] = [
         { icon: 'target', title: 'Follow the evidence', text: 'Open any finding and land on the line behind it.' },
       ],
       promises: [
-        { icon: 'offline', text: 'Never goes online' },
-        { icon: 'lock', text: 'Never changes your code' },
+        { icon: 'offline', text: 'The local version never goes online' },
+        { icon: 'lock', text: 'A scan never changes your code' },
         { icon: 'repeat', text: 'Same result every time' },
       ],
     },
@@ -356,15 +357,15 @@ export const PROJECTS: Project[] = [
     venture: { state: 'running' },
     flagship: 3,
     statusNote:
-      'The pilot is blocked on a Meta production number, so no practitioner is using it yet. A browser simulator runs the same agent loop, every tool call and its result shown beside the reply.',
+      'In private testing, and people can apply to join. The proposed pilot, twenty-five practitioners in Lagos and Ogun, is still looking for a partner.',
     featured: true,
     oneLiner:
       'A WhatsApp agent that lets African traditional-medicine practitioners document herbal formulations and track the patients they treat, by text, voice note or photograph, in English, Yorùbá, Igbo, Hausa or Pidgin.',
     signature:
-      'There are no keywords and no fixed conversation steps. An inbound message becomes content blocks and enters a tool-calling loop with twenty-two tools, and every executor resolves records by short code scoped to the calling practitioner, so a hallucinated FM-00042 comes back as “not found” and never as another practitioner’s patient. Conversation memory is replayed for 24 hours, so the agent picks up mid-thought across restarts and redeploys, and rapid-fire messages are debounced into a single turn. Local plant names map to botanical Latin through a resolver built from cited literature: its build report records 347 unique names and 226 taxa published from three sources, and 152 rows withheld because they came from the original unverified list. The 152 are not a smaller version of the 347; they are what was thrown out. The evaluation set makes no model call until at least a hundred cases carry a practitioner’s approval, and an admin review, a correction row or a synthetic paraphrase does not count. With the pilot blocked on a Meta production number, a simulator serves the same agent loop in a browser, every tool call and its result shown beside the reply, so you can see that a formulation reached the vault.',
+      'There are no keywords and no fixed conversation steps. An inbound message becomes content blocks and enters a tool-calling loop with twenty-two tools, and every executor resolves records by short code scoped to the calling practitioner, so a hallucinated FM-00042 comes back as “not found” and never as another practitioner’s patient. Conversation memory is replayed for 24 hours, so the agent picks up mid-thought across restarts and redeploys, and rapid-fire messages are debounced into a single turn. Local plant names map to botanical Latin through published surveys: 1,042 names and 447 accepted species from ten sources. Where two surveys give one name to different plants, which happens to 45 of them, Sanko shows both and picks neither. The evaluation set makes no model call until at least a hundred cases carry a practitioner’s approval, and an admin review, a correction row or a synthetic paraphrase does not count. A simulator serves the same agent loop in a browser, every tool call and its result shown beside the reply, so you can see that a formulation reached the vault.',
     stack: ['Node.js 20', 'Express 5', 'WhatsApp Cloud API', 'Supabase', 'PostgreSQL', 'Ollama', 'Whisper', 'Claude'],
     stackNote:
-      'The agent replaced this build’s own six keyword-driven flows; before those, an MVP on Python, Flask, Twilio and Airtable. The model layer takes either backend: a local Ollama server running qwen2.5:32b is the default, and Anthropic is the alternative, so where a practitioner’s message goes is a configuration fact and not a claim this page can make for you. Three earlier repositories survive as lineage rather than as the build: foayenix/sanko (the Flask MVP), foayenix/sanko-mvpp (the Node keyword bot) and foayenix/sanko-web (the first public page). The project’s own page is at sanko.africa; it is the pitch rather than the agent, so it is not linked above as something to open.',
+      'The agent replaced this build’s own six keyword-driven flows; before those, an MVP on Python, Flask, Twilio and Airtable. The model layer takes either backend: a local Ollama server running qwen2.5:32b is the default, and Anthropic is the alternative, so where a practitioner’s message goes is a configuration fact and not a claim this page can make for you. Three earlier repositories survive as lineage rather than as the build: foayenix/sanko (the Flask MVP), foayenix/sanko-mvpp (the Node keyword bot) and foayenix/sanko-web (the first public page). The project’s own page is at sanko.africa. It explains the agent and is not the agent, so it has an entry of its own here, and so does the public plant index.',
     tags: ['WhatsApp', 'AI', 'Health', 'Social impact'],
     story: {
       forWho: 'African traditional-medicine practitioners',
@@ -379,14 +380,14 @@ export const PROJECTS: Project[] = [
       promises: [
         { icon: 'language', text: 'English, Yorùbá, Igbo, Hausa, Pidgin' },
         { icon: 'mic', text: 'Voice notes understood' },
-        { icon: 'globe', text: '347 plant names, each traced to a published source' },
+        { icon: 'globe', text: '1,042 plant names, traced to published surveys' },
       ],
     },
     caseStudy: {
       problem:
         'A practitioner keeps formulations and patient histories on paper, in a language and a plant vocabulary a structured form will not accept. The record is the practice, and it is the part that does not survive.',
       role:
-        'Solo build: the agent loop and its twenty-two tools, the executors and their scoping rules, the voice and image intake, the Nigerian plant-name lookup, the evaluation harness and its approval gate, and the browser simulator that stands in for the blocked pilot.',
+        'Solo build: the agent loop and its twenty-two tools, the executors and their scoping rules, the voice and image intake, the Nigerian plant-name lookup, the evaluation harness and its approval gate, and the browser simulator that runs the same loop without WhatsApp.',
       hard:
         'The invented identifier. There are no fixed steps, so the agent can produce a plausible record code like FM-00042 and ask for it. Every executor resolves records by short code scoped to the calling practitioner, so an invented code comes back as “not found” rather than as another practitioner’s patient. That scoping is a query predicate in the executor and not a line in the prompt, because a prompt is a request and a predicate is not.',
       decision:
@@ -399,11 +400,11 @@ export const PROJECTS: Project[] = [
         'Read src/agent/tools.js for all twenty-two tools, and the executors beside it for the scoping predicate that makes an invented code fail.',
       ],
       limits:
-        'No practitioner is using it; the pilot is blocked on a Meta production number. The evaluation set has not reached the hundred practitioner-approved cases it needs before it makes a single model call. The resolver publishes 347 names against 226 taxa, so anything outside that gets no botanical mapping, and 42 more rows are held back with their taxonomy unresolved. Of the four languages it covers, Yorùbá carries 305 names and Igbo carries 4. The simulator is password-protected, because it writes to the live database and spends credits, so the source is what an outside reader can check.',
+        'It is in private testing and the wider pilot has not started. The evaluation set has not reached the hundred practitioner-approved cases it needs before it makes a single model call. The plant index holds what ten surveys wrote down and no more, so a name missing from it has not been read yet. It is uneven too: 428 names are Yorùbá, 209 are Hausa and 84 are Igbo. The names were checked against a taxonomy database by machine, and no botanist has reviewed them. The simulator is password-protected, because it writes to the live database and spends credits, so the source is what an outside reader can check.',
     },
     diagram: {
       name: 'sanko',
-      alt: 'A message arrives from the WhatsApp Cloud API, where the pilot is blocked, or from a browser simulator running the same agent loop. Intake turns text, a voice note or a photograph into the same content blocks. A tool-calling loop with twenty-two tools runs over them, and every executor resolves records by short code scoped to the calling practitioner, so an invented code returns not found.',
+      alt: 'A message arrives from the WhatsApp Cloud API or from a browser simulator running the same agent loop. Intake turns text, a voice note or a photograph into the same content blocks. A tool-calling loop with twenty-two tools runs over them, and every executor resolves records by short code scoped to the calling practitioner, so an invented code returns not found.',
     },
     source: 'https://github.com/foayenix/sanko-core',
   },
@@ -730,6 +731,15 @@ export const PROJECTS: Project[] = [
         { icon: 'check', title: 'Approve it yourself', text: 'The plan changes only when you say so.' },
       ],
     },
+    shots: [
+      {
+        src: '/worlds/tesi-wide.webp',
+        w: 1662,
+        h: 792,
+        alt: 'A sample project in Tesi: the approved plan for a weekend food market, beside the next step and an idea that isn’t in the plan yet.',
+        caption: 'The sample project. An idea stays in pencil until you approve it.',
+      },
+    ],
     site: {
       url: 'https://tesi-drab.vercel.app',
       label: 'Try the sample project',
@@ -852,7 +862,7 @@ export const PROJECTS: Project[] = [
     status: 'live',
     origin: 'venture',
     statusNote:
-      'Open and linked below. The source is private, so the re-simulation claim below is still a walkthrough rather than something you can read.',
+      'The first version is open and linked below. A new one, with live matches, draft duels and a cast of its own, is in private beta and needs a pass. The source is private, so the re-simulation claim below is still a walkthrough rather than something you can read.',
     featured: true,
     oneLiner:
       'A fast five-a-side football sim with leagues, cups, momentum cards, training, a transfer market, seasons, wages and aging.',
@@ -860,9 +870,23 @@ export const PROJECTS: Project[] = [
       'A deterministic, replayable match engine: every match is a snapshot pair, a seed and a decision log, and it re-simulates server-side from an identical prefix, so the server decides whether a mid-match card play was legal. Anonymous cookie-keyed worlds with recovery codes, friends’ leagues and cups via share codes, and a full economy with wages, aging and retirement.',
     stack: ['Next.js 14', 'TypeScript', 'Tailwind', 'PostgreSQL', 'HTML Canvas'],
     stackNote:
-      'A 2025 build of the same idea took a different shape, a fantasy draft game on Express, Socket.IO and React. It is a separate codebase, and not an earlier commit of this one.',
+      'A 2025 build of the same idea took a different shape, a fantasy draft game on Express, Socket.IO and React. It is a separate codebase, and not an earlier commit of this one. The new version is on Next.js 16, and keeps this one inside it as Original Career.',
     tags: ['Web', 'Game'],
     live: 'https://ff-101.vercel.app',
+    site: {
+      url: 'https://football-frenzy-matchday.vercel.app',
+      label: 'See the new version',
+      note: 'It is a private beta, so you need a pass to play.',
+    },
+    shots: [
+      {
+        src: '/worlds/pitch-wide.webp',
+        w: 1536,
+        h: 1024,
+        alt: 'Two blocky footballers chasing a ball under floodlights, one in lime green and one in purple.',
+        caption: 'Two of the cast from the new version.',
+      },
+    ],
     diagram: {
       name: 'football-frenzy',
       alt: 'A world is kept by a cookie and a recovery code rather than an account. Matches run on canvas in the browser and produce a snapshot pair, a seed and a decision log. The server replays the match from an identical prefix, so a mid-match card play counts only if the replay produces it. Worlds, squads, fixtures and the economy live in PostgreSQL, and friends join leagues by share code.',
@@ -1345,7 +1369,7 @@ export const PROJECTS: Project[] = [
     status: 'client',
     origin: 'client',
     statusNote:
-      'Built to be handed over and edited without a developer. There is no deployment of mine to link.',
+      'Built to be handed over and edited without a developer. My own copy is linked below. I can’t say from here whether the restaurant is using it.',
     oneLiner: 'A restaurant site for Arena Lounge, built to be handed over and edited without a developer.',
     signature:
       'The entire menu lives in one data file and the contact details sit at the top of one page component, so the owner edits content in two known places. No environment variables and no database; it deploys as-is.',
@@ -1359,6 +1383,7 @@ export const PROJECTS: Project[] = [
         { icon: 'globe', title: 'Goes live as it is', text: 'No database and no settings to configure.' },
       ],
     },
+    live: 'https://arenalounge1.vercel.app',
     source: 'https://github.com/foayenix/arena-opai',
   },
   {
@@ -1630,30 +1655,140 @@ export const PROJECTS: Project[] = [
     origin: 'venture',
     venture: { state: 'running' },
     oneLiner:
-      'Sanko’s public case: what documenting African traditional medicine properly would be worth, argued to practitioners, research teams and funders without claiming any of it has happened yet.',
+      'Sanko’s own site: what it is for, how a voice note becomes a record, and how to ask to test it.',
     signature:
-      'The centre of the page is a record that does not exist. One formulation, projected eight years forward: 1,043 treatment episodes, 82% reporting meaningful improvement, 12 days to improvement, 9 named practitioners. Directly under it, in the same panel, the line that makes the page worth reading: projected figures, not observed data, and documentation is not evidence of efficacy. The argument it leaves is the honest one: a record like that cannot be assembled retrospectively, so it exists only if someone started years earlier. Beside it sits the opposite scale, day one of that same record: a 34-second Yorùbá voice note, “ewe dongoyaro”, resolved to Azadirachta indica with the local name kept primary and the practitioner’s name on it. The plant-name count on the page is read from the live resolver rather than typed into the copy.',
+      'The demo teaches one thing, which is to check. A practitioner’s voice note says dried leaves, the draft says fresh, and you have to correct it before it will save. The record is fictional and the page says so beside it. The next section makes the same point with plants: two Nigerian surveys give the name Efirin to two different species, so the page prints both and says the name alone can’t identify the plant in your hand. What is being tested, what is only proposed and what is still a preview are labelled as three different things.',
     stack: ['HTML', 'CSS', 'JavaScript', 'schema.org'],
     stackNote:
-      'No framework: one stylesheet, a config and an app script, plus a small script whose only job is to fetch the current plant-name count so the page cannot drift from the data. Organization and WebSite structured data, area served Nigeria and West Africa.',
+      'No framework. The page and its demo work from plain HTML, CSS and a script, and the text of the demo is still there with scripts off.',
     tags: ['Web', 'Health', 'Social impact', 'Design'],
     live: 'https://sanko.africa',
     story: {
-      forWho: 'practitioners, researchers and funders',
-      before: 'Generations of practice held in memory and in handwritten books, and almost none of it outliving the practitioner.',
-      after: 'A case for writing it down, with the arithmetic shown and the limits stated on the same screen.',
+      forWho: 'practitioners, partners and researchers',
+      before: 'Generations of practice held in memory and in handwritten books, and lost when their keeper is.',
+      after: 'One place that explains how to write it down, and who keeps control of it.',
       steps: [
-        { icon: 'mic', title: 'It starts with a voice note', text: 'In the practitioner’s own language, on WhatsApp. Nothing to install.' },
-        { icon: 'archive', title: 'It becomes a record', text: 'Plants, parts, preparation and doses, with the local name kept primary.' },
-        { icon: 'chat', title: 'The agent follows up', text: 'It asks the patient’s permission, then checks in on day three and day seven.' },
-        { icon: 'chart', title: 'Years later it is worth something', text: 'The hundredth entry against one formulation, every source still named.' },
+        { icon: 'mic', title: 'It starts with a voice note', text: 'Or a message, or a photo of a notebook page, on WhatsApp.' },
+        { icon: 'pen', title: 'Check the draft', text: 'The demo has a mistake in it. You correct it before it saves.' },
+        { icon: 'search', title: 'Look a plant up', text: 'The Atlas follows a local name back to the survey it came from.' },
+        { icon: 'users', title: 'Ask to join', text: 'Practitioners can apply to test it, and partners can back the pilot.' },
       ],
       promises: [
-        { icon: 'blank', text: 'The headline figures are labelled projected, beside the figures' },
-        { icon: 'shield', text: 'Documented use is not a claim that anything works' },
+        { icon: 'blank', text: 'The demo record is fictional, and labelled' },
+        { icon: 'shield', text: 'Writing a remedy down is not a claim that it works' },
+      ],
+    },
+  },  {
+    slug: 'sanko-atlas',
+    name: 'Sanko Atlas',
+    year: 2026,
+    status: 'live',
+    origin: 'venture',
+    venture: { state: 'running' },
+    oneLiner:
+      'A public index of Nigerian plant names. Look up what a plant is called locally, and follow the name back to the survey that recorded it.',
+    signature:
+      'It would rather show a disagreement than hide one. Of its 1,042 local names, 45 were given to different plants by different surveys, and those entries keep every reading with its place and its paper. Each name points to the table and the row it was read from. A name that is not there has not been ruled out. The page says it has not been read yet.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'GBIF taxonomy'],
+    stackNote:
+      'The pages are built from the same plant data the Sanko agent reads. Names were matched to accepted species by machine, against the GBIF backbone. No botanist or language reviewer has checked them yet.',
+    tags: ['Web', 'Research', 'Health', 'Data'],
+    live: 'https://www.sanko.africa/atlas/',
+    story: {
+      forWho: 'anyone who knows a plant by its local name',
+      before: 'The same leaf has a different name in every language, and one name can mean two plants.',
+      after: 'Type the name you know and see which plant each survey meant.',
+      steps: [
+        { icon: 'search', title: 'Type a name', text: 'In Yorùbá, Hausa, Igbo or eight more languages. Accents are optional.' },
+        { icon: 'book', title: 'See the paper', text: 'Every name leads back to the survey, the table and the row.' },
+        { icon: 'chat', title: 'See the arguments', text: 'Where surveys disagree, you get both answers.' },
+        { icon: 'archive', title: 'Take the data', text: 'Research rows can be exported as a spreadsheet file.' },
+      ],
+      promises: [
+        { icon: 'globe', text: '447 species from 10 published surveys' },
+        { icon: 'shield', text: 'A name in here is not medical advice' },
       ],
     },
   },
+  {
+    slug: 'yemkem-apothecary',
+    name: 'Yemkem Apothecary',
+    year: 2026,
+    status: 'prototype',
+    origin: 'client',
+    statusNote: 'It is a design for a shop. You can browse the shelves, but there is no basket and nothing can be bought.',
+    oneLiner:
+      'A shop design for a Lagos herbal house: tinctures, tonics, capsules and teas, browsed by how they are made.',
+    signature:
+      'The shelves are sorted by preparation first, so a tincture sits with tinctures and a tea with teas. The other way in is by what people reach for, and the page says that one is for convenience and is not a treatment plan. Every label carries the Latin names of what is in the bottle.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    stackNote: 'Written from the deployed pages.',
+    tags: ['Web', 'Commerce', 'Client', 'Design'],
+    site: {
+      url: 'https://yemkem-apothecary.vercel.app',
+      label: 'Look round the shop',
+      note: 'It is a design, so nothing is for sale.',
+    },
+  },
+  {
+    slug: 'fieldwork',
+    name: 'Fieldwork',
+    year: 2026,
+    status: 'built',
+    origin: 'own',
+    statusNote: 'I built it to study with, and it is set up for one person, me. Anyone can read the code and run their own copy.',
+    oneLiner:
+      'My own study portal for applied AI and robotics: a path to follow, projects to build, and a place to write down what I actually learned.',
+    signature:
+      'Finishing a lesson isn’t the point of it. The projects I wrote for it only count as ready once there is something to show and a note on whether it was any use. The study tutor asks you to guess what an example will do before you run it, then to explain the result from memory.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Cloudflare D1'],
+    stackNote:
+      'The searchable library of 542 lessons is not mine. It is AI Engineering from Scratch by Rohit Ghumare and contributors, used under its MIT licence. The path, the project briefs, the security track and the tutor are mine.',
+    tags: ['Web', 'Education', 'AI', 'Productivity'],
+    source: 'https://github.com/foayenix/PLS',
+    story: {
+      forWho: 'me, and anyone teaching themselves to build',
+      steps: [
+        { icon: 'map', title: 'Follow a path', text: 'Seven checkpoints, from the basics to a working AI project.' },
+        { icon: 'search', title: 'Guess first', text: 'Say what the code will do, then run it and find out.' },
+        { icon: 'pen', title: 'Build something', text: 'Twenty-three project briefs, three of them robots.' },
+        { icon: 'archive', title: 'Keep the proof', text: 'Notes, results and a case study you can export.' },
+      ],
+      promises: [
+        { icon: 'offline', text: 'Practice questions work offline' },
+      ],
+    },
+  },
+  {
+    slug: 'investment-os',
+    name: 'Investment OS',
+    year: 2026,
+    status: 'built',
+    origin: 'own',
+    statusNote: 'It is private and has one user, me. All the money in it is pretend, and it can’t place a real trade.',
+    oneLiner:
+      'A private research desk for Bitcoin, where an idea has to beat simply buying a little every week before I take it seriously.',
+    signature:
+      'Every strategy gets the same pretend money on the same days, and pays the same fees and the same bad prices as the plain weekly buyer it has to beat. Each test keeps an exact copy of the prices and settings it used, so a result can’t quietly change later. Paper trades need a written, approved reason before they can buy.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Cloudflare D1', 'Swift'],
+    tags: ['Web', 'Finance', 'Research', 'AI'],
+    story: {
+      forWho: 'me, before I trust a clever idea with money',
+      before: 'A chart that went up looks like proof.',
+      after: 'The idea is tested fairly, with the costs in, against doing something simple.',
+      steps: [
+        { icon: 'chart', title: 'Load the prices', text: 'Real daily Bitcoin prices, with the unfinished day left out.' },
+        { icon: 'repeat', title: 'Run the race', text: 'Each strategy against a plain weekly buy, with costs included.' },
+        { icon: 'paper', title: 'Write the reason', text: 'No paper trade can buy without an approved note.' },
+        { icon: 'archive', title: 'Keep the record', text: 'Every decision goes in a journal that is only added to.' },
+      ],
+      promises: [
+        { icon: 'coin', text: 'Pretend money only' },
+        { icon: 'lock', text: 'No exchange account is connected' },
+      ],
+    },
+  },
+
   {
     slug: 'sanko-vision-demo',
     name: 'Sanko Vision Demo',

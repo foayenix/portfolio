@@ -20,7 +20,8 @@ import s from './Dial.module.css'
  * the same movement. Underneath there is an ordinary scroll position, and the
  * whole picture is a function of it: `p` is how many worlds have been turned
  * through, world k opens as a circle growing out of the dial while p goes from
- * k - 1 to k, and the dial itself has turned p * 45 degrees.
+ * k - 1 to k, and the dial has turned that share of a full circle, so its
+ * pointer always rests on one of the marks around it.
  *
  * The worlds are server-rendered children marked with `data-world`. This
  * component only paints them, straight onto the elements, because a scroll
@@ -29,8 +30,7 @@ import s from './Dial.module.css'
  * (see the <noscript> at the end).
  */
 
-/** Degrees of dial, and share of the screen's height, between two worlds. */
-const DEGREES = 45
+/** Share of the screen's height between two worlds. */
 const TRAVEL = 0.6
 /** How far off a world a scroll may stop before the dial carries on to the next. */
 const NUDGE = 0.12
@@ -42,6 +42,10 @@ type Engine = {
   p: number
   /** The world the dial last settled on, or is on its way to. */
   at: number
+  /** Where the visitor's own movement began, so a pause is read the way they were going. */
+  from: number
+  /** Which way the wheel last went: 1 on, -1 back, 0 when it was not the wheel. */
+  heading: number
   moving: boolean
   touching: boolean
   turned: boolean
@@ -63,13 +67,15 @@ export default function Dial({
   children: ReactNode
 }) {
   const last = stops.length - 1
+  /** Degrees of dial between two worlds: one mark to the next. */
+  const degrees = 360 / stops.length
   const [cur, setCur] = useState(0)
 
   const root = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const dial = useRef<HTMLDivElement>(null)
   const engine = useRef<Engine>({
-    step: 0, p: 0, at: 0, moving: false, touching: false, turned: false, drag: null,
+    step: 0, p: 0, at: 0, from: 0, heading: 0, moving: false, touching: false, turned: false, drag: null,
     frame: 0, timer: undefined, cx: 0, cy: 0, r0: 0, reach: 0,
   })
 
@@ -103,7 +109,7 @@ export default function Dial({
     })
 
     el.querySelectorAll<HTMLElement>('[data-turns]').forEach((t) => {
-      t.style.transform = `rotate(${(p * DEGREES).toFixed(2)}deg)`
+      t.style.transform = `rotate(${(p * degrees).toFixed(2)}deg)`
     })
 
     // The marks around the dial take the ink of whichever world is behind them.
@@ -123,11 +129,14 @@ export default function Dial({
     })
 
     setCur(near)
-  }, [last])
+  }, [last, degrees])
 
   const stop = useCallback(() => {
-    cancelAnimationFrame(engine.current.frame)
-    engine.current.moving = false
+    const e = engine.current
+    cancelAnimationFrame(e.frame)
+    if (e.moving && scroller.current) e.from = scroller.current.scrollTop / e.step
+    e.moving = false
+    e.heading = 0
   }, [])
 
   const go = useCallback(
@@ -144,6 +153,7 @@ export default function Dial({
       const end = k * e.step
       const far = Math.abs(end - from) / e.step
       if (calm() || far < 0.01) {
+        e.from = k
         sc.scrollTop = end
         return
       }
@@ -156,7 +166,10 @@ export default function Dial({
         const eased = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
         sc.scrollTop = from + (end - from) * eased
         if (x < 1) e.frame = requestAnimationFrame(tick)
-        else e.moving = false
+        else {
+          e.from = k
+          e.moving = false
+        }
       }
       e.frame = requestAnimationFrame(tick)
     },
@@ -171,9 +184,10 @@ export default function Dial({
     e.timer = setTimeout(() => {
       const sc = scroller.current
       if (!sc || Math.abs(sc.scrollTop - e.at * e.step) < 1.5) return
-      const d = e.p - e.at
-      if (Math.abs(d) < NUDGE) go(e.at)
-      else go(d > 0 ? Math.ceil(e.p - NUDGE) : Math.floor(e.p + NUDGE))
+      const d = e.heading || e.p - e.from
+      if (d > 0) go(Math.ceil(e.p - NUDGE))
+      else if (d < 0) go(Math.floor(e.p + NUDGE))
+      else go(Math.round(e.p))
     }, 150)
   }, [go])
 
@@ -184,6 +198,8 @@ export default function Dial({
     const sc = scroller.current!
     const wanted = stops.findIndex((x) => x.id === decodeURIComponent(window.location.hash.slice(1)))
     if (wanted > 0) e.at = wanted
+    // Someone may have scrolled before this script arrived. Keep their place.
+    else if (sc.scrollTop > 0) e.at = clamp(Math.round(sc.scrollTop / (el.clientHeight * TRAVEL)), 0, last)
 
     const measure = () => {
       if (!el.clientWidth || !el.clientHeight) return
@@ -194,6 +210,7 @@ export default function Dial({
       e.r0 = b.width / 2
       e.reach = Math.hypot(e.cx, e.cy) + 4
       e.step = el.clientHeight * TRAVEL
+      e.from = e.at
       sc.scrollTop = e.at * e.step
       paint()
     }
@@ -201,6 +218,10 @@ export default function Dial({
     const onScroll = () => {
       paint()
       settle()
+    }
+    const onWheel = (w: WheelEvent) => {
+      stop()
+      e.heading = Math.sign(w.deltaY)
     }
     const onTouch = () => {
       e.touching = true
@@ -215,7 +236,7 @@ export default function Dial({
     const resized = new ResizeObserver(measure)
     resized.observe(el)
     sc.addEventListener('scroll', onScroll, { passive: true })
-    sc.addEventListener('wheel', stop, { passive: true })
+    sc.addEventListener('wheel', onWheel, { passive: true })
     sc.addEventListener('touchstart', onTouch, { passive: true })
     sc.addEventListener('touchend', onRelease, { passive: true })
     sc.addEventListener('touchcancel', onRelease, { passive: true })
@@ -225,7 +246,7 @@ export default function Dial({
     return () => {
       resized.disconnect()
       sc.removeEventListener('scroll', onScroll)
-      sc.removeEventListener('wheel', stop)
+      sc.removeEventListener('wheel', onWheel)
       sc.removeEventListener('touchstart', onTouch)
       sc.removeEventListener('touchend', onRelease)
       sc.removeEventListener('touchcancel', onRelease)
@@ -233,11 +254,11 @@ export default function Dial({
       clearTimeout(e.timer)
       stop()
     }
-  }, [paint, settle, stop, stops])
+  }, [paint, settle, stop, stops, last])
 
   // Keep the address in step, so Back returns to the world a visitor left
   // from and any world can be linked to. It replaces the entry rather than
-  // adding one: turning through eight worlds should not take eight Backs to undo.
+  // adding one: turning through twelve worlds should not take twelve Backs to undo.
   useEffect(() => {
     const t = setTimeout(() => {
       const { pathname, search, hash } = window.location
@@ -300,7 +321,7 @@ export default function Dial({
     // A press always wobbles a little. Past five degrees it is a turn.
     if (Math.abs(g.drag.sum) > 5) {
       g.turned = true
-      scroller.current!.scrollTop = g.drag.from + (g.drag.sum / DEGREES) * g.step
+      scroller.current!.scrollTop = g.drag.from + (g.drag.sum / degrees) * g.step
     }
   }
 

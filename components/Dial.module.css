@@ -178,7 +178,7 @@
   .scroller {
     --d: clamp(92px, min(30cqw, 14cqh), 190px);
     /* Never so near the edge that the label under it is cut. */
-    --dx: max(var(--d) * 0.69, 84px);
+    --dx: max(var(--d) * 0.69, 90px);
     --dy: calc(var(--d) * 0.62 + 54px);
   }
 
@@ -191,7 +191,7 @@
 @container (orientation: landscape) and (max-height: 520px) {
   .scroller {
     --d: clamp(88px, 27cqh, 130px);
-    --dx: max(var(--d) * 0.72, 84px);
+    --dx: max(var(--d) * 0.72, 90px);
     --dy: calc(var(--d) * 0.62 + 34px);
   }
 

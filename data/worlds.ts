@@ -22,9 +22,13 @@ export type World = {
 export const WORLDS: World[] = [
   { slug: 'jibewa', ground: '#1c1d20', ink: '#ffffff' },
   { slug: 'uspass', ground: '#2e3cf5', ink: '#ffffff' },
-  { slug: 'sanko', ground: '#0d6638', ink: '#ffffff' },
   { slug: 'quire', ground: '#f5efe6', ink: '#5c1b20', dot: '#5c1b20' },
+  { slug: 'sanko', ground: '#080840', ink: '#ffffff' },
   { slug: 'left-running', ground: '#b34700', ink: '#ffffff' },
+  { slug: 'proper', ground: '#ffffff', ink: '#0b0b0b', dot: '#0b0b0b' },
+  { slug: 'football-frenzy', ground: '#050a10', ink: '#cdff4f', dot: '#8ccc00' },
+  { slug: 'dansville-accessories', ground: '#f4b9c0', ink: '#3b0d18', dot: '#e58a96' },
+  { slug: 'tesi', ground: '#17513b', ink: '#ffffff' },
   { slug: 'meanwhile', ground: '#bd1b0a', ink: '#ffffff' },
 ]
 
