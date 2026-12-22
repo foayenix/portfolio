@@ -1,8 +1,18 @@
+import { exhibits } from '@/data/exhibits'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PROJECTS, STATUS, getProject, type CaseStudy } from '@/data/projects'
+import {
+  ORIGIN,
+  PROJECTS,
+  STATUS,
+  VENTURE_STATE,
+  getProject,
+  type CaseStudy,
+} from '@/data/projects'
+import { walkthroughHref } from '@/data/site'
 import StatusTag from '@/components/StatusTag'
+import Diagram from '@/components/Diagram'
 import LivePreview from '@/components/LivePreview'
 import StoryVisual from '@/components/StoryVisual'
 
@@ -19,6 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: p.name,
     description: `${STATUS[p.status].label}. ${p.oneLiner}`,
+    alternates: { canonical: `/work/${p.slug}` },
   }
 }
 
@@ -49,10 +60,16 @@ export default async function ProjectPage({ params }: Params) {
         >
           Back to the work
         </Link>
+        {exhibits.some(e => e.slug === slug) && <Link href={'/gallery/' + slug} className="ui ml-5 text-sm underline">Gallery view</Link>}
+        {slug === 'sanko' && <Link href="/notes" className="ui ml-5 text-sm underline">Field notes</Link>}
 
         <div className="mt-8 grid gap-8 border-b border-[var(--rule)] pb-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
-            <h1 className="display text-[length:var(--text-h1)]">{p.name}</h1>
+            <p className="ui text-[0.8125rem] text-[var(--flo-deep)]">
+              {ORIGIN[p.origin].label}
+              {p.venture?.state && ` · ${VENTURE_STATE[p.venture.state]}`}
+            </p>
+            <h1 className="display mt-3 text-[length:var(--text-h1)]">{p.name}</h1>
             <div className="mt-5 flex flex-wrap items-center gap-1.5">
               <StatusTag status={p.status} size="md" />
               {p.tags.map((t) => (
@@ -70,26 +87,30 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      {/* Show before tell: the running build first, then the build as a
-          picture, and only then the paragraphs. */}
-      {p.live && <LivePreview name={p.name} url={p.live} />}
-      {p.story && <StoryVisual name={p.name} story={p.story} />}
-
+      {/* Show before tell: the architecture first, because the first question
+          about a build nobody can open is what it is made of; then the running
+          build, then the build as a picture, and only then the paragraphs. */}
+      {p.diagram && (
+        <section aria-label={`${p.name}: the architecture`} className="mx-auto max-w-[1440px] px-5 pt-10 md:px-10">
+          <Diagram name={p.diagram.name} alt={p.diagram.alt} />
+        </section>
+      )}
       {p.shots && p.shots.length > 0 && (
-        <section aria-labelledby="screens" className="mx-auto max-w-[1440px] px-5 md:px-10">
-          <div className="border-t border-[var(--rule)] pt-10">
-            <h2 id="screens" className="display text-[length:var(--text-h2)]">
+        <section aria-labelledby="screens" className="mx-auto max-w-[1440px] px-5 pb-10 md:px-10">
+          <div className="pt-10">
+            <h2 id="screens" className="sr-only">
               What it looks like
             </h2>
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className={`grid gap-6 ${p.shots.length > 1 ? 'md:grid-cols-2' : 'max-w-[1000px]'}`}>
               {p.shots.map((shot) => (
                 <figure key={shot.src}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={shot.src}
                     alt={shot.alt}
-                    loading="lazy"
-                    className="w-full border border-[var(--rule)]"
+                    width={1920}
+                    height={1200}
+                    className="h-auto w-full border border-[var(--ink)]"
                   />
                   {shot.caption && (
                     <figcaption className="mt-2 text-[0.9375rem] text-[var(--ink-2)]">
@@ -103,6 +124,9 @@ export default async function ProjectPage({ params }: Params) {
         </section>
       )}
 
+      {p.live && <LivePreview name={p.name} url={p.live} />}
+      {p.story && <StoryVisual name={p.name} story={p.story} />}
+
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div
           className={`grid gap-10 py-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16 ${
@@ -113,7 +137,7 @@ export default async function ProjectPage({ params }: Params) {
               is the part of the page making a claim. */}
           <section className="self-start border-l-[3px] border-[var(--flo)] pl-6 md:pl-8">
             <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">
-              {p.story ? 'In more detail' : 'What makes it worth reading'}
+              {p.story ? 'In more detail' : 'The idea'}
             </h2>
             <p className="prose-body mt-3 text-[1.1875rem] leading-[1.62]">{p.signature}</p>
           </section>
@@ -131,12 +155,17 @@ export default async function ProjectPage({ params }: Params) {
                   {p.statusNote}
                 </p>
               )}
+              {p.venture?.note && (
+                <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
+                  {p.venture.note}
+                </p>
+              )}
               <p className="mono mt-3 text-[length:var(--text-micro)] text-[var(--ink-2)]">
-                Built {p.year}
+                {p.year}
               </p>
             </section>
 
-            <section>
+            {p.stack.length > 0 && <section>
               <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">Built with</h2>
               <ul className="mt-3 border-t border-[var(--rule)]">
                 {p.stack.map((s) => (
@@ -153,7 +182,27 @@ export default async function ProjectPage({ params }: Params) {
                   {p.stackNote}
                 </p>
               )}
-            </section>
+            </section>}
+
+            {/* Every build ends in something a reader can do. Where there is
+                nothing to open, that is a walkthrough, and the page asks for
+                it rather than leaving a gap where the buttons would be. */}
+            {!p.live && !p.source && (
+              <section>
+                <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">
+                  Curious about this project?
+                </h2>
+                <p className="mt-2.5 text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
+                  Get in touch to ask about the work and its current stage.
+                </p>
+                <a
+                  href={walkthroughHref(p.name)}
+                  className="ui mt-3 inline-flex h-9 items-center bg-[var(--flo-deep)] px-3.5 text-[0.8125rem] font-medium text-[var(--on-flo)] transition-opacity hover:opacity-90"
+                >
+                  Ask about {p.name}
+                </a>
+              </section>
+            )}
 
             {(p.live || p.source) && (
               <section>

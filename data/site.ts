@@ -10,8 +10,19 @@
 
 export const SITE = {
   name: 'Felix Ayeni',
-  role: 'AI Engineer · Full-stack Developer',
+  role: 'Creative Technologist & Inventor',
   location: 'United Kingdom',
+
+  // The canonical address. Both this and foayenix.vercel.app serve the site;
+  // this is the one printed in metadata, the sitemap and the share card.
+  url: 'https://felixayeni.vercel.app',
+
+  // The search-result and share-card sentence. One line, role first.
+  description:
+    'Explore Felix Ayeni’s worktable, from African traditional medicine and software to new objects, botanical drinks and stories.',
+
+  // How I work, in one line, for the place the catalogue is introduced.
+  how: 'I build for myself first. The rest is work for clients, and ventures I started.',
 
   // What I do, before what I have made. One sentence, no adjectives.
   specialism:
@@ -20,10 +31,14 @@ export const SITE = {
   // The claim the rest of the site has to back up. Keep it literal.
   lede: 'I build software you can check. You can inspect the records, reproduce the results, and keep using the apps with the network off.',
 
+  // The person, before the software. The site used to describe the builds
+  // and never who made them or why. The paragraph about what the builds have
+  // in common is not here: the homepage makes that argument twelve times over
+  // and the profile makes it again below.
   bio: [
-    'I’m an AI engineer and full-stack developer. I work across web, iOS and Flutter, on agents, games and developer tooling.',
-    'Every build in the catalogue carries its own status, so you can tell what is deployed from what is finished but unreleased, and both from a prototype or an experiment. No entry claims usage or measured outcomes it cannot show you.',
-    'The same argument keeps showing up in the work. The training log has no streaks and no confetti, because a record you trust is worth more than one that flatters you. The backtester carries an explicit lookahead guard, so a strategy that peeked at tomorrow gets thrown out. The compliance engine leaves a regulation value blank until someone has verified it. The repository scanner keeps its explanation layer where it cannot reach the finding underneath. The evaluation set makes no model call until a practitioner has approved the cases. The gift list hides reservations from its owner in the database, one layer below the interface.',
+    'I’m Felix, a Nigerian creative technologist and inventor based in England. I make things I wish existed.',
+    'My family works in herbal medicine. My own path has taken me through finance, data science and herbal medicine. All three show up here, sometimes in the same project.',
+    'I build software for clients and for myself. I also sketch objects, develop ideas with my family and write. The worktable is where I keep those parts of my life within reach of each other.',
   ],
 
   // The hiring route, said plainly rather than implied by a contact link.
@@ -43,4 +58,9 @@ export const SITE = {
   // missing one.
   cv: '',
   linkedin: '',
+}
+
+/** A mailto that opens with the build named, for the ones nobody can open. */
+export function walkthroughHref(buildName: string) {
+  return `mailto:${SITE.email}?subject=${encodeURIComponent(`Enquiry about ${buildName}`)}`
 }

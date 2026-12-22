@@ -35,9 +35,12 @@ export default function Footer() {
             <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">Pages</h2>
             <ul className="mt-3 space-y-1.5">
               {[
-                { href: '/', label: 'Index' },
+                { href: '/', label: 'Home' },
                 { href: '/work', label: 'Work' },
-                { href: '/profile', label: 'Profile' },
+                { href: '/gallery/jibewa', label: 'Gallery' },
+                { href: '/notes', label: 'Notes' },
+                { href: '/ledger', label: 'Repository ledger' },
+                { href: '/profile', label: 'About' },
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-[var(--ink-2)] hover:text-[var(--flo-deep)]">
@@ -81,7 +84,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 py-6">
           <p className="mono text-[length:var(--text-micro)] text-[var(--ink-2)]">
-            {COUNTS.builds} builds catalogued, {COUNTS.source} with public source, {SITE.location}
+            {COUNTS.builds} projects catalogued, {COUNTS.source} with public source, {SITE.location}
           </p>
           <p className="mono text-[length:var(--text-micro)] text-[var(--ink-2)]">
             © {new Date().getFullYear()} {SITE.name}
