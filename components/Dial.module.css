@@ -1,0 +1,201 @@
+/* The dial and the worlds behind it.
+
+   Sizes are container units (cqw, cqh), so the whole thing is a function of
+   the one box it is drawn in. `--d` is the dial's diameter, and `--dx`/`--dy`
+   are the distances from its centre to the right and bottom edges. Anything
+   that has to line up with the dial, the clock above all, is written in those.
+
+   This is a module and so unlayered, unlike app/globals.css. Nothing in here
+   carries a Tailwind class for it to override. */
+
+.root {
+  container-type: size;
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 320px;
+  overflow: hidden;
+  background: #5f6974;
+  color: #fff;
+  font-family: var(--font-display);
+  --dial-ink: #fff;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  --d: clamp(150px, min(15.3cqw, 26cqh), 250px);
+  --dx: calc(var(--d) * 0.96);
+  --dy: calc(var(--d) * 1.14);
+  --pad: clamp(20px, 3.9cqw, 72px);
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 1;
+}
+
+.stage {
+  position: relative;
+  height: 100cqh;
+  overflow: hidden;
+}
+
+.root :is(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* ── The dial ─────────────────────────────────────────────────────────────── */
+
+.dial {
+  position: absolute;
+  z-index: 5;
+  right: calc(var(--dx) - var(--d) / 2);
+  bottom: calc(var(--dy) - var(--d) / 2);
+  width: var(--d);
+  height: var(--d);
+  color: var(--dial-ink);
+}
+
+.ticks {
+  position: absolute;
+  left: -15%;
+  top: -15%;
+  width: 130%;
+  height: 130%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.knob {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.root .knob:focus-visible {
+  border-radius: 50%;
+}
+
+.knob:active {
+  cursor: grabbing;
+}
+
+.face,
+.face > span {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+}
+
+.face {
+  box-shadow:
+    0 18px 34px rgba(12, 10, 8, 0.42),
+    0 3px 6px rgba(12, 10, 8, 0.4);
+}
+
+/* Only the grip and the pointer turn. The light stays where it is, which is
+   what makes the rest of it read as metal. */
+.face > .grip {
+  background: repeating-conic-gradient(#6f5335 0deg 1.5deg, #dcbf98 1.5deg 3deg);
+}
+
+.face > .shade {
+  background: linear-gradient(155deg, rgba(255, 240, 215, 0.35), rgba(40, 26, 12, 0.55));
+}
+
+.face > .rim {
+  inset: 5%;
+  background: linear-gradient(150deg, #f6e4cb, #8a6a48);
+}
+
+.face > .metal {
+  inset: 6.4%;
+  background:
+    repeating-radial-gradient(circle, rgba(255, 255, 255, 0.07) 0 1px, rgba(80, 52, 24, 0.06) 1px 2.5px),
+    conic-gradient(
+      from -8deg,
+      #f3e0c8, #cbab86 26deg, #b9966f 70deg, #d3b592 110deg, #c4a37d 150deg, #f0dcc2 180deg,
+      #c7a681 208deg, #b08d67 260deg, #cfb08c 310deg, #d9bd9b 334deg, #f3e0c8 360deg
+    );
+}
+
+.pointer::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 3.6%;
+  height: 13%;
+  margin-left: -1.8%;
+  border-radius: 99px;
+  background: #4b341d;
+  box-shadow: 0 1px 0 rgba(255, 244, 226, 0.8);
+}
+
+.hint {
+  position: absolute;
+  z-index: 5;
+  right: calc(var(--dx) - 150px);
+  width: 300px;
+  bottom: clamp(8px, 2.6cqh, 28px);
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dial-ink);
+  pointer-events: none;
+}
+
+/* Phones, and tablets held upright: see app/worlds.module.css. */
+@container (orientation: portrait) or ((max-width: 700px) and (min-height: 521px)) {
+  .scroller {
+    --d: clamp(92px, min(30cqw, 14cqh), 190px);
+    /* Never so near the edge that the label under it is cut. */
+    --dx: max(var(--d) * 0.69, 84px);
+    --dy: calc(var(--d) * 0.62 + 54px);
+  }
+
+  .hint {
+    bottom: 20px;
+  }
+}
+
+/* A phone on its side. */
+@container (orientation: landscape) and (max-height: 520px) {
+  .scroller {
+    --d: clamp(88px, 27cqh, 130px);
+    --dx: max(var(--d) * 0.72, 84px);
+    --dy: calc(var(--d) * 0.62 + 34px);
+  }
+
+  .hint {
+    bottom: 8px;
+  }
+}

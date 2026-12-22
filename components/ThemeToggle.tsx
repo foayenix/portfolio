@@ -31,13 +31,12 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={flip}
-      aria-label={theme === 'dark' ? 'Use the light press' : 'Use the dark press'}
-      className="ui flex h-8 items-center gap-2 border border-[var(--rule)] px-2.5 text-[length:var(--text-micro)] text-[var(--ink-2)] transition-colors hover:border-[var(--flo)] hover:text-[var(--ink)]"
+      aria-label={theme === 'dark' ? 'Use light colours' : 'Use dark colours'}
+      className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[var(--paper-hi)]"
     >
-      <span className="relative block h-[10px] w-[10px] rounded-full border border-current">
+      <span className="relative block h-[18px] w-[18px] rounded-full border-2 border-current">
         <span className="absolute inset-0 rounded-full bg-current [clip-path:inset(0_50%_0_0)]" />
       </span>
-      <span className="hidden sm:inline">{theme === 'dark' ? 'Dark' : 'Light'}</span>
     </button>
   )
 }

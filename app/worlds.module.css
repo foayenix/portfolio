@@ -1,0 +1,814 @@
+/* The eight worlds on the homepage. The dial's own measurements (--d, --dx,
+   --dy, --pad) come from components/Dial.module.css, which these sit inside. */
+
+.world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --open: 1;
+}
+
+.nav {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: var(--pad);
+  right: var(--pad);
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.nav a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav a[data-home] {
+  margin-right: auto;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.big {
+  margin: 0;
+  font-weight: 800;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.text {
+  margin: 0;
+  font-size: clamp(17px, 1.5cqw, 22px);
+  font-weight: 650;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(17px, 1.5cqw, 22px);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+.links a:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* Art drifts back into place as its world opens, around the dial's centre. */
+.art {
+  transform: scale(calc(1.1 - 0.1 * var(--open)));
+  transform-origin: calc(100% - var(--dx)) calc(100% - var(--dy));
+}
+
+.copy {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wash {
+  position: absolute;
+}
+
+/* ── The opening ──────────────────────────────────────────────────────────── */
+
+.opening {
+  background: #5f6974;
+  color: #fff;
+}
+
+.opening .art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 20% 40%;
+}
+
+/* Two gradients: one behind the headline, one behind the caption. */
+.opening .wash {
+  inset: 0;
+  background:
+    radial-gradient(41cqw 24cqh at 9cqw 100%, rgba(44, 34, 30, 0.92) 22%, rgba(44, 34, 30, 0) 100%),
+    linear-gradient(90deg, rgba(28, 38, 54, 0) 41%, rgba(28, 38, 54, 0.64) 63%, rgba(28, 38, 54, 0.62) 100%);
+}
+
+.opening .copy {
+  left: 57cqw;
+  top: 13cqh;
+  width: 40cqw;
+  gap: 22px;
+}
+
+.opening h1 {
+  font-size: clamp(52px, min(7.3cqw, 13cqh), 128px);
+}
+
+.opening .text {
+  max-width: 36ch;
+}
+
+.opening .caption {
+  position: absolute;
+  left: var(--pad);
+  bottom: 28px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+/* ── JÍBẸ́WÀ ───────────────────────────────────────────────────────────────── */
+
+.jibewa {
+  background: linear-gradient(180deg, #1c1d20 40%, #2c2728 78%, #332d2d 100%);
+  color: #fff;
+}
+
+/* Scaled and placed so the dial in the picture is the dial on the page. */
+.jibewa .art {
+  position: absolute;
+  max-width: none;
+  width: calc(var(--d) * 5.565);
+  left: calc(100% - var(--dx) - var(--d) * 4.296);
+  top: calc(100% - var(--dy) - var(--d) * 1.464);
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 9%), linear-gradient(180deg, transparent 0, #000 14%);
+  mask-composite: intersect;
+}
+
+/* The clock's bright rim runs behind the words under the dial. */
+.jibewa::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--dx) + 130px);
+  height: 84px;
+  background: radial-gradient(
+    130px 62px at calc(100% - var(--dx)) calc(100% - 26px),
+    rgba(22, 20, 20, 0.86) 45%,
+    rgba(22, 20, 20, 0) 100%
+  );
+}
+
+.jibewa .copy {
+  left: var(--pad);
+  top: 12cqh;
+  width: 60cqw;
+  gap: 24px;
+}
+
+.jibewa h2 {
+  font-size: clamp(64px, 11.6cqw, 200px);
+  line-height: 1.08;
+}
+
+.jibewa .text {
+  max-width: 42ch;
+}
+
+/* ── Uspass ───────────────────────────────────────────────────────────────── */
+
+.uspass {
+  background: #2e3cf5;
+  color: #fff;
+}
+
+.uspass .phone {
+  position: absolute;
+  max-width: none;
+  left: 43.5cqw;
+  top: 6cqh;
+  width: calc(94cqh * 0.482);
+}
+
+.uspass .copy {
+  left: var(--pad);
+  top: 19cqh;
+  width: 38cqw;
+  gap: 34px;
+}
+
+.uspass h2 {
+  font-size: clamp(46px, min(8cqw, 14cqh), 140px);
+}
+
+.uspass .text {
+  max-width: 32ch;
+}
+
+/* ── Sanko ────────────────────────────────────────────────────────────────── */
+
+.sanko {
+  background: #0d6638;
+  color: #fff;
+}
+
+.sanko .columns {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  top: 13cqh;
+  display: grid;
+  grid-template-columns: 55cqw 1fr;
+  gap: 5cqw;
+}
+
+.sanko .names {
+  list-style: none;
+  padding: 0;
+  font-size: clamp(52px, min(9.2cqw, 14.6cqh), 156px);
+  line-height: 1;
+}
+
+.sanko .names li {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.sanko .names small {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sanko .filed {
+  margin: 26px 0 0;
+  font-size: clamp(21px, min(2.7cqw, 4.2cqh), 44px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #d9f58a;
+}
+
+.sanko .about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sanko h2 {
+  font-size: clamp(32px, 3.6cqw, 60px);
+}
+
+.sanko .stage {
+  color: #d9f58a;
+}
+
+/* ── Quire ────────────────────────────────────────────────────────────────── */
+
+.quire {
+  background: #f5efe6;
+  color: #5c1b20;
+}
+
+.quire .canvas {
+  position: absolute;
+  max-width: none;
+  left: var(--pad);
+  top: 8.5cqh;
+  width: min(80cqw, 128cqh);
+}
+
+.quire .copy {
+  left: var(--pad);
+  bottom: 5cqh;
+  width: 70cqw;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 4cqw;
+}
+
+.quire h2 {
+  font-size: clamp(72px, 13.4cqw, 226px);
+  line-height: 1.1;
+}
+
+.quire .beside {
+  padding-bottom: 14px;
+}
+
+.quire .text {
+  max-width: 34ch;
+  color: #3b2220;
+}
+
+/* ── Left Running ─────────────────────────────────────────────────────────── */
+
+.left {
+  background: #b34700;
+  color: #fff;
+}
+
+.left .copy {
+  left: var(--pad);
+  right: var(--pad);
+  top: 13cqh;
+}
+
+.left h2 {
+  font-size: clamp(44px, min(8.4cqw, 13.2cqh), 142px);
+}
+
+.left h2 span {
+  display: block;
+}
+
+.left .window {
+  position: absolute;
+  max-width: none;
+  left: var(--pad);
+  top: 44cqh;
+  width: max(53cqw, 86cqh);
+  border-radius: 14px 14px 0 0;
+}
+
+.left .beside {
+  position: absolute;
+  left: calc(var(--pad) + max(53cqw, 86cqh) + 2.4cqw);
+  right: var(--pad);
+  top: 43.5cqh;
+}
+
+.left .text {
+  max-width: 38ch;
+}
+
+/* ── Meanwhile ────────────────────────────────────────────────────────────── */
+
+.meanwhile {
+  background: #bd1b0a;
+  color: #fff;
+}
+
+.meanwhile .art {
+  position: absolute;
+  max-width: none;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 54cqw;
+  object-fit: cover;
+  object-position: 50% 60%;
+  mask-image: linear-gradient(90deg, transparent 0, #000 26%);
+}
+
+/* Keeps the words under the dial readable over the yellow steps. */
+.meanwhile .wash {
+  right: 0;
+  bottom: 0;
+  width: 44cqw;
+  height: 22cqh;
+  background: radial-gradient(56% 100% at 66% 100%, rgba(84, 10, 2, 0.92) 26%, rgba(84, 10, 2, 0) 100%);
+}
+
+.meanwhile .copy {
+  left: var(--pad);
+  bottom: 9cqh;
+  width: 44cqw;
+  gap: 20px;
+}
+
+.meanwhile h2 {
+  font-size: clamp(58px, 8.2cqw, 140px);
+}
+
+.meanwhile .text {
+  max-width: 32ch;
+}
+
+/* ── The rest ─────────────────────────────────────────────────────────────── */
+
+.rest {
+  background: #ccd6e2;
+  color: #1d2735;
+}
+
+.rest .copy {
+  left: var(--pad);
+  top: 12cqh;
+  width: 68cqw;
+  gap: 24px;
+}
+
+.rest h2 {
+  font-size: clamp(64px, min(11.6cqw, 19cqh), 200px);
+}
+
+.rest .names {
+  margin: 0;
+  font-size: clamp(17px, min(2.15cqw, 3.7cqh), 38px);
+  font-weight: 600;
+  line-height: 1.34;
+}
+
+.rest .names a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ── Upright screens ──────────────────────────────────────────────────────────
+
+   Phones, and tablets held upright. The wide layouts above place things around
+   the dial by hand. Here each world is a single column that stops above the
+   dial, and whatever picture it has gives way first, so the words are never
+   covered on a short phone or lost on a tall one. */
+
+@container (orientation: portrait) or ((max-width: 700px) and (min-height: 521px)) {
+  .wideOnly {
+    display: none;
+  }
+
+  .world {
+    display: flex;
+    flex-direction: column;
+    /* Clear of the links at the top and of the dial at the bottom. */
+    padding: 76px var(--pad) calc(var(--dy) + var(--d) * 0.65 + 12px);
+  }
+
+  .nav {
+    gap: 20px;
+  }
+
+  .text {
+    font-size: clamp(17px, 2.7cqw, 24px);
+  }
+
+  .links {
+    gap: 0 28px;
+  }
+
+  .links a {
+    font-size: clamp(17px, 2.7cqw, 24px);
+  }
+
+  .world .copy {
+    position: static;
+    flex: none;
+    width: auto;
+    gap: 10px;
+  }
+
+  .shot {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  /* A picture that bleeds off the top and melts into the ground. */
+  .opening .shot,
+  .meanwhile .shot {
+    position: relative;
+    margin: -76px calc(var(--pad) * -1) -28px;
+  }
+
+  .opening {
+    background: #323d4d;
+  }
+
+  .opening .art,
+  .meanwhile .art {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 50% 34%;
+    transform-origin: 50% 40%;
+    mask-image: linear-gradient(180deg, #000 68%, transparent 98%);
+  }
+
+  .meanwhile .art {
+    object-position: 50% 46%;
+  }
+
+  .opening .copy,
+  .meanwhile .copy {
+    position: relative;
+    inset: auto;
+  }
+
+  /* Only enough night at the top to read the links against the sky. */
+  .opening .wash {
+    inset: 0 0 auto;
+    height: 118px;
+    background: linear-gradient(180deg, rgba(40, 50, 66, 0.92) 28%, rgba(40, 50, 66, 0));
+  }
+
+  .meanwhile .wash {
+    inset: 0 0 auto;
+    width: auto;
+    height: 118px;
+    background: linear-gradient(180deg, rgba(110, 14, 4, 0.94) 30%, rgba(110, 14, 4, 0));
+  }
+
+  .opening h1 {
+    font-size: clamp(44px, 13.3cqw, 116px);
+  }
+
+  .jibewa h2,
+  .rest h2 {
+    font-size: clamp(56px, 16.4cqw, 140px);
+  }
+
+  .uspass h2 {
+    font-size: clamp(40px, 11.8cqw, 100px);
+  }
+
+  .uspass .phone {
+    position: static;
+    width: 100%;
+    height: 100%;
+    margin-top: 10px;
+    object-fit: contain;
+    object-position: 50% 0;
+  }
+
+  .sanko .columns {
+    position: static;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sanko .names {
+    font-size: clamp(38px, min(13.4cqw, 7.2cqh), 116px);
+  }
+
+  .sanko .names li {
+    gap: 14px;
+  }
+
+  .sanko .names small {
+    font-size: clamp(16px, 2.7cqw, 24px);
+  }
+
+  .sanko .filed {
+    margin-top: 14px;
+    font-size: clamp(19px, min(5cqw, 3cqh), 40px);
+  }
+
+  .sanko .about {
+    gap: 8px;
+  }
+
+  /* This one is longer than the space above the dial, so it runs down the
+     side of it instead. */
+  .sanko .about .text,
+  .sanko .about .links {
+    max-width: min(34ch, calc(100cqw - var(--pad) - var(--dx) - var(--d) * 0.65 - 22px));
+  }
+
+  .sanko h2 {
+    font-size: clamp(28px, 8cqw, 60px);
+  }
+
+  .quire .copy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .quire .beside {
+    padding-bottom: 0;
+  }
+
+  .quire h2 {
+    /* Room for the tail of the Q. */
+    padding-bottom: 0.13em;
+    font-size: clamp(56px, 17.4cqw, 150px);
+  }
+
+  .quire .canvas {
+    position: static;
+    width: calc(100% + var(--pad));
+    height: 100%;
+    margin-top: 10px;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .left .copy {
+    order: -2;
+  }
+
+  .left .beside {
+    position: static;
+    order: -1;
+    margin-top: 14px;
+  }
+
+  .left h2 {
+    font-size: clamp(30px, 9cqw, 84px);
+  }
+
+  .left .window {
+    position: static;
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100%;
+    margin-top: 14px;
+    object-fit: cover;
+    object-position: 0 0;
+    border-radius: 12px;
+  }
+
+  .meanwhile h2 {
+    font-size: clamp(46px, 14.4cqw, 124px);
+  }
+
+  .rest .names {
+    font-size: clamp(14.5px, min(4.3cqw, 2.35cqh), 27px);
+  }
+}
+
+/* ── Phones on their side ────────────────────────────────────────────────────
+
+   Words down the left, the picture and the dial on the right. */
+
+@container (orientation: landscape) and (max-height: 520px) {
+  .nav {
+    top: 4px;
+  }
+
+  .text,
+  .links a {
+    font-size: 16px;
+  }
+
+  .text {
+    line-height: 1.36;
+  }
+
+  .links {
+    gap: 0 24px;
+  }
+
+  .world .copy {
+    inset: 52px auto auto var(--pad);
+    width: 41cqw;
+    gap: 8px;
+  }
+
+  .opening .caption {
+    display: none;
+  }
+
+  .opening .wash {
+    background: linear-gradient(90deg, rgba(28, 38, 54, 0) 36%, rgba(28, 38, 54, 0.82) 54%);
+  }
+
+  .world.opening .copy {
+    left: 53cqw;
+    width: calc(47cqw - var(--dx) - var(--d) * 0.65 - 12px);
+  }
+
+  /* The name may run over the dial's column. It sits well above the dial. */
+  .opening h1 {
+    width: 44cqw;
+    font-size: min(5.6cqw, 13cqh);
+  }
+
+  .jibewa h2,
+  .rest h2 {
+    font-size: min(9cqw, 18cqh);
+  }
+
+  .uspass h2 {
+    font-size: min(6cqw, 12cqh);
+  }
+
+  .uspass .phone {
+    left: 50cqw;
+    top: 12px;
+    width: 27cqw;
+  }
+
+  .sanko .columns {
+    top: 52px;
+    grid-template-columns: 47cqw 1fr;
+    gap: 3cqw;
+  }
+
+  .sanko .names {
+    font-size: min(6.8cqw, 14cqh);
+  }
+
+  .sanko .names small {
+    font-size: 16px;
+  }
+
+  .sanko .filed {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  .sanko .about {
+    gap: 6px;
+  }
+
+  .sanko .about .text,
+  .sanko .about .links {
+    max-width: calc(50cqw - var(--pad) - var(--dx) - var(--d) * 0.65 - 12px);
+  }
+
+  .sanko .stage span {
+    display: none;
+  }
+
+  .sanko h2 {
+    font-size: 26px;
+  }
+
+  .quire .copy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quire h2 {
+    font-size: min(13cqw, 26cqh);
+  }
+
+  .quire .canvas {
+    left: 47cqw;
+    top: 52px;
+    width: 70cqw;
+  }
+
+  .left h2 {
+    font-size: min(5cqw, 10.5cqh);
+    white-space: nowrap;
+  }
+
+  .left .beside {
+    left: var(--pad);
+    right: auto;
+    top: calc(52px + 23cqh);
+    width: 40cqw;
+  }
+
+  .left .window {
+    left: 47cqw;
+    top: calc(52px + 24cqh);
+    width: calc(53cqw - var(--dx) - var(--d) * 0.65 - 10px);
+  }
+
+  .meanwhile h2 {
+    font-size: min(8cqw, 17cqh);
+  }
+
+  .rest .copy {
+    width: calc(100cqw - var(--pad) - var(--dx) - var(--d) * 0.65 - 16px);
+  }
+
+  .rest .names {
+    font-size: 15.5px;
+  }
+}
+
+/* ── Nearly square ───────────────────────────────────────────────────────────
+
+   A tablet on its side. The whale would be cropped into the headline here, so
+   it keeps its whole width and the picture fades out below it. */
+
+@container (orientation: landscape) and (min-width: 701px) and (min-height: 521px) and (max-aspect-ratio: 7/5) {
+  .opening {
+    background: linear-gradient(90deg, #5c5551 0, #6e6763 30%, #4d4a4f 58%, #3e3e46 100%);
+  }
+
+  .opening .art {
+    height: auto;
+    aspect-ratio: 8 / 5;
+    mask-image: linear-gradient(180deg, #000 82%, transparent);
+  }
+
+  .left .copy {
+    top: 11cqh;
+  }
+
+  .left .beside {
+    top: 38cqh;
+  }
+
+  .left .window {
+    top: 38.5cqh;
+  }
+}

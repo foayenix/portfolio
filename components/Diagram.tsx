@@ -83,7 +83,7 @@ export default function Diagram({
   return (
     <div ref={frame} className="max-w-[1034px]">
       <div
-        className="relative w-full overflow-hidden border border-[var(--rule)]"
+        className="relative w-full overflow-hidden rounded-2xl border border-[var(--rule)]"
         style={height ? { height } : { aspectRatio: '1000 / 860' }}
       >
         {near && theme ? (

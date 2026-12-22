@@ -1,21 +1,21 @@
-# Felix Ayeni — portfolio
+# Felix Ayeni, inventor
 
-A catalogue of 49 builds, which is also the CV, plus a ledger of all 74
-repositories on the account. Next.js 15 (App Router) +
-React 19 + TypeScript + Tailwind v4. No database, no CMS, no images: every page
-renders from two data files and ships as static HTML.
+A brass dial with worlds behind it, a list of 47 builds, and a ledger of the
+repositories they came from. Next.js 15 (App Router) + React 19 + TypeScript +
+Tailwind v4. No database and no CMS: every page renders from the files in
+`data/` and ships as static HTML.
 
-The homepage leads with the role, then three flagship case studies, then the
-full catalogue. Every build carries a `status`, because the site used to claim
-in prose that everything was finished end to end while the catalogue itself
-listed a prototype and an experiment.
+The homepage is one dial. Turning it opens eight worlds: an opening, six builds
+each in its own colours, and everything else by name. The rest of the site is
+quieter on purpose, and every build carries a `status`, so nothing on the dial
+can look more finished than it is.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # 53 static routes into .next
+npm run build    # static pages into .next
 npm start        # serve the production build
 ```
 
@@ -27,47 +27,58 @@ to change.
 
 ## The design
 
-The site is set like a risograph print: one navy ink, one fluorescent pink, and
-the paper showing between them. Pink is the ink an offset press cannot
-simulate, so it is reserved for what the page asserts: the signature paragraph
-on a build, the active filter, the entry currently being read. It is never used
-as decoration or for body text.
+**The dial.** `components/Dial.tsx` is a scroll container with a sticky stage in
+it. Scroll position is the only state: turning, pressing, swiping, the wheel and
+the arrow keys all move the scroll, and everything on screen is painted from it.
+Each world opens as a circle from the dial's centre. That gives real browser
+scrolling for nothing, and a page that still works when a script is slow. With
+scripts off, the worlds stack as an ordinary page. With reduced motion on, they
+swap instead of growing.
 
-Type is **Archivo** for display, **Newsreader** for body, and **DM Mono** on
-real identifiers only (stack names, nothing else). Serif body copy is the
-deliberate inversion of the usual developer-portfolio sans-and-mono.
+- **Any world can be linked to**: `/#quire`, `/#sanko`. The address follows the
+  dial, so Back returns a visitor to the world they left from.
+- **The clock's dial is the page's dial.** On JÍBẸ́WÀ the picture is placed so
+  its dial sits exactly under the page's own, which then fades out. That is what
+  `--d`, `--dx` and `--dy` in `Dial.module.css` are for: change the dial's size
+  or place there and the picture follows.
+- **Four layouts**, all in `app/worlds.module.css`: wide, upright (phones, and
+  tablets held up), phones on their side, and nearly square. They are container
+  queries. The one in `UPRIGHT` in `app/page.tsx` picks the upright pictures and
+  has to say the same thing as the upright layout.
 
-Two details worth knowing before you edit:
+**Everything else** is mist blue, dark ink and brass, or the dark version of the
+same. Brass comes in two weights: `--brass` for lines and shapes, where 3:1 is
+enough, and `--brass-deep` under text and behind it. A build's own page takes
+the colours of its world at the top, if it has one.
 
-- **Ink comes in two densities.** `--flo` is the bright plate, used for rules,
-  marks and display type, where 3:1 contrast is enough. `--flo-deep` is the
-  same ink laid heavier, and is the only one allowed under small text or as a
-  fill behind text: bright pink on the stone ground is 3.45:1 and fails AA.
-- **Misregistration is a pointer affordance.** The offset pink ghost on the
-  index (`.reg`) only exists at `lg` and above. Without a hover state it just
-  looks like a printing fault on whichever entry happens to be first.
+Type is **Ojuju** for everything, and **DM Mono** on real identifiers only (stack names, repositories, years).
 
 Everything in `app/globals.css` sits inside `@layer base` or `@layer
 components` on purpose. Unlayered CSS outranks all of Tailwind's layered
 utilities, so a bare `*` or `.display` rule would silently beat every utility
-written in a component.
+written in a component. The dial and its worlds are CSS modules, which are
+unlayered, so no element there carries a Tailwind class.
 
 ## Where content lives
 
-Edit these two files; never edit layout to change copy.
+Edit these files; never edit layout to change copy. The one exception is the six
+worlds on the dial, whose words are part of their drawing and live in
+`app/page.tsx`.
 
 | File | What it holds |
 |---|---|
-| `data/projects.ts` | All 42 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, an optional `venture` state, `featured`, `flagship`, `shots`, an optional `caseStudy`, and optional `live` / `source` URLs. |
-| `data/site.ts` | Name, role, canonical URL, specialism, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
+| `data/projects.ts` | All 47 builds: one-liner, signature detail, stack, tags, year, `origin`, `status`, an optional `venture` state, `featured`, `flagship`, `shots`, an optional `caseStudy`, and optional `live` / `site` / `source` URLs. `live` is the build itself, running. `site` is a public page about it, for a build a visitor cannot open. |
+| `data/shelves.ts` | The groups on `/work`, and one plain line for each build. A build missing from it, or on two shelves, fails the build. |
+| `data/worlds.ts` | Which builds have a world on the dial, and its two colours. |
+| `data/site.ts` | Name, title, role, the opening line, canonical URL, location, bio, hiring block, email, phone, GitHub, and empty `cv` / `linkedin` slots. |
 | `data/ledger.ts` | Every repository on the account, each labelled `build`, `lineage`, `imported` or `empty`. A `build` row must name a slug that exists in `data/projects.ts`, and that is asserted at build time, so an entry cannot quietly fall out of the ledger. |
 
-### The hero is computed, not written
+### The argument is computed, not written
 
-`data/portrait.ts` holds what the homepage says about me, and every number in
-it is counted from `data/projects.ts` when the site builds. Nothing in the hero
-is typed in, because a figure above the catalogue that disagrees with the
-catalogue is the exact failure this site exists to avoid.
+`data/portrait.ts` holds what the About page says the builds have in common, and
+every number in it is counted from `data/projects.ts` when the site builds.
+Nothing there is typed in, because a figure that disagrees with the catalogue is
+the exact failure this site exists to avoid.
 
 `DECISIONS` is the argument: twelve builds with nothing else in common, each
 one named with the decision it takes, each linking to the entry that backs it.
@@ -84,8 +95,9 @@ catalogue actually uses, so a typo fails the build instead of inventing a
 platform. The counts are floors: a build is counted only where it named the
 thing itself.
 
-The job title is still on the page, as a label above the headline. It is how
-somebody searches, and it is a poor opening sentence.
+`SITE.title` is "inventor" and leads the site. `SITE.role` is the job title, in
+the words a recruiter searches for, and is on the About page, in the page's
+description and in the structured data.
 
 ### The copy rules
 
@@ -116,13 +128,13 @@ of and where its boundaries are, which is quicker to answer with a picture
 than with the case study underneath it. `diagrams/README.md` has the
 conventions and the two faults the build now refuses to ship.
 
-### Origin is how the catalogue is sorted
+### Origin is who a build was for
 
 Every build has one of three: `own` (I had the problem), `client` (someone
 else's business asked for it) or `venture` (built to become a business). The
-homepage list, the first filter row on `/work` and the "Three ways I work"
-section on the profile all derive from it. A build tagged `Client` is `client`;
-which builds are ventures is mine to say and is not inferred.
+label on a build's page and the "Three ways I work" section on the About page
+both derive from it. `/work` is sorted by what a build is for instead. A build
+tagged `Client` is `client`; which builds are ventures is mine to say and is not inferred.
 
 A venture may carry `venture.state`: `running`, `starting` or `closed`. It is
 set by hand and never read off a repository, so a venture I have not ruled on
@@ -140,37 +152,11 @@ card always resolves to a definition a reader can find.
 move a build out of it is to deploy it, not to reword it. Where a build is held up by something outside the code, `statusNote` says
 what — a blocked pilot, a private repository, a site only the owner runs.
 
-### `withheld` is the field that costs something
-
-Six finished builds carry `withheld` instead of a link: five invitations and a
-five-day itinerary. Each page is built around a real person's name, and one of
-them records where somebody is staying and when. They are in the catalogue
-because they were built. They have **no `live` and no `source`**, and that is
-enforced rather than remembered — `data/projects.ts` throws at module load if a
-withheld build carries either, so the build fails instead of quietly publishing
-a guest list.
-
-The `source` links were there until October 2026 and have been removed. Those
-repositories are public, so linking one handed a reader the same HTML the
-deployment would have: withholding the deployment while linking the file is a
-gesture, not a decision. The ledger names the repositories and does not link
-them, for the same reason.
-
-This is a separate axis from `status`, deliberately. Status is how far a build
-got, and these got all the way; `withheld` is why you still cannot open one.
-`WithheldTag` renders beside the status tag wherever a build is named, the
-reason stands on the build's own page where its link would have been, and
-`WITHHELD` is defined in full on the profile page beside the status labels.
-
-**This only holds while those repositories are private.** The rule is about not
-handing somebody else's evening to a stranger, and a public repository does
-that whatever this site links.
-
 ### Case studies
 
 `caseStudy` answers the questions a reviewer would otherwise have to ask: who
 needed it, what I built, what was hard, what the architecture cost, how to
-check the claims, and what is missing. Three builds carry one and the homepage
+check the claims, and what is missing. Three builds carry one and the About page
 leads with them, ranked by `flagship`.
 
 There is deliberately no field for outcomes or usage. No build has usage
@@ -187,9 +173,8 @@ renders. No placeholder URL goes in these, for the same reason no build gets a
 one.
 
 **Links are only present where the URL was checked and returned 200.** A build
-with no `live` renders no live button, and the homepage counts both as it
-builds. A build with neither a live link nor public source renders an "Ask for
-a walkthrough" button, so every page ends in something a reader can do.
+with no `live` renders no live button. A build with none of `live`,
+`site` or public `source` renders an "Ask for a walkthrough" button, so every page ends in something a reader can do.
 
 **Check a source link without being signed in.** A private repository returns
 200 to its owner and 404 to everyone else. `ybs` and `CrMn` were both linked
@@ -217,26 +202,36 @@ Two rules that are easy to break by accident:
   says why in its `stackNote`. Football Frenzy's near-namesake public repo is a
   different game.
 
-Adding a build is one object in `data/projects.ts`; the index, the filters,
-the tag counts, the related-builds section, the static routes and the footer
-count all derive from it.
+Adding a build is one object in `data/projects.ts` and one line in
+`data/shelves.ts`. The list, the tag counts, the related builds, the static
+routes, the last world on the dial and every count on the site derive from them.
+
+Giving a build a world is a row in `data/worlds.ts`, a `<World>` in
+`app/page.tsx` and its styles in `app/worlds.module.css`. The dial turns 45
+degrees a world, so eight fills the circle: a new one should replace one.
+
+The share card, `app/opengraph-image.jpg`, is a picture of the opening at
+1200 × 630. Take it again if the opening changes.
 
 ## Structure
 
 ```
 app/
-  page.tsx            the index: role, three flagships, then every build
-  work/page.tsx       the same catalogue, filterable by kind
-  work/[slug]/        one page per build (generateStaticParams)
-  ledger/page.tsx     every repository on the account, labelled
-  profile/page.tsx    bio, the hiring route, the three ways I work, the stack
-                      counted from the builds, and the status key
-  opengraph-image.tsx the share card; icon.svg, robots.ts and sitemap.ts
-                      sit beside it
-  globals.css         tokens, both presses, and the component layer
+  page.tsx            the dial and its eight worlds
+  worlds.module.css   how each world is drawn, in four layouts
+  (site)/             every other page, inside the nav and footer
+    work/page.tsx     all the builds, by what they are for
+    work/[slug]/      one page per build (generateStaticParams)
+    ledger/page.tsx   every repository on the account, labelled
+    profile/page.tsx  About: bio, the hiring route, the three to read first,
+                      the stack counted from the builds, the status key
+  globals.css         tokens, both themes, and the component layer
+  icon.svg, opengraph-image.jpg, robots.ts, sitemap.ts, not-found.tsx
 components/
-  Catalogue.tsx       the index list and its inking panel
-  StatusTag.tsx       the status label, inked only for `live`
-  WorkGrid.tsx        the filterable grid
+  Dial.tsx            the dial, and the worlds opening behind it
+  SiteFrame.tsx       nav and footer round an ordinary page
+  StatusTag.tsx       the status label, filled only for `live`
+  StoryVisual / LivePreview / Diagram / Icon
   Nav / Footer / Mark / ThemeToggle
+public/worlds/        the pictures on the dial
 ```

@@ -10,6 +10,12 @@
 
 export const SITE = {
   name: 'Felix Ayeni',
+
+  // Two answers to "what do you do", for two readers. `title` is what somebody
+  // who makes a clock, a compass and a magazine is, and it leads the site.
+  // `role` is the job, in the words a recruiter searches for, and it leads the
+  // About page and the structured data.
+  title: 'inventor',
   role: 'AI Engineer · Full-stack Developer',
   location: 'United Kingdom',
 
@@ -17,24 +23,23 @@ export const SITE = {
   // this is the one printed in metadata, the sitemap and the share card.
   url: 'https://felixayeni.vercel.app',
 
-  // The search-result and share-card sentence. One line, role first.
+  // The first thing the homepage says. Each sentence is one of the worlds on
+  // the dial: JÍBẸ́WÀ, Uspass, Sanko.
+  opening:
+    'A clock with 32 worlds inside it. A compass for two people. A notebook for healers that listens.',
+
+  // The search-result and share-card sentence. What I make, then what I can be
+  // hired for.
   description:
-    'AI engineer and full-stack developer in the UK. I build AI agents, local-first apps and the software a business runs on: for myself, for clients, and as ventures.',
-
-  // How I work, in one line, for the place the catalogue is introduced.
-  how: 'I build for myself first. The rest is work for clients, and ventures I started.',
-
-  // What I do, before what I have made. One sentence, no adjectives.
-  specialism:
-    'I build inspectable AI systems, local-first applications and practical business software.',
+    'Inventor in the UK. A clock with 32 worlds inside it, a compass for two people, a notebook for healers that listens. AI engineer and full-stack developer, open to a job or client work.',
 
   // The claim the rest of the site has to back up. Keep it literal.
   lede: 'I build software you can check. You can inspect the records, reproduce the results, and keep using the apps with the network off.',
 
   // The person, before the software. The site used to describe the builds
   // and never who made them or why. The paragraph about what the builds have
-  // in common is not here: the homepage makes that argument twelve times over
-  // and the profile makes it again below.
+  // in common is not here: the About page makes that argument twelve times over,
+  // from the builds themselves.
   bio: [
     'I’m an AI engineer and full-stack developer in the United Kingdom. I work across web, iOS and Flutter, on agents, games and developer tooling.',
     'Most of what I build starts as a problem I have. I wanted a training log that would not nag me, a backtester for a trading bot that had gone live without one, and somewhere to keep the AI answers worth rereading. Nobody asked for those. I built them because I wanted them to exist.',

@@ -1,12 +1,15 @@
 @import 'tailwindcss';
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Two inks on stone.
+   The pages behind the dial.
 
-   The site is set like a risograph print: one navy ink, one fluorescent pink,
-   and the paper showing through between them. Pink is the ink an offset press
-   cannot simulate, so it is reserved for what the site asserts. Never
-   decoration, never body text.
+   The homepage is its own thing (components/Dial.module.css). Everything else
+   is set in one typeface on the morning blue that the last world on the dial
+   is painted in, with one accent: the brass of the dial, for what can be
+   pressed. By night it is the room the clock stands in, and the brass is lit.
+
+   A build that has a world on the dial opens its own page in that world's
+   colours (data/worlds.ts), by setting the same variables on its header.
 
    Everything below lives in `base` or `components` on purpose. Unlayered CSS
    outranks all of Tailwind's layered utilities, so a bare `*` or `.display`
@@ -14,30 +17,30 @@
    ─────────────────────────────────────────────────────────────────────────── */
 
 @theme {
-  --color-paper: #e6e5df;
-  --color-paper-hi: #f2f1ec;
-  --color-paper-lo: #dad9d1;
-  --color-ink: #12233d;
-  --color-ink-2: #4e5c72;
-  --color-rule: #c6c5bb;
-  --color-flo: #e0316b;
-  --color-flo-deep: #c0184f;
-  --color-on-flo: #fffdf9;
+  --color-paper: #ccd6e2;
+  --color-paper-hi: #dde5ee;
+  --color-paper-lo: #bccad9;
+  --color-ink: #1d2735;
+  --color-ink-2: #3f4d62;
+  --color-rule: #a3b3c6;
+  --color-brass: #a9793f;
+  --color-brass-deep: #67400f;
+  --color-on-brass: #fff8ec;
 
-  --font-display: var(--font-archivo), 'Archivo', system-ui, sans-serif;
-  --font-body: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --font-display: var(--font-ojuju), 'Ojuju', 'Trebuchet MS', sans-serif;
+  --font-body: var(--font-ojuju), 'Ojuju', 'Trebuchet MS', sans-serif;
   --font-mono: var(--font-dm-mono), 'DM Mono', ui-monospace, monospace;
 
-  --text-micro: 0.6875rem;
-  --text-small: 0.8125rem;
-  --text-base: 1rem;
+  --text-micro: 0.875rem;
+  --text-small: 0.9375rem;
+  --text-base: 1.0625rem;
   --text-lede: 1.3125rem;
   --text-h3: 1.5rem;
   --text-h2: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
-  --text-h1: clamp(2.5rem, 1.1rem + 5.6vw, 5.5rem);
+  --text-h1: clamp(2.75rem, 1.1rem + 6.4vw, 6.5rem);
 }
 
-/* ── Inks ─────────────────────────────────────────────────────────────────── */
+/* ── Colours ──────────────────────────────────────────────────────────────── */
 
 :root {
   --paper: var(--color-paper);
@@ -46,41 +49,45 @@
   --ink: var(--color-ink);
   --ink-2: var(--color-ink-2);
   --rule: var(--color-rule);
-  --flo: var(--color-flo);
-  --flo-deep: var(--color-flo-deep);
-  --on-flo: var(--color-on-flo);
-  --selection: #f7c6d6;
+  --brass: var(--color-brass);
+  --brass-deep: var(--color-brass-deep);
+  --on-brass: var(--color-on-brass);
+  /* Round a world’s dot in the list. Only the dark theme shows one: two of the
+     worlds are nearly as dark as its ground. */
+  --dot-edge: transparent;
+  --selection: #f0d9b4;
   color-scheme: light;
 }
 
-/* The dark press: the navy stops being the ink and becomes the ground. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0e1b2e;
-    --paper-hi: #16273f;
-    --paper-lo: #0a1524;
-    --ink: #e8e7e0;
-    --ink-2: #93a2b8;
-    --rule: #27394f;
-    --flo: #ff5c8a;
-    --flo-deep: #ff7ba1;
-    --on-flo: #0a1524;
-    --selection: #5a1330;
+    --paper: #1c1d21;
+    --paper-hi: #28292e;
+    --paper-lo: #141518;
+    --ink: #f1ece4;
+    --ink-2: #b5afa6;
+    --rule: #3d3d42;
+    --brass: #b9966f;
+    --brass-deep: #e2c49c;
+    --on-brass: #1c1d21;
+    --dot-edge: #b5afa6;
+    --selection: #5a4326;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --paper: #0e1b2e;
-  --paper-hi: #16273f;
-  --paper-lo: #0a1524;
-  --ink: #e8e7e0;
-  --ink-2: #93a2b8;
-  --rule: #27394f;
-  --flo: #ff5c8a;
-  --flo-deep: #ff7ba1;
-  --on-flo: #0a1524;
-  --selection: #5a1330;
+  --paper: #1c1d21;
+  --paper-hi: #28292e;
+  --paper-lo: #141518;
+  --ink: #f1ece4;
+  --ink-2: #b5afa6;
+  --rule: #3d3d42;
+  --brass: #b9966f;
+  --brass-deep: #e2c49c;
+  --on-brass: #1c1d21;
+  --dot-edge: #b5afa6;
+  --selection: #5a4326;
   color-scheme: dark;
 }
 
@@ -103,7 +110,9 @@
     color: var(--ink);
     font-family: var(--font-body);
     font-size: var(--text-base);
-    line-height: 1.6;
+    /* Ojuju is a light drawing: 500 reads thin at these sizes. */
+    font-weight: 600;
+    line-height: 1.55;
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -115,54 +124,25 @@
   }
 
   :where(a, button, [tabindex]):focus-visible {
-    outline: 2px solid var(--flo);
+    outline: 3px solid var(--brass-deep);
     outline-offset: 3px;
-    border-radius: 1px;
+    border-radius: 2px;
   }
 }
 
 /* ── Components ───────────────────────────────────────────────────────────── */
 
 @layer components {
-  /* The paper. A faint fibre grain: legible as texture, never as a shape. */
-  .grain::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.55;
-    mix-blend-mode: multiply;
-    background-image: repeating-linear-gradient(
-      0deg,
-      transparent 0 3px,
-      color-mix(in oklab, var(--ink) 2.5%, transparent) 3px 4px
-    );
-  }
-
-  :root[data-theme='dark'] .grain::before {
-    mix-blend-mode: normal;
-    opacity: 0.4;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) .grain::before {
-      mix-blend-mode: normal;
-      opacity: 0.4;
-    }
-  }
-
   .display {
     font-family: var(--font-display);
-    font-weight: 620;
-    letter-spacing: -0.035em;
-    line-height: 0.94;
+    font-weight: 800;
+    line-height: 0.98;
+    text-wrap: balance;
   }
 
   .ui {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.005em;
+    font-weight: 650;
   }
 
   .mono {
@@ -171,67 +151,13 @@
   }
 
   .prose-body {
-    max-width: 64ch;
-    line-height: 1.68;
+    max-width: 62ch;
+    line-height: 1.6;
+    text-wrap: pretty;
   }
 
   .prose-body p + p {
     margin-top: 1.1em;
-  }
-
-  /* Misregistration is the tell of a two-ink press: the second pass never
-     lands perfectly on the first. Shown only on the entry under the pointer
-     or the keyboard focus, so it reads as "this one is printing now". */
-  .reg {
-    position: relative;
-    display: inline-block;
-  }
-
-  .reg::after {
-    content: attr(data-reg);
-    position: absolute;
-    inset: 0;
-    color: var(--flo);
-    opacity: 0;
-    transform: translate3d(0, 0, 0);
-    pointer-events: none;
-    mix-blend-mode: multiply;
-    transition:
-      opacity 180ms ease,
-      transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-
-  :root[data-theme='dark'] .reg::after {
-    mix-blend-mode: screen;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) .reg::after {
-      mix-blend-mode: screen;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .reg-on .reg::after {
-      opacity: 1;
-      transform: translate3d(0.14em, -0.055em, 0);
-    }
-  }
-
-  /* The one moment of motion: an entry setting itself into the plate. */
-  .ink-in {
-    animation: ink-in 520ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
-  }
-}
-
-@keyframes ink-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 0.5rem, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -247,12 +173,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  /* The offset still has to land: it is information, not decoration. */
-  @media (min-width: 1024px) {
-    .reg-on .reg::after {
-      opacity: 1;
-      transform: translate3d(0.14em, -0.055em, 0);
-    }
   }
 }

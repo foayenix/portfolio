@@ -11,7 +11,7 @@
 // its own node, and nobody notices that in a code review.
 
 /** Rough advance widths, measured from the two faces the page actually loads. */
-const TITLE_CH = 7.3; // Archivo 620 at 13px
+const TITLE_CH = 7.3; // Ojuju 700 at 13px, which runs a little narrower than this
 const SUB_CH = 6.35; // DM Mono 400 at 10.5px
 const PAD = 16;
 
@@ -106,7 +106,7 @@ export function node({ x, y, w, title, lines = [], focal = false, dashed = false
   }
 
   const fill = focal ? 'var(--accent-tint)' : dashed ? 'none' : 'var(--paper-hi)';
-  const stroke = focal ? 'var(--flo-deep)' : 'var(--rule)';
+  const stroke = focal ? 'var(--brass-deep)' : 'var(--rule)';
   const weight = focal ? 1.4 : 1;
   const dash = dashed ? ' stroke-dasharray="4,3"' : '';
   const titleFill = tone === 'muted' ? ' fill="var(--ink-2)"' : '';
@@ -180,30 +180,30 @@ export function page({ title, eyebrow, heading, caption, label, width, height, s
 <title>${esc(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;620&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ojuju:wght@500;700;800&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
   /* The portfolio's own tokens, copied from app/globals.css. */
   :root {
-    --paper: #e6e5df; --paper-hi: #f2f1ec; --ink: #12233d; --ink-2: #4e5c72;
-    --rule: #c6c5bb; --flo: #e0316b; --flo-deep: #c0184f;
-    --accent-tint: rgba(224, 49, 107, 0.09);
-    --zone: rgba(18, 35, 61, 0.025); --zone-rule: rgba(18, 35, 61, 0.12);
+    --paper: #ccd6e2; --paper-hi: #dde5ee; --ink: #1d2735; --ink-2: #3f4d62;
+    --rule: #a3b3c6; --brass: #a9793f; --brass-deep: #67400f;
+    --accent-tint: rgba(169, 121, 63, 0.2);
+    --zone: rgba(29, 39, 53, 0.035); --zone-rule: rgba(29, 39, 53, 0.2);
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { ${darkTokens()} } }
   :root[data-theme='dark'] { ${darkTokens()} }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--paper); }
-  body { font-family: 'Archivo', system-ui, sans-serif; color: var(--ink); padding: 18px 16px 22px; }
+  body { font-family: 'Ojuju', 'Trebuchet MS', sans-serif; font-weight: 500; color: var(--ink); padding: 18px 16px 22px; }
   figure { margin: 0 auto; max-width: 1000px; }
   svg { display: block; width: 100%; height: auto; }
   .eyebrow { font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.04em;
              text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
-  h1 { font-size: 19px; font-weight: 620; letter-spacing: -0.01em; margin: 0 0 14px; line-height: 1.3; }
-  figcaption { margin-top: 14px; max-width: 78ch; font-size: 13px; line-height: 1.62; color: var(--ink-2);
+  h1 { font-size: 21px; font-weight: 800; margin: 0 0 14px; line-height: 1.3; }
+  figcaption { margin-top: 14px; max-width: 78ch; font-size: 14.5px; line-height: 1.55; color: var(--ink-2);
                border-top: 1px solid var(--rule); padding-top: 10px; }
-  figcaption b { color: var(--ink); font-weight: 500; }
-  .n { font-size: 13px; font-weight: 620; fill: var(--ink); }
+  figcaption b { color: var(--ink); font-weight: 700; }
+  .n { font-size: 13px; font-weight: 700; fill: var(--ink); }
   .s { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10.5px; fill: var(--ink-2); }
   .z { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: 0.08em;
        text-transform: uppercase; fill: var(--ink-2); }
@@ -232,7 +232,7 @@ export function page({ title, eyebrow, heading, caption, label, width, height, s
         <path d="M0,1 L9,5 L0,9 z" fill="var(--ink-2)"/>
       </marker>
       <marker id="arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M0,1 L9,5 L0,9 z" fill="var(--flo-deep)"/>
+        <path d="M0,1 L9,5 L0,9 z" fill="var(--brass-deep)"/>
       </marker>
     </defs>
 ${svg}
@@ -244,9 +244,9 @@ ${svg}
 }
 
 function darkTokens() {
-  return `--paper: #0e1b2e; --paper-hi: #16273f; --ink: #e8e7e0; --ink-2: #93a2b8;
-      --rule: #27394f; --flo: #ff5c8a; --flo-deep: #ff7ba1;
-      --accent-tint: rgba(255, 92, 138, 0.12);
-      --zone: rgba(232, 231, 224, 0.03); --zone-rule: rgba(232, 231, 224, 0.12);
+  return `--paper: #1c1d21; --paper-hi: #28292e; --ink: #f1ece4; --ink-2: #b5afa6;
+      --rule: #3d3d42; --brass: #b9966f; --brass-deep: #e2c49c;
+      --accent-tint: rgba(226, 196, 156, 0.13);
+      --zone: rgba(241, 236, 228, 0.03); --zone-rule: rgba(241, 236, 228, 0.16);
       color-scheme: dark;`;
 }

@@ -149,8 +149,19 @@ export type Diagram = {
   alt: string
 }
 
-/** A screenshot in public/work/<slug>/. Alt text says what the screen shows. */
-export type Shot = { src: string; alt: string; caption?: string }
+/**
+ * A picture in public/work/<slug>/ or public/worlds/. Alt text says what it
+ * shows. `w` and `h` are the file's own pixels, so the page holds its place
+ * while the picture loads.
+ */
+export type Shot = { src: string; alt: string; caption?: string; w?: number; h?: number }
+
+/**
+ * A public page about a build that is not the build itself: a product site, or
+ * a sample to click through. It is kept apart from `live`, which promises that
+ * the thing at the link is the real one.
+ */
+export type Site = { url: string; label: string; note: string }
 
 export type Project = {
   slug: string
@@ -170,13 +181,14 @@ export type Project = {
   tags: string[]
   /** Pulled to the top of the index. */
   featured?: boolean
-  /** 1, 2, 3: the three builds the homepage leads with, in order. */
+  /** 1, 2, 3: the three builds the About page leads with, in order. */
   flagship?: number
   caseStudy?: CaseStudy
   story?: Story
   diagram?: Diagram
   shots?: Shot[]
   stackNote?: string
+  site?: Site
   live?: string
   source?: string
 }
@@ -323,6 +335,15 @@ export const PROJECTS: Project[] = [
       name: 'quire',
       alt: 'Sources, highlights and the draft on one canvas. A pdf.js reader produces highlights that are stable references into a source; dragging a thread from one onto a sentence becomes an inline footnote. The library is held in IndexedDB with an optional local Ollama model beside it, and exports go out to .docx, LaTeX and PDF. Sync, sharing and collaboration are not built.',
     },
+    shots: [
+      {
+        src: '/worlds/quire-wide.webp',
+        w: 2200,
+        h: 877,
+        alt: 'The Quire canvas: source papers joined by curved red threads to the paragraphs that cite them.',
+        caption: 'The sample thesis that ships with it. Each thread is a citation.',
+      },
+    ],
     live: 'https://myquire.vercel.app',
     source: 'https://github.com/foayenix/Quire',
   },
@@ -547,7 +568,198 @@ export const PROJECTS: Project[] = [
         'Run ?demo=loop and check the clock, alarm and settings are exactly as they were afterwards.',
       ],
       limits:
-        'There is no device. The CAD is draft, and everything visual has been judged on a desktop browser and a Pi 5 rather than on the real bar display. The repository is private, so none of this can be opened from outside.',
+        'There is no device. The CAD is draft, and everything visual has been judged on a desktop browser and a Pi 5 rather than on the real bar display. The repository is private, so the code cannot be read from outside. jibewa.com runs part of the real software in the page.',
+    },
+    shots: [
+      {
+        src: '/worlds/clock.webp',
+        w: 1920,
+        h: 1080,
+        alt: 'A bedside clock with a sand-coloured body, a moonlit sea on its screen and one brushed metal dial on the right.',
+        caption: 'A render of the concept design. The screen is the working software; the body has not been made.',
+      },
+    ],
+    site: {
+      url: 'https://jibewa.com',
+      label: 'Visit jibewa.com',
+      note: 'The clock’s own site. Its software runs in the page.',
+    },
+  },
+  {
+    slug: 'uspass',
+    name: 'Uspass',
+    year: 2026,
+    status: 'prototype',
+    origin: 'own',
+    statusNote:
+      'The web prototype is open to anyone. A native iPhone app, with widgets and location in the background, is the next step and has not been built.',
+    oneLiner:
+      'A compass for two people. It says how far away your person is and draws a line that points at them.',
+    signature:
+      'Your exact position never leaves your phone. The phone snaps it to the middle of a square about 250 metres across, encrypts that, and sends it; the other phone works out the distance and the direction for itself. One person shares an invite link, and the secret that pairs the two phones sits in the part of the link a browser never sends to a server. The page in the middle only ever passes on encrypted text.',
+    stack: ['HTML', 'JavaScript', 'PWA', 'Web Crypto', 'Web Push', 'Vercel'],
+    stackNote: 'One HTML file holds the whole app: screens, styles and logic.',
+    tags: ['Mobile', 'PWA', 'Consumer'],
+    story: {
+      forWho: 'two people who are often apart',
+      before: 'A dot on a map that tells the other person exactly where you are standing.',
+      after: 'A line, a direction and a distance. Close enough to feel, too coarse to follow.',
+      steps: [
+        { icon: 'users', title: 'Send one link', text: 'It pairs the two phones. There is no account to make.' },
+        { icon: 'target', title: 'Follow the line', text: 'It points at your person and says how far. Turn around and it follows.' },
+        { icon: 'nudge', title: 'Poke them', text: 'Or send a short message.' },
+        { icon: 'mic', title: 'Hold to talk', text: 'Leave up to ten seconds of your voice.' },
+      ],
+      promises: [
+        { icon: 'lock', text: 'Your exact position stays on your phone' },
+        { icon: 'person', text: 'No sign-up' },
+        { icon: 'shield', text: 'Only shares while the app is open' },
+      ],
+    },
+    shots: [
+      {
+        src: '/worlds/uspass.webp',
+        w: 780,
+        h: 1618,
+        alt: 'Uspass on a phone: a compass ring with a dotted line pointing to Sam, 2.0 miles away, north-east.',
+        caption: 'The built-in demo. Sam is pretend.',
+      },
+    ],
+    live: 'https://uspass.vercel.app',
+  },
+  {
+    slug: 'left-running',
+    name: 'Left Running',
+    year: 2026,
+    status: 'built',
+    origin: 'own',
+    statusNote:
+      'It is built and signed for my own Mac, not notarised by Apple, so there is no download yet. The page to try is a sample scan, not the app.',
+    oneLiner:
+      'A Mac app that finds the servers, containers and local AI models still running after you stop working, and shows what stopping each one would do.',
+    signature:
+      'It never says a thing is safe to stop. It shows the evidence instead: what the process looks like, which project it belongs to, how long it has been up, and what else is connected to it. Age is a reason to look and never proof that something is unused. Anything marked Essential cannot be stopped, even after you confirm, and every other stop still asks first. One window covers this Mac, Docker and services on a Linux machine over SSH, using the sign-ins already on the computer.',
+    stack: ['SwiftUI on macOS', 'Docker', 'systemd over SSH'],
+    tags: ['Tool', 'Local-first'],
+    story: {
+      forWho: 'anyone who builds on a Mac',
+      before: 'The fan is on, the memory is full, and nothing on the screen says why.',
+      after: 'A list of what is still awake, whose it is, and what happens if you stop it.',
+      steps: [
+        { icon: 'search', title: 'Scan the Mac', text: 'It finds servers, containers, simulators and local models.' },
+        { icon: 'folder', title: 'See whose it is', text: 'Each one is matched to a project where the evidence allows.' },
+        { icon: 'shield', title: 'Protect what matters', text: 'Mark a service Essential and it cannot be stopped by accident.' },
+        { icon: 'check', title: 'Stop the rest', text: 'Read what each stop would do, then confirm it.' },
+      ],
+      promises: [
+        { icon: 'offline', text: 'The analysis stays on the Mac' },
+        { icon: 'lock', text: 'Never stops anything without asking' },
+      ],
+    },
+    shots: [
+      {
+        src: '/worlds/left-running.webp',
+        w: 1576,
+        h: 1055,
+        alt: 'A Left Running window listing the apps, local models and servers using memory on a Mac.',
+        caption: 'The sample scan on the app’s own page. The figures are made up.',
+      },
+    ],
+    site: {
+      url: 'https://left-running.vercel.app',
+      label: 'Try the sample scan',
+      note: 'A sample Mac you can click through. It is not reading yours.',
+    },
+  },
+  {
+    slug: 'meanwhile',
+    name: 'Meanwhile',
+    year: 2026,
+    status: 'prototype',
+    origin: 'own',
+    statusNote:
+      'Reading and publishing both work, behind my own sign-in. Nobody else has been let in yet, and the publications in it are examples.',
+    oneLiner:
+      'Companies publish their own magazines. Readers follow the ones they like and keep the issues on a shelf.',
+    signature:
+      'I wanted to follow a company the way I follow a magazine. A publisher keeps private notes, drafts the stories, designs the cover and previews the issue, and nothing goes out until a person approves that release. A reader finds publications, saves an issue, listens to a story, and picks up the same page on another device.',
+    stack: ['TypeScript', 'React', 'Cloudflare Workers', 'D1', 'R2', 'Drizzle'],
+    tags: ['Web', 'Design', 'Consumer'],
+    story: {
+      forWho: 'companies with news, and people who like them',
+      before: 'A company’s work arrives as posts that are gone by the afternoon.',
+      after: 'An issue with a cover, stories worth finishing, and a place on your shelf.',
+      steps: [
+        { icon: 'pen', title: 'Collect the week', text: 'The company keeps private notes as the work happens.' },
+        { icon: 'book', title: 'Make an issue', text: 'Draft the stories, design the cover, preview it.' },
+        { icon: 'check', title: 'Approve it', text: 'Nothing is published until a person says so.' },
+        { icon: 'archive', title: 'Keep it', text: 'Readers follow, save, listen, and carry on where they stopped.' },
+      ],
+    },
+    shots: [
+      {
+        src: '/worlds/meanwhile.webp',
+        w: 1086,
+        h: 1448,
+        alt: 'Magazine cover art: yellow steps climbing through a red arch to a blue sky.',
+        caption: 'Cover art from an example issue. The picture is AI-generated and shows nowhere real.',
+      },
+    ],
+  },
+  {
+    slug: 'tesi',
+    name: 'Tesi',
+    year: 2026,
+    status: 'prototype',
+    origin: 'own',
+    statusNote: 'It is a working prototype that I run for one person, me. The public page has a sample project to try.',
+    oneLiner:
+      'New chat, same project. Save where you stopped in one AI assistant and pick it up in another.',
+    signature:
+      'A saved note can never change the plan. An assistant can record progress and it can suggest a change, but only a person can approve one, on the web page, and only while the version the suggestion was written against is still the current one. Each project reads as four plain files: the plan, where we stopped, the ideas and the history.',
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'PostgreSQL', 'MCP'],
+    tags: ['Web', 'AI', 'Tool', 'Productivity'],
+    story: {
+      forWho: 'anyone who works with more than one AI',
+      before: 'Every new chat starts with explaining the same project again.',
+      after: 'The next chat already knows the plan and where you stopped.',
+      steps: [
+        { icon: 'archive', title: 'Save where you stopped', text: 'At the end of a chat, the assistant writes it down.' },
+        { icon: 'chat', title: 'Open another assistant', text: 'It reads the plan and the last stopping point.' },
+        { icon: 'pen', title: 'Get a suggestion', text: 'An assistant can propose a change to the plan.' },
+        { icon: 'check', title: 'Approve it yourself', text: 'The plan changes only when you say so.' },
+      ],
+    },
+    site: {
+      url: 'https://tesi-drab.vercel.app',
+      label: 'Try the sample project',
+      note: 'It runs in the browser and stores nothing.',
+    },
+  },
+  {
+    slug: 'tower',
+    name: 'Ayeni Tower',
+    year: 2026,
+    status: 'prototype',
+    origin: 'own',
+    statusNote: 'A pilot of the Mac app runs. The nine floors in it are illustrative.',
+    oneLiner:
+      'A workspace for someone running several ventures at once, where each venture is a floor of a building.',
+    signature:
+      'It has three rooms for the same work. Nightfall shows the whole tower: dates, priorities and what is waiting for a decision. Daylight holds one task and a timer. Briefing is where a finding gets written up. You can put a stray thought down without leaving the task, and every session ends by writing the next step, so tomorrow starts from there instead of from memory.',
+    stack: ['JavaScript', 'Node', 'HTML', 'CSS', 'Swift shell for macOS'],
+    stackNote: 'There is no framework and no build step in the interface. The Mac app wraps the same pages.',
+    tags: ['Tool', 'Productivity', 'Local-first'],
+    story: {
+      forWho: 'a founder with too many good ideas',
+      before: 'Ideas scattered across a dozen conversations, and no clear place to start.',
+      after: 'One building. Pick a floor, pick a task, and leave a note for tomorrow.',
+      steps: [
+        { icon: 'house', title: 'See the whole tower', text: 'Every venture has a floor, with its dates and priorities.' },
+        { icon: 'target', title: 'Take one task down', text: 'A quiet screen with a timer and nothing else.' },
+        { icon: 'report', title: 'Write up what you found', text: 'Decisions keep their evidence beside them.' },
+        { icon: 'pen', title: 'Leave the next step', text: 'So the next session can start straight away.' },
+      ],
     },
   },
   {
@@ -1578,19 +1790,8 @@ export const PROJECTS: Project[] = [
   },
 ]
 
-export const TAG_ORDER = [
-  'Web', 'Mobile', 'AI', 'Local-first', 'Tool', 'Game', 'Client',
-  'WhatsApp', 'Health', 'Research', 'Productivity', 'Consumer',
-  'PWA', 'Community', 'Finance', 'Social impact',
-  'Design', 'Commerce', 'Education', 'Events',
-]
-
-export const ALL_TAGS = TAG_ORDER.filter((t) => PROJECTS.some((p) => p.tags.includes(t)))
-
-export const FEATURED = PROJECTS.filter((p) => p.featured)
-
 /**
- * The three builds the homepage leads with, in the order it shows them.
+ * The three builds the About page leads with, in the order it shows them.
  * Reordering the lead is a one-line change: move the `flagship` numbers.
  */
 export const FLAGSHIPS = PROJECTS.filter((p) => p.flagship).sort(

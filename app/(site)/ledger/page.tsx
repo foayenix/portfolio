@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LEDGER, LEDGER_COUNTS, LEDGER_KINDS, LEDGER_ORDER } from '@/data/ledger'
+import { inWords } from '@/data/portrait'
 import { COUNTS, getProject } from '@/data/projects'
 import StatusTag from '@/components/StatusTag'
 
@@ -8,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Ledger',
   description: `All ${LEDGER_COUNTS.repos} repositories on the account, read on 21 October 2026 and labelled for what each one actually is.`,
 }
+
+/** Begun after the account was read. Empty this when the ledger is read again. */
+const SINCE = ['uspass', 'left-running', 'meanwhile', 'tesi', 'tower']
 
 /**
  * The whole account, not the good half.
@@ -38,6 +42,19 @@ export default function LedgerPage() {
               no files. {LEDGER_COUNTS.imported} hold code I did not write. The rest are
               either a build or an earlier run at one, and nothing is counted twice.
             </p>
+            <p className="mt-4 max-w-[48ch] leading-[1.6] text-[var(--ink-2)]">
+              Another {inWords(SINCE.length)} builds were started after that date, so they are in the catalogue and
+              not in this table:{' '}
+              {SINCE.map((slug, i) => (
+                <span key={slug}>
+                  {i > 0 && (i === SINCE.length - 1 ? ' and ' : ', ')}
+                  <Link href={`/work/${slug}`} className="underline underline-offset-4">
+                    {getProject(slug)!.name}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
           </div>
         </div>
 
@@ -66,7 +83,7 @@ export default function LedgerPage() {
                   {rows.length}
                 </span>
               </div>
-              <p className="mt-1.5 max-w-[62ch] text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
+              <p className="mt-1.5 max-w-[62ch] text-[1.0625rem] leading-[1.6] text-[var(--ink-2)]">
                 {LEDGER_KINDS[kind].blurb}
               </p>
             </div>
@@ -86,11 +103,11 @@ export default function LedgerPage() {
                   >
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                       {!open ? (
-                        <span className="ui text-[0.9375rem]">{row.repo}</span>
+                        <span className="ui text-[1.0625rem]">{row.repo}</span>
                       ) : (
                         <a
                           href={`https://github.com/foayenix/${row.repo}`}
-                          className="ui text-[0.9375rem] underline decoration-[var(--rule)] underline-offset-4 transition-colors hover:decoration-[var(--flo)] hover:text-[var(--flo-deep)]"
+                          className="ui text-[1.0625rem] underline decoration-[var(--rule)] underline-offset-4 transition-colors hover:decoration-[var(--brass)] hover:text-[var(--brass-deep)]"
                         >
                           {row.repo}
                         </a>
@@ -104,7 +121,7 @@ export default function LedgerPage() {
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-[0.9375rem] leading-[1.6] text-[var(--ink-2)]">
+                      <p className="text-[1.0625rem] leading-[1.6] text-[var(--ink-2)]">
                         {row.note}
                       </p>
 
@@ -112,7 +129,7 @@ export default function LedgerPage() {
                         <p className="mt-1.5 flex flex-wrap items-center gap-2">
                           <Link
                             href={`/work/${project.slug}`}
-                            className="ui text-[0.8125rem] underline decoration-[var(--rule)] underline-offset-4 transition-colors hover:decoration-[var(--flo)] hover:text-[var(--flo-deep)]"
+                            className="ui text-[0.9375rem] underline decoration-[var(--rule)] underline-offset-4 transition-colors hover:decoration-[var(--brass)] hover:text-[var(--brass-deep)]"
                           >
                             {project.name}
                           </Link>
@@ -129,7 +146,7 @@ export default function LedgerPage() {
       })}
 
       <section className="mx-auto max-w-[1440px] px-5 pb-20 md:px-10">
-        <div className="max-w-[62ch] space-y-3 border-t border-[var(--rule)] pt-4 text-[0.9375rem] leading-[1.7] text-[var(--ink-2)]">
+        <div className="max-w-[62ch] space-y-3 border-t border-[var(--rule)] pt-4 text-[1.0625rem] leading-[1.7] text-[var(--ink-2)]">
           <p>
             A private repository is named here but not linked, because the link would
             only return a 404 for you. Where a build is private, its catalogue entry

@@ -24,7 +24,7 @@ export default function LivePreview({ name, url }: { name: string; url: string }
             <h2 id="try-it" className="display text-[length:var(--text-h2)]">
               Try it
             </h2>
-            <p className="mt-2 text-[1rem] text-[var(--ink-2)]">
+            <p className="mt-2 text-[1.0625rem] text-[var(--ink-2)]">
               The real {name}, running live. Click around: nothing here is a mock-up.
             </p>
           </div>
@@ -38,10 +38,10 @@ export default function LivePreview({ name, url }: { name: string; url: string }
                 type="button"
                 aria-pressed={device === d}
                 onClick={() => setDevice(d)}
-                className={`h-9 px-3.5 text-[0.8125rem] capitalize transition-colors ${
+                className={`h-11 rounded-full px-5 text-[1rem] capitalize transition-colors ${
                   device === d
                     ? 'bg-[var(--ink)] text-[var(--paper)]'
-                    : 'border border-[var(--rule)] hover:border-[var(--ink)]'
+                    : 'border border-[var(--ink-2)] hover:border-[var(--ink)]'
                 }`}
               >
                 {d}
@@ -51,7 +51,7 @@ export default function LivePreview({ name, url }: { name: string; url: string }
         </div>
 
         <div
-          className={`mx-auto mt-6 overflow-hidden border border-[var(--ink)] bg-[var(--paper-hi)] transition-[max-width] duration-300 ${
+          className={`mx-auto mt-6 overflow-hidden rounded-2xl border border-[var(--ink)] bg-[var(--paper-hi)] transition-[max-width] duration-300 ${
             device === 'phone' ? 'max-w-[390px] rounded-[28px]' : 'max-w-full'
           }`}
         >
@@ -62,14 +62,14 @@ export default function LivePreview({ name, url }: { name: string; url: string }
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--rule)]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--rule)]" />
             </span>
-            <span className="mono min-w-0 flex-1 truncate bg-[var(--paper)] px-3 py-1 text-[0.75rem] text-[var(--ink-2)]">
+            <span className="mono min-w-0 flex-1 truncate rounded-full bg-[var(--paper)] px-4 py-1 text-[0.875rem] text-[var(--ink-2)]">
               {host}
             </span>
             <a
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="ui shrink-0 text-[0.8125rem] text-[var(--flo-deep)] hover:underline"
+              className="ui shrink-0 text-[0.9375rem] text-[var(--brass-deep)] hover:underline"
             >
               New tab ↗
             </a>
@@ -124,9 +124,9 @@ export default function LivePreview({ name, url }: { name: string; url: string }
         </div>
 
         {loaded && (
-          <p className="mt-3 text-center text-[0.875rem] text-[var(--ink-2)]">
+          <p className="mt-3 text-center text-[1rem] text-[var(--ink-2)]">
             Blank frame? Some sites will not run inside another page.{' '}
-            <a href={url} target="_blank" rel="noopener noreferrer" className="text-[var(--flo-deep)] underline">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="text-[var(--brass-deep)] underline">
               Open {name} in a new tab
             </a>
             .
@@ -150,14 +150,14 @@ function Poster({
 }) {
   return (
     <>
-      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--flo-deep)] text-[var(--on-flo)] transition-transform group-hover:scale-105">
+      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--brass-deep)] text-[var(--on-brass)] transition-transform group-hover:scale-105">
         <Icon name="arrow" size={28} />
       </span>
       <span className="display text-[1.5rem]">
         {verb} {name}
         {suffix}
       </span>
-      <span className="max-w-[40ch] text-[0.9375rem] text-[var(--ink-2)]">{note}</span>
+      <span className="max-w-[40ch] text-[1.0625rem] text-[var(--ink-2)]">{note}</span>
     </>
   )
 }

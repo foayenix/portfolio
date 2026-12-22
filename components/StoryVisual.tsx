@@ -16,8 +16,8 @@ export default function StoryVisual({ name, story }: { name: string; story: Stor
           <h2 id="at-a-glance" className="display text-[length:var(--text-h2)]">
             At a glance
           </h2>
-          <p className="ui flex items-center gap-2.5 border border-[var(--ink)] px-3.5 py-2 text-[0.9375rem]">
-            <Icon name="person" size={20} className="text-[var(--flo-deep)]" />
+          <p className="ui flex items-center gap-2.5 rounded-full border border-[var(--ink)] px-4 py-2 text-[1.0625rem]">
+            <Icon name="person" size={20} className="text-[var(--brass-deep)]" />
             <span>
               <span className="text-[var(--ink-2)]">For </span>
               {forWho}
@@ -27,7 +27,7 @@ export default function StoryVisual({ name, story }: { name: string; story: Stor
 
         {before && after && (
           <div className="mt-8 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr] md:gap-5">
-            <div className="bg-[var(--paper-lo)] p-6 md:p-8">
+            <div className="rounded-2xl bg-[var(--paper-lo)] p-6 md:p-8">
               <p className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">
                 Before
               </p>
@@ -37,12 +37,12 @@ export default function StoryVisual({ name, story }: { name: string; story: Stor
             </div>
             <div
               aria-hidden="true"
-              className="flex items-center justify-center text-[var(--flo-deep)] max-md:rotate-90"
+              className="flex items-center justify-center text-[var(--brass-deep)] max-md:rotate-90"
             >
               <Icon name="arrow" size={36} />
             </div>
-            <div className="border-[3px] border-[var(--flo)] bg-[var(--paper-hi)] p-6 md:p-8">
-              <p className="ui text-[length:var(--text-micro)] text-[var(--flo-deep)]">
+            <div className="rounded-2xl border-[3px] border-[var(--brass)] bg-[var(--paper-hi)] p-6 md:p-8">
+              <p className="ui text-[length:var(--text-micro)] text-[var(--brass-deep)]">
                 With {name}
               </p>
               <p className="prose-body mt-3 text-[1.1875rem] leading-[1.5]">{after}</p>
@@ -70,13 +70,13 @@ export default function StoryVisual({ name, story }: { name: string; story: Stor
               )}
               <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--paper)]">
                 <Icon name={s.icon} size={26} />
-                <span className="mono absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--flo-deep)] text-[0.6875rem] text-[var(--on-flo)]">
+                <span className="mono absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brass-deep)] text-[0.875rem] text-[var(--on-brass)]">
                   {n + 1}
                 </span>
               </div>
               <div className="md:mt-5">
                 <p className="display text-[1.25rem] leading-tight">{s.title}</p>
-                <p className="mt-2 text-[1rem] leading-[1.55] text-[var(--ink-2)]">{s.text}</p>
+                <p className="mt-2 text-[1.0625rem] leading-[1.55] text-[var(--ink-2)]">{s.text}</p>
               </div>
             </li>
           ))}
@@ -87,9 +87,9 @@ export default function StoryVisual({ name, story }: { name: string; story: Stor
             {promises.map((p) => (
               <li
                 key={p.text}
-                className="ui flex items-center gap-2 bg-[var(--paper-hi)] px-3.5 py-2.5 text-[0.9375rem]"
+                className="ui flex items-center gap-2 rounded-full bg-[var(--paper-hi)] px-4 py-2.5 text-[1.0625rem]"
               >
-                <Icon name={p.icon} size={20} className="text-[var(--flo-deep)]" />
+                <Icon name={p.icon} size={20} className="text-[var(--brass-deep)]" />
                 {p.text}
               </li>
             ))}

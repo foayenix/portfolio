@@ -6,54 +6,45 @@ import { SITE } from '@/data/site'
 import Mark from './Mark'
 import ThemeToggle from './ThemeToggle'
 
-const LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/work', label: 'Work' },
-  { href: '/ledger', label: 'Ledger' },
-  { href: '/profile', label: 'About' },
-]
-
-export default function Nav() {
+export default function Nav({ builds }: { builds: number }) {
   const pathname = usePathname()
 
+  const links = [
+    { href: '/work', label: `All ${builds}`, wide: false },
+    { href: '/ledger', label: 'Ledger', wide: true },
+    { href: '/profile', label: 'About', wide: false },
+  ]
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--rule)] bg-[color-mix(in_oklab,var(--paper)_88%,transparent)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-5 md:px-10">
-        <Link href="/" className="ui flex items-center gap-2.5 text-[0.9375rem] tracking-tight">
-          <Mark />
-          <span className="font-semibold min-[340px]:whitespace-nowrap">{SITE.name}</span>
+    <header className="sticky top-0 z-40 bg-[color-mix(in_oklab,var(--paper)_94%,transparent)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 md:px-10">
+        <Link href="/" className="ui group flex min-h-11 items-center gap-2.5 text-[1.125rem]">
+          <Mark className="transition-transform duration-500 group-hover:rotate-45 motion-reduce:transition-none" />
+          <span className="max-[359px]:sr-only">{SITE.name}</span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
-          {LINKS.map((l) => {
-            const active = l.href === '/' ? pathname === '/' : pathname.startsWith(l.href)
+        <nav aria-label="Site" className="flex items-center gap-4 sm:gap-6">
+          {links.map((l) => {
+            const active = pathname.startsWith(l.href)
             return (
               <Link
                 key={l.href}
                 href={l.href}
                 aria-current={active ? 'page' : undefined}
-                className={`ui relative px-1.5 py-1 text-[0.8125rem] transition-colors min-[400px]:px-2.5 sm:px-3 ${
-                  // The wordmark already goes home, so on the narrowest phones
-                  // the link that repeats it is the one to give up.
-                  l.href === '/' ? 'hidden min-[380px]:block ' : ''
-                }${
-                  active ? 'text-[var(--ink)]' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
-                }`}
+                className={`ui min-h-11 items-center text-[1.0625rem] underline-offset-[6px] hover:underline ${
+                  l.wide ? 'hidden sm:flex' : 'flex'
+                } ${active ? 'underline decoration-[var(--brass)] decoration-[3px]' : ''}`}
               >
                 {l.label}
-                {active && (
-                  <span className="absolute inset-x-1.5 -bottom-px h-[2px] bg-[var(--flo)] min-[400px]:inset-x-2.5 sm:inset-x-3" />
-                )}
               </Link>
             )
           })}
 
-          <span className="mx-1 hidden h-4 w-px bg-[var(--rule)] sm:block" />
           <ThemeToggle />
 
           <a
             href={`mailto:${SITE.email}`}
-            className="ui ml-1 hidden h-8 items-center bg-[var(--flo-deep)] px-3.5 text-[0.8125rem] font-medium text-[var(--on-flo)] transition-opacity hover:opacity-90 sm:flex"
+            className="ui hidden h-10 items-center rounded-full bg-[var(--brass-deep)] px-5 text-[1rem] text-[var(--on-brass)] transition-opacity hover:opacity-90 md:flex"
           >
             Get in touch
           </a>

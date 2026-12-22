@@ -18,13 +18,13 @@ export default function Footer() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${SITE.email}`}
-                className="ui flex h-10 items-center bg-[var(--flo-deep)] px-4 text-[0.875rem] font-medium text-[var(--on-flo)] transition-opacity hover:opacity-90"
+                className="ui flex h-11 items-center rounded-full bg-[var(--brass-deep)] px-5 text-[1rem] text-[var(--on-brass)] transition-opacity hover:opacity-90"
               >
                 {SITE.email}
               </a>
               <a
                 href={SITE.phoneHref}
-                className="ui flex h-10 items-center border border-[var(--rule)] px-4 text-[0.875rem] transition-colors hover:border-[var(--flo)]"
+                className="ui flex h-11 items-center rounded-full border border-[var(--ink)] px-5 text-[1rem] transition-colors hover:border-[var(--brass)]"
               >
                 {SITE.phone}
               </a>
@@ -35,13 +35,13 @@ export default function Footer() {
             <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">Pages</h2>
             <ul className="mt-3 space-y-1.5">
               {[
-                { href: '/', label: 'Home' },
-                { href: '/work', label: 'Work' },
+                { href: '/', label: 'The dial' },
+                { href: '/work', label: `All ${COUNTS.builds}` },
                 { href: '/ledger', label: 'Ledger' },
                 { href: '/profile', label: 'About' },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-[var(--ink-2)] hover:text-[var(--flo-deep)]">
+                  <Link href={l.href} className="text-[var(--ink-2)] hover:text-[var(--brass-deep)]">
                     {l.label}
                   </Link>
                 </li>
@@ -53,26 +53,26 @@ export default function Footer() {
             <h2 className="ui text-[length:var(--text-micro)] text-[var(--ink-2)]">Elsewhere</h2>
             <ul className="mt-3 space-y-1.5">
               <li>
-                <a href={SITE.github} className="text-[var(--ink-2)] hover:text-[var(--flo-deep)]">
+                <a href={SITE.github} className="text-[var(--ink-2)] hover:text-[var(--brass-deep)]">
                   GitHub
                 </a>
               </li>
               {SITE.linkedin && (
                 <li>
-                  <a href={SITE.linkedin} className="text-[var(--ink-2)] hover:text-[var(--flo-deep)]">
+                  <a href={SITE.linkedin} className="text-[var(--ink-2)] hover:text-[var(--brass-deep)]">
                     LinkedIn
                   </a>
                 </li>
               )}
               {SITE.cv && (
                 <li>
-                  <a href={SITE.cv} className="text-[var(--ink-2)] hover:text-[var(--flo-deep)]">
+                  <a href={SITE.cv} className="text-[var(--ink-2)] hover:text-[var(--brass-deep)]">
                     CV
                   </a>
                 </li>
               )}
               <li>
-                <a href={`mailto:${SITE.email}`} className="text-[var(--ink-2)] hover:text-[var(--flo-deep)]">
+                <a href={`mailto:${SITE.email}`} className="text-[var(--ink-2)] hover:text-[var(--brass-deep)]">
                   Email
                 </a>
               </li>
@@ -82,7 +82,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-2 py-6">
           <p className="mono text-[length:var(--text-micro)] text-[var(--ink-2)]">
-            {COUNTS.builds} builds catalogued, {COUNTS.source} with public source, {SITE.location}
+            {COUNTS.builds} builds, {COUNTS.source} with public source. {SITE.location}
           </p>
           <p className="mono text-[length:var(--text-micro)] text-[var(--ink-2)]">
             © {new Date().getFullYear()} {SITE.name}
