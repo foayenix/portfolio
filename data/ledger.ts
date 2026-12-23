@@ -72,7 +72,7 @@ export const LEDGER: LedgerRow[] = [
   { repo: 'portfolio', kind: 'build', slug: 'portfolio', note: 'This site.' },
   { repo: 'sanko-funding-radar', kind: 'build', slug: 'sanko-funding-radar', private: true, note: 'Sanko’s grant pipeline.' },
   { repo: 'FF-101', kind: 'build', slug: 'football-frenzy', private: true, note: 'Football Frenzy: the 2026 five-a-side sim with the replayable engine.' },
-  { repo: 'sanko-core', kind: 'build', slug: 'sanko', note: 'The current Sanko agent: src/agent and its twenty-two tools, the simulator, the evidence and care modules.' },
+  { repo: 'sanko-core', kind: 'build', slug: 'sanko', private: true, note: 'The current Sanko agent: src/agent and its twenty-two tools, the simulator, the evidence and care modules.' },
   { repo: 'proper', kind: 'build', slug: 'proper', private: true, note: 'Proper: the repository reader.' },
   { repo: 'proper-product-prototype', kind: 'lineage', slug: 'proper', private: true, note: 'The hosted-workflow branch of Proper: a GitHub App, a queue with leases and fencing tokens, and PostgreSQL behind row-level security.' },
   { repo: 'cork-podcast-studio', kind: 'build', slug: 'cork-podcast-studio', private: true, note: 'The studio workspace demonstration.' },

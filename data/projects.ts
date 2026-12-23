@@ -427,7 +427,6 @@ export const PROJECTS: Project[] = [
       label: 'Visit sanko.africa',
       note: 'Sanko’s own site, with a demo of the record it keeps.',
     },
-    source: 'https://github.com/foayenix/sanko-core',
   },
   {
     slug: 'pank',
