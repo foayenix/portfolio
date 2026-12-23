@@ -23,7 +23,7 @@ export const SHELVES: Shelf[] = [
     id: 'home',
     name: 'Home and people',
     items: [
-      ['jibewa', 'A bedside clock with 32 living worlds'],
+      ['jibewa', 'A bedside clock with twelve living worlds'],
       ['uspass', 'A compass for two people'],
       ['uspace', 'Rewrites the heated message you’re about to send'],
       ['plave', 'Turns a wishlist into a savings plan'],
@@ -50,7 +50,7 @@ export const SHELVES: Shelf[] = [
     items: [
       ['iris', 'A guided photo of your iris, and what to do with it'],
       ['sana', 'Finds credible complementary-medicine practitioners'],
-      ['pal', 'How to use fifteen gym machines'],
+      ['pal', 'How to use the gym machine in front of you'],
       ['fast-journal', 'A daily check-in that works offline'],
     ],
   },
@@ -58,7 +58,7 @@ export const SHELVES: Shelf[] = [
     id: 'reading',
     name: 'Reading and study',
     items: [
-      ['quire', 'A thesis on one canvas, threaded to its sources'],
+      ['tokasi', 'A thesis on one canvas, threaded to its sources'],
       ['meanwhile', 'Magazines that companies publish and readers collect'],
       ['fathom', 'Finds how deep you understand something, then tutors the gap'],
       ['shelf', 'A reading library for AI answers worth keeping'],

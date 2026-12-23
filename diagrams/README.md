@@ -12,9 +12,9 @@ look at.
 |---|---|
 | `ybs` | SQL is the authority; the phone holds a copy it may only preview with, and is never sent the figure a count would be reconciled towards. |
 | `proper` | The scanner never runs inside a web request, and the database role that serves pages cannot publish a report. |
-| `quire` | Everything is on one machine, and the drag that makes a citation is the only way to make one. |
+| `tokasi` | Everything stays in one browser, and every citation is a thread back to its source. |
 | `sanko` | The scoping is a query predicate in the executor, not a line in the prompt. |
-| `pank` | A model may read a payslip; nothing a model reads becomes a figure until the owner confirms it. |
+| `pank` | Plain rules read a payslip, with no AI, and nothing they find becomes a figure until the owner confirms it. |
 | `dansville` | A price is only ever decided on the server, and a paid session becomes an order in exactly one place. |
 
 ## Build

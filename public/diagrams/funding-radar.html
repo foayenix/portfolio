@@ -58,7 +58,7 @@
   <p class="eyebrow">Sanko Funding Radar</p>
   <h1>A new front end on one host, reading a database and a schedule that never moved off another.</h1>
 
-  <svg viewBox="0 0 960 516" role="img" aria-label="One person signs in with a password and no username. The session cookie is signed, HttpOnly and SameSite=Lax, and every API route re-checks it for itself rather than trusting that the page in front of it was protected. A server-side bridge holds the backend credential, which never reaches the browser, and speaks only to three known endpoints at one fixed origin with redirects refused and cross-origin writes rejected. The register and the daily 08:00 research watch stay on the original Sites deployment.">
+  <svg viewBox="0 0 960 516" role="img" aria-label="One person signs in with a password and no username. The session cookie is signed, HttpOnly and SameSite=Lax, and every API route re-checks it for itself rather than trusting that the page in front of it was protected. A server-side bridge holds the backend credential, which never reaches the browser, and speaks only to six known endpoints at one fixed origin with redirects refused and cross-origin writes rejected. The register and the daily 08:00 research watch stay on the original Sites deployment.">
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M0,1 L9,5 L0,9 z" fill="var(--ink-2)"/>
@@ -110,7 +110,7 @@
       <text class="s" x="392" y="404">reaches the browser</text>
 
       <rect x="684" y="84" width="212" height="94" rx="6" fill="var(--accent-tint)" stroke="var(--brass-deep)" stroke-width="1.4"/>
-      <text class="n" x="700" y="108">Three endpoints</text>
+      <text class="n" x="700" y="108">Six endpoints</text>
       <text class="s" x="700" y="126">one fixed origin. Redirects</text>
       <text class="s" x="700" y="144">refused, writes cross-origin</text>
       <text class="s" x="700" y="162">rejected</text>
@@ -126,5 +126,5 @@
       <text class="s" x="700" y="380">here. It was never moved</text>
   </svg>
 
-  <figcaption>This is a bridge and not a migration, which is the unusual decision and the reason it is drawn as two hosts rather than one. The database and the daily research watch were never copied, so there is one authoritative register and one schedule rather than two that drift. The two outlined boxes are what makes that safe to do: the <b>credential stays on the server</b>, and the bridge will speak to <b>three endpoints at one origin</b> and nothing else, so a redirect cannot walk it somewhere new.</figcaption>
+  <figcaption>This is a bridge and not a migration, which is the unusual decision and the reason it is drawn as two hosts rather than one. The database and the daily research watch were never copied, so there is one authoritative register and one schedule rather than two that drift. The two outlined boxes are what makes that safe to do: the <b>credential stays on the server</b>, and the bridge will speak to <b>six endpoints at one origin</b> and nothing else, so a redirect cannot walk it somewhere new.</figcaption>
 </figure>

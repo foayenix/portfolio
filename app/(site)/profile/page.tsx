@@ -31,8 +31,8 @@ const PRINCIPLES = [
   },
   {
     heading: 'It works with the network off',
-    body: 'Most of what I build runs on your own machine with your own keys, and keeps running when the connection drops. Quire is a full thesis canvas with no login and no cloud. The Deposit Ledger is one SQLite file. Shelf stores notes as plain Markdown so the library outlives the app that made it.',
-    cites: ['quire', 'the-deposit-ledger', 'shelf'],
+    body: 'Most of what I build runs on your own machine with your own keys, and keeps running when the connection drops. Tokasi keeps a whole thesis on your own device, with no login. The Deposit Ledger is one SQLite file. Shelf stores notes as plain Markdown so the library outlives the app that made it.',
+    cites: ['tokasi', 'the-deposit-ledger', 'shelf'],
   },
   {
     heading: 'Enforced, not implied',

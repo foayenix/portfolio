@@ -27,7 +27,7 @@ const STOPS = [
   { id: 'start', name: SITE.name },
   { id: 'jibewa', name: 'JÍBẸ́WÀ' },
   { id: 'uspass', name: 'Uspass' },
-  { id: 'quire', name: 'Quire' },
+  { id: 'tokasi', name: 'Tokasi' },
   { id: 'sanko', name: 'Sanko' },
   { id: 'left-running', name: 'Left Running' },
   { id: 'proper', name: 'Proper' },
@@ -110,7 +110,7 @@ export default function Home() {
           </p>
         </div>
         <p className={`${s.caption} ${s.wideOnly}`}>
-          This whale lives in the clock. It is one of the 32.
+          This whale lives in the clock. It is one of twelve worlds.
         </p>
       </World>
 
@@ -127,7 +127,7 @@ export default function Home() {
             JÍBẸ́WÀ
           </h2>
           <p className={s.text}>
-            The bedside clock I’m building. One dial, and 32 living worlds to wake up to. The
+            The bedside clock I’m building. One dial, and twelve living worlds to wake up to. The
             software runs today. The body is still a render.
           </p>
           <p className={s.links}>
@@ -160,26 +160,26 @@ export default function Home() {
         </picture>
       </World>
 
-      <World id="quire" label="Quire" className={s.quire}>
+      <World id="tokasi" label="Tokasi" className={s.tokasi}>
         <div className={s.copy}>
-          <h2 className={s.big}>Quire</h2>
+          <h2 className={s.big}>Tokasi</h2>
           <div className={s.beside}>
             <p className={s.text}>
-              A thesis on one canvas. Papers, highlights and your own chapters, with a thread from
-              what you wrote back to what you read.
+              Every claim keeps its source. Your papers sit beside your draft, with a thread from what
+              you wrote back to what you read. It used to be called Quire.
             </p>
             <p className={s.links}>
-              <a href="https://myquire.vercel.app">Try Quire</a>
-              <Link href="/work/quire">How it works</Link>
+              <a href="https://myquire.vercel.app">Try the earlier version</a>
+              <Link href="/work/tokasi">How it works</Link>
             </p>
           </div>
         </div>
         <picture className={s.shot}>
-          <source media={UPRIGHT} srcSet="/worlds/quire-tall.webp" />
+          <source media={UPRIGHT} srcSet="/worlds/tokasi-tall.webp" />
           <img
             className={s.canvas}
-            src="/worlds/quire-wide.webp"
-            alt="The Quire canvas: source papers joined by curved red threads to the paragraphs that cite them."
+            src="/worlds/tokasi-wide.webp"
+            alt="The Tokasi canvas: source papers joined by curved red threads to the paragraphs that cite them."
             decoding="async"
           />
         </picture>

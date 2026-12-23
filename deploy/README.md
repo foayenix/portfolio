@@ -35,7 +35,7 @@ files. Nothing to provision, nothing to pay for beyond the free plan.
 | Build | Repo | What to deploy | Why it is worth doing first |
 |---|---|---|---|
 | **JÍBẸ́WÀ** | `jibewa` (private) | `software/` as-is | No build step. The WebGL bloom runs in any recent browser, and `?demo` plays a whole night in two minutes. This is the single most convincing thing on the account and nobody can see it. |
-| **Quire** | `Quire` | `vite build` → `dist/` | Already live on Vercel. Moving it is optional; the reason to is that it is local-first and belongs on a host with no server at all. |
+| **Tokasi** (was Quire) | `Quire` | `vite build` → `dist/` | Already live on Vercel. Moving it is optional; the reason to is that it is local-first and belongs on a host with no server at all. |
 | **SETT** | `sett` | `vite build` → `dist/` | Same: IndexedDB, no backend, nothing to run. |
 | **Sanko Vision Demo** | `swab` | `vite build` → `dist/` | Fixture data throughout. Four audiences, six phases, nothing to connect. |
 | **Artisan** | `fixaroo` | `index.html` as-is | A standalone prototype file. It is already a deployable artefact. |

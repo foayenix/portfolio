@@ -8,7 +8,7 @@ import { complaints } from './_kit.mjs'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OUT = join(HERE, '..', 'public', 'diagrams')
 const NAMES = [
-  'ybs', 'proper', 'quire', 'sanko', 'pank', 'dansville',
+  'ybs', 'proper', 'tokasi', 'sanko', 'pank', 'dansville',
   'pact', 'football-frenzy', 'plave', 'cork', 'jibewa', 'funding-radar', 'yemkem-school',
 ]
 

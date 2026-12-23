@@ -58,7 +58,7 @@
   <p class="eyebrow">Cork Podcast Studio</p>
   <h1>Two people reaching for the last slot of the day get one booking and one refusal.</h1>
 
-  <svg viewBox="0 0 960 596" role="img" aria-label="A customer asks what is free and books a slot. The reservation is atomic and idempotent, so a double tap or a retried request reserves once and two people racing for the last slot get one booking and one refusal. Booking creates a project with a preparation checklist, an owner and an activity entry, which staff move through preparation, recording, editing, review and delivery. A stage will not advance without its owner and its checklist, delivery needs an HTTPS link, and saving over a colleague’s newer edit is refused. The assistant is a deterministic router over a curated guide.">
+  <svg viewBox="0 0 960 596" role="img" aria-label="A customer asks what is free, and a slot is booked. The reservation is atomic and idempotent, so a double tap or a retried request reserves once and two people racing for the last slot get one booking and one refusal. Booking creates a project with a preparation checklist, an owner and an activity entry, which staff move through preparation, recording, editing, review, approval and delivery. A stage will not advance without its owner and its checklist, delivery needs an HTTPS link, and saving over a colleague’s newer edit is refused. The assistant only gives answers the studio has approved, and passes everything else to a person.">
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M0,1 L9,5 L0,9 z" fill="var(--ink-2)"/>
@@ -77,8 +77,8 @@
       <text class="z" x="58" y="336">The studio</text>
 
       <rect x="544" y="64" width="376" height="456" rx="8" fill="var(--zone)" stroke="var(--zone-rule)" stroke-width="0.8"/>
-      <rect x="556" y="58" width="232" height="12" fill="var(--paper)"/>
-      <text class="z" x="562" y="68">Next.js · one codebase, two runtimes</text>
+      <rect x="556" y="58" width="134" height="12" fill="var(--paper)"/>
+      <text class="z" x="562" y="68">Next.js · PostgreSQL</text>
 <path d="M276,122 H480 Q488,122 488,114 V112 Q488,104 496,104 H572" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#arrow)"/>
 <path d="M276,232 H444 Q452,232 452,224 V222 Q452,214 460,214 H572" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#arrow)"/>
 <path d="M732,144 V182" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#arrow-a)"/>
@@ -91,17 +91,17 @@
 
       <rect x="64" y="96" width="212" height="58" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
       <text class="n" x="80" y="120">Availability</text>
-      <text class="s" x="80" y="138">the studio’s real diary</text>
+      <text class="s" x="80" y="138">practice times, for now</text>
 
       <rect x="64" y="200" width="212" height="94" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
       <text class="n" x="80" y="224">The assistant</text>
-      <text class="s" x="80" y="242">a router over a set guide.</text>
-      <text class="s" x="80" y="260">Not a model, and it invents</text>
-      <text class="s" x="80" y="278">nothing it cannot source</text>
+      <text class="s" x="80" y="242">gives only answers the</text>
+      <text class="s" x="80" y="260">studio approved. The rest</text>
+      <text class="s" x="80" y="278">go to a person</text>
 
       <rect x="64" y="364" width="212" height="76" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
       <text class="n" x="80" y="388">Staff</text>
-      <text class="s" x="80" y="406">one project, several people,</text>
+      <text class="s" x="80" y="406">signed in, each with a role,</text>
       <text class="s" x="80" y="424">and no silent overwrites</text>
 
       <rect x="572" y="84" width="320" height="58" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
@@ -115,7 +115,7 @@
       <text class="s" x="588" y="260">the only behaviour a diary can afford</text>
 
       <rect x="572" y="326" width="320" height="76" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
-      <text class="n" x="588" y="350">Project · five stages</text>
+      <text class="n" x="588" y="350">Project · six stages</text>
       <text class="s" x="588" y="368">a stage will not advance without its owner</text>
       <text class="s" x="588" y="386">and its checklist. Delivery needs a link</text>
 
@@ -124,5 +124,5 @@
       <text class="s" x="588" y="500">saving over a newer edit is refused</text>
   </svg>
 
-  <figcaption>Both outlined boxes are about two people and one record. A booking that is not atomic sells the same hour twice, and a retried request that is not idempotent sells it twice to the same person. A project update without optimistic concurrency lets whoever saves last win, silently. Neither is visible in a demo and both are the difference between a workspace and a spreadsheet. The assistant is a <b>deterministic router</b>, not a model: a question it cannot source becomes a staff enquiry, and marking that enquiry reviewed sends nobody a reply, because nothing here can send one.</figcaption>
+  <figcaption>Both outlined boxes are about two people and one record. A booking that is not atomic sells the same hour twice, and a retried request that is not idempotent sells it twice to the same person. A project update without optimistic concurrency lets whoever saves last win, silently. Neither is visible in a demo and both are the difference between a workspace and a spreadsheet. The assistant gives <b>only answers the studio has approved</b>. A question it can’t match becomes an enquiry for a person, who replies in the original channel.</figcaption>
 </figure>

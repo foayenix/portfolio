@@ -191,12 +191,14 @@ export default function Dial({
     }, 150)
   }, [go])
 
-  // Before the first paint, so a link to /#quire opens on Quire.
+  // Before the first paint, so a link to /#tokasi opens on Tokasi.
   useLayoutEffect(() => {
     const e = engine.current
     const el = root.current!
     const sc = scroller.current!
-    const wanted = stops.findIndex((x) => x.id === decodeURIComponent(window.location.hash.slice(1)))
+    const hash = decodeURIComponent(window.location.hash.slice(1))
+    // Tokasi was called Quire, and links to /#quire are still out there.
+    const wanted = stops.findIndex((x) => x.id === (hash === 'quire' ? 'tokasi' : hash))
     if (wanted > 0) e.at = wanted
     // Someone may have scrolled before this script arrived. Keep their place.
     else if (sc.scrollTop > 0) e.at = clamp(Math.round(sc.scrollTop / (el.clientHeight * TRAVEL)), 0, last)

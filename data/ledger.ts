@@ -93,7 +93,7 @@ export const LEDGER: LedgerRow[] = [
   { repo: 'desi-tailors', kind: 'build', slug: 'desi-tailors', note: 'The Barking tailor’s page.' },
   { repo: 'iweb', kind: 'uncatalogued', note: 'A single-page portfolio whose landing screen is an interactive Three.js constellation. The constellation turned out to be the memorable part and the work sat behind it, which is the wrong way round.' },
   { repo: 'trueday', kind: 'build', slug: 'trueday', note: 'TrueDay: the Flutter accountability app.' },
-  { repo: 'Quire', kind: 'build', slug: 'quire', note: 'Quire: the thesis canvas.' },
+  { repo: 'Quire', kind: 'build', slug: 'tokasi', note: 'Tokasi, which used to be called Quire: the thesis canvas.' },
   { repo: 'tbot', kind: 'build', slug: 'tbot', note: 'The backtester with the lookahead guard.' },
   { repo: 'amu30', kind: 'uncatalogued', note: 'A thirtieth-birthday invitation set as a fashion magazine: cover, issue number, masthead, marquee. It carries the guest of honour\u2019s name, the date and the venue.' },
   { repo: 'node', kind: 'build', slug: 'study-local', note: 'study.local: the local-first learning app.' },

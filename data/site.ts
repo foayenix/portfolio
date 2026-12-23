@@ -27,12 +27,12 @@ export const SITE = {
   // each sentence is a thing I build and a world on the dial: JÍBẸ́WÀ, Uspass,
   // Sanko.
   opening:
-    'A clock with 32 worlds inside it. A compass for two people. A notebook for healers that listens.',
+    'A clock with twelve worlds inside it. A compass for two people. A notebook for healers that listens.',
 
   // The search-result and share-card sentence. What I make, then what I can be
   // hired for.
   description:
-    'I build a clock with 32 worlds inside it, a compass for two people, a notebook for healers that listens. AI engineer and full-stack developer in the UK, open to a job or client work.',
+    'I build a clock with twelve worlds inside it, a compass for two people, a notebook for healers that listens. AI engineer and full-stack developer in the UK, open to a job or client work.',
 
   // It sits under the About page's heading, "I build what I wish existed."
   lede: 'A clock, a compass, a football game, a notebook for healers. Most of what I build starts as something I want and can’t find.',

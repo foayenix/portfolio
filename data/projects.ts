@@ -8,9 +8,9 @@ import type { IconName } from '@/components/Icon'
 // The one exception is `nazarites`, which has no repository and was written
 // from its deployed pages; its stackNote says so.
 // The wording has been edited since; the facts have not. `live` and `source`
-// are only set where the URL was checked and returned 200, last on 22 October
-// 2026 against every entry at once, and on 22 December 2026 for the ones that
-// changed that day; a missing link means no link is rendered. A build whose code is private gets no `source`, and
+// are only set where the URL was checked and returned 200, last on 23 December
+// 2026, the day every page was read again against the newest branch of its
+// repository; a missing link means no link is rendered. A build whose code is private gets no `source`, and
 // never a link to a nearby public repository standing in for it.
 
 /**
@@ -191,6 +191,8 @@ export type Project = {
   stackNote?: string
   site?: Site
   live?: string
+  /** The name the live link still goes by, while an earlier version is the one that is up. */
+  liveAs?: string
   /**
    * For a live build that refuses to run inside another page: what to say above
    * a link that opens it in its own tab. Check with
@@ -215,7 +217,7 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'A reader for software built with AI: point it at a repository and it returns project intelligence you can inspect, from a health score down to the individual checks behind it, the findings and their evidence, and a map of how the files connect.',
     signature:
-      'The scanner is deterministic and offline. It uses the Node standard library and nothing else, makes no network call, and never writes to the repository it reads. The optional local explanation layer sits on top of those facts and cannot change a finding or a score. On the project map a solid line was read from the import graph and a dashed one is only the scanner’s own grouping of file paths, so a line never looks more certain than the evidence behind it. Comprehension is left unscored: each area reads “No evidence yet” until you answer for it.',
+      'The scanner is deterministic and offline. It makes no network call and never writes to the repository it reads. Imports are read with TypeScript’s own parser rather than guessed at. The optional local explanation layer sits on top of those facts and cannot change a finding or a score. On the project map a solid line was read from the import graph and a dashed one is only the scanner’s own grouping of file paths, so a line never looks more certain than the evidence behind it. Comprehension is left unscored: each area reads “No evidence yet” until you answer for it.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Node', 'Ollama'],
     tags: ['Web', 'Tool', 'AI', 'Local-first'],
     live: 'https://proper-nu.vercel.app',
@@ -244,7 +246,7 @@ export const PROJECTS: Project[] = [
       hard:
         'Keeping the explanation layer out of the findings. A model that can see a finding will restate it as a new one, so the scan runs to completion first and its output is the only thing the explanation layer is ever given. It can describe a finding. It cannot create one, remove one, or move a score.',
       decision:
-        'The scanner uses the Node standard library and nothing else, makes no network call, and never writes to the repository it reads. The alternative was the ecosystem’s parsers and analysers, which would read more languages and read them more precisely. The constraint buys a scan that can be run on a private repository without asking anyone’s permission and that returns the same result every time. It costs depth: the import graph is only what can be recovered without a type system behind it, which is why a line read from imports is drawn solid and a line that is merely the scanner’s own grouping of file paths is drawn dashed.',
+        'The scanner leans on almost nothing: the Node standard library, and TypeScript’s own parser to read imports. It makes no network call and never writes to the repository it reads. The alternative was a separate analyser for every language, which would read more languages and read them more precisely. The constraint buys a scan that can be run on a private repository without asking anyone’s permission and that returns the same result every time. It costs depth: files are parsed without checking types across them, and Python imports are only matched to paths, which is why a line read from imports is drawn solid and a line that is merely the scanner’s own grouping of file paths is drawn dashed.',
       verify: [
         'Point it at a repository you choose and watch the scan run with the network off.',
         'Open a finding and follow it down to the file and line it came from, and to the check that produced it.',
@@ -266,11 +268,13 @@ export const PROJECTS: Project[] = [
     status: 'prototype',
     origin: 'venture',
     venture: { state: 'closed' },
+    statusNote:
+      'Nothing is deployed. The newest version has a real backend for signing in, sharing and signing, beside the click-through screens.',
     oneLiner:
       'A responsive prototype for turning the agreements people make in conversation into structured, living records: plain language through negotiation and signature to obligations, amendments and evidence.',
     signature:
-      'The Agreement Spine runs through every screen, from Draft to Review, Signed, Active and Complete, so the state of an agreement is legible without reading a document. A counterparty change arrives as an explicit, attributable diff. An amendment is added while the signed version stays as it was. Agreement Check raises completeness and clarity warnings, and stops short of implying legal validity. A counterparty reviews, negotiates and signs from a private link with nothing installed.',
-    stack: ['Next.js 16', 'React 19', 'TypeScript'],
+      'The Agreement Spine runs through every screen, from Draft to Review, Signed, Active and Complete, so the state of an agreement is legible without reading a document. A counterparty change arrives as an explicit, attributable diff. An amendment is added while the signed version stays as it was. Agreement Check raises completeness and clarity warnings, and stops short of implying legal validity. A counterparty reviews, negotiates and signs from a private link with nothing installed. In the newest version a signature is tied to a fingerprint of the exact terms, so if they changed while someone was reading, it asks them to read again.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'PostgreSQL'],
     tags: ['Web'],
     shots: [
       {
@@ -300,68 +304,73 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'quire',
-    name: 'Quire',
+    slug: 'tokasi',
+    name: 'Tokasi',
     year: 2026,
     status: 'live',
     origin: 'own',
     flagship: 1,
     featured: true,
+    statusNote:
+      'Tokasi used to be called Quire, and the public link still opens that earlier version. The new one runs, with its source on GitHub, and has not been moved to the public address yet.',
     oneLiner:
-      'A local-first thesis-production canvas for PhD researchers: source papers, highlights and your writing on one infinite canvas, connected by hand-drawn citation threads.',
+      'A writing workspace for research, where every claim keeps its source. Papers sit beside your draft, and a thread ties the sentence you wrote to the passage it came from.',
     signature:
-      'Dragging a thread from a source, or from a highlight inside it, onto a sentence is the citation, and it produces an inline footnote. Exports a properly cited .docx, LaTeX or PDF. Fully offline, no login, no cloud.',
-    stack: ['React 19', 'TypeScript', 'Vite', 'React Flow', 'pdf.js', 'IndexedDB', 'Ollama'],
+      'Draw a thread from a passage to a sentence and that is the citation. You can also type @ to cite, or start from the passage and write the claim under it. Citations come out as Chicago notes, APA or MLA, in Word, LaTeX or print. References come in from Zotero. A review step looks for claims with nothing behind them and sections that lean on one voice, and a set of rehearsal questions helps you get ready to defend the work. It needs no account, and your library stays in your browser. A backup is one file you download, with a fingerprint of everything in it, and it opens as a separate copy so it can’t overwrite what you have.',
+    stack: ['React 19', 'TypeScript', 'Vite', 'React Flow', 'pdf.js', 'IndexedDB', 'PWA', 'Ollama'],
+    stackNote:
+      'The newest work is on the codex/tokasi-beta branch. The local model is optional and off until you turn it on. Accounts, payment and cloud backup are written and switched off, and the prices on its front page are a proposal.',
     tags: ['Web', 'Local-first', 'Research', 'AI'],
     story: {
-      forWho: 'PhD researchers writing a thesis',
+      forWho: 'anyone writing a thesis or a paper',
       before: 'Papers open in one window, the draft in another, and the link between them kept in your head until it gets lost.',
-      after: 'Papers and writing on one canvas. Draw a line from a highlight to a sentence and the citation is done.',
+      after: 'Papers and writing side by side. Draw a line from a passage to a sentence and the citation is done.',
       steps: [
-        { icon: 'paper', title: 'Drop in your papers', text: 'PDFs sit on one big canvas beside your draft.' },
+        { icon: 'paper', title: 'Bring your papers', text: 'Drop in PDFs, or import your references from Zotero.' },
         { icon: 'highlight', title: 'Highlight what matters', text: 'Mark the passage you want to use.' },
-        { icon: 'thread', title: 'Draw a thread', text: 'Drag from the highlight to your sentence. A footnote appears.' },
-        { icon: 'download', title: 'Export', text: 'Out to Word, LaTeX or PDF with the citations in place.' },
+        { icon: 'thread', title: 'Draw a thread', text: 'From the passage to your sentence, or type @. The citation appears.' },
+        { icon: 'download', title: 'Export', text: 'Out to Word, LaTeX or print with the citations in place.' },
       ],
       promises: [
         { icon: 'lock', text: 'No sign-up' },
         { icon: 'offline', text: 'Works with the internet off' },
-        { icon: 'shield', text: 'Your thesis stays on your computer' },
+        { icon: 'shield', text: 'Your thesis stays on your device' },
       ],
     },
     caseStudy: {
       problem:
-        'A PhD researcher writes with the sources open in one window and the draft in another. The link between a highlighted passage and the sentence it supports lives in the writer’s head until it is typed out as a citation, which is the point at which it gets lost or gets wrong.',
+        'A researcher writes with the sources open in one window and the draft in another. The link between a highlighted passage and the sentence it supports lives in the writer’s head until it is typed out as a citation, which is the point at which it gets lost or gets wrong.',
       role:
-        'Solo build, end to end: the canvas and its connection model, the PDF reader and its highlight layer, the citation data model, local persistence, and the three exporters.',
+        'Solo build, end to end: the canvas and its threads, the PDF reader and its highlight layer, the citation data model, the manuscript view for a phone, local storage and backups, and the exporters.',
       hard:
-        'Making the gesture the citation. Dragging a thread from a highlight inside a source onto a sentence has to resolve to a stable reference to that passage, survive the source being moved or re-laid out on the canvas, and still come out as a correct inline footnote in three formats that each model footnotes differently.',
+        'Making the gesture the citation. Dragging a thread from a highlight inside a source onto a sentence has to resolve to a stable reference to that passage, survive the source being moved on the canvas, and still come out correct in formats that each handle a citation differently: a footnote in Word, a footnote in LaTeX, a bracket in APA.',
       decision:
-        'Everything is kept in IndexedDB in the browser and the model runs locally through Ollama, rather than on a server with accounts and sync. That is what lets it open with no login and keep working offline, and it keeps an unfinished thesis off someone else’s disk. It costs sync: a library lives in one browser profile on one machine, and two people cannot work on the same canvas.',
+        'Everything is kept in the browser, rather than on a server with accounts and sync. That is what lets it open with no login and keep working offline, and it keeps an unfinished thesis off someone else’s disk. It costs safety as well as sync: clear the browser’s data and the library goes with it. So backups became part of the app, as one file you can check, keep anywhere and open on another computer.',
       verify: [
-        'Open the live canvas and drop in a PDF. Nothing asks you to sign in.',
-        'Highlight a passage, drag a thread from the highlight onto a sentence, and read the inline footnote it produces.',
-        'Export to .docx and open it in Word to see whether the footnote and the reference survive the round trip.',
-        'Reload with the network off: the canvas, the sources and the highlights come back out of IndexedDB.',
-        'Read the source on GitHub.',
+        'Open the public link, which is still the version called Quire, and drop in a PDF. Nothing asks you to sign in.',
+        'Highlight a passage, drag a thread from it onto a sentence, and read the citation it produces.',
+        'Export to Word and see whether the footnote survives the trip.',
+        'Reload with the network off: the canvas, the sources and the highlights come back.',
+        'For Tokasi itself, read the codex/tokasi-beta branch on GitHub, or run it with npm ci and npm run dev.',
       ],
       limits:
-        'One machine, one browser profile, one person: no sync, no sharing, no collaborative editing. No thesis has been taken through it end to end, and nobody other than me has written in it.',
+        'No sync and no writing together. The new version is not at a public address yet. A thread shows where a claim came from and cannot tell you the claim is right. No thesis has been taken through it end to end, and nobody other than me has written in it.',
     },
     diagram: {
-      name: 'quire',
-      alt: 'Sources, highlights and the draft on one canvas. A pdf.js reader produces highlights that are stable references into a source; dragging a thread from one onto a sentence becomes an inline footnote. The library is held in IndexedDB with an optional local Ollama model beside it, and exports go out to .docx, LaTeX and PDF. Sync, sharing and collaboration are not built.',
+      name: 'tokasi',
+      alt: 'Sources, highlights and the draft on one canvas. A PDF reader produces highlights that are stable references into a source; a thread from one onto a sentence becomes a citation. The library is held in the browser, with an optional local model beside it, and leaves as Word, LaTeX, print or a backup file. Accounts and cloud backup are written and switched off. Writing together is not built.',
     },
     shots: [
       {
-        src: '/worlds/quire-wide.webp',
+        src: '/worlds/tokasi-wide.webp',
         w: 2200,
-        h: 877,
-        alt: 'The Quire canvas: source papers joined by curved red threads to the paragraphs that cite them.',
+        h: 1004,
+        alt: 'The Tokasi canvas: source papers joined by curved red threads to the paragraphs that cite them.',
         caption: 'The sample thesis that ships with it. Each thread is a citation.',
       },
     ],
     live: 'https://myquire.vercel.app',
+    liveAs: 'Quire',
     source: 'https://github.com/foayenix/Quire',
   },
   {
@@ -373,24 +382,24 @@ export const PROJECTS: Project[] = [
     venture: { state: 'running' },
     flagship: 3,
     statusNote:
-      'In private testing, and people can apply to join. The proposed pilot, twenty-five practitioners in Lagos and Ogun, is still looking for a partner.',
+      'In private testing, and people can apply to join. The proposed pilot, twenty-five practitioners in Lagos and Ogun, is still looking for a partner. Patient records are built and switched off.',
     featured: true,
     oneLiner:
-      'A WhatsApp agent that lets African traditional-medicine practitioners document herbal formulations and track the patients they treat, by text, voice note or photograph, in English, Yorùbá, Igbo, Hausa or Pidgin.',
+      'A WhatsApp agent that lets African traditional-medicine practitioners document their herbal formulations by text, voice note or photograph, in English, Yorùbá, Igbo, Hausa or Pidgin.',
     signature:
-      'There are no keywords and no fixed conversation steps. An inbound message becomes content blocks and enters a tool-calling loop with twenty-two tools, and every executor resolves records by short code scoped to the calling practitioner, so a hallucinated FM-00042 comes back as “not found” and never as another practitioner’s patient. Conversation memory is replayed for 24 hours, so the agent picks up mid-thought across restarts and redeploys, and rapid-fire messages are debounced into a single turn. Local plant names map to botanical Latin through published surveys: 1,042 names and 447 accepted species from ten sources. Where two surveys give one name to different plants, which happens to 45 of them, Sanko shows both and picks neither. The evaluation set makes no model call until at least a hundred cases carry a practitioner’s approval, and an admin review, a correction row or a synthetic paraphrase does not count. A simulator serves the same agent loop in a browser, every tool call and its result shown beside the reply, so you can see that a formulation reached the vault.',
+      'There are no keywords and no fixed conversation steps. An inbound message becomes content blocks and enters a tool-calling loop with twenty-two tools. The seven that handle patients stay off unless someone turns them on deliberately. Every executor resolves records by short code scoped to the calling practitioner, so a hallucinated FM-00042 comes back as “not found” and never as another practitioner’s record. Conversation memory is replayed for 24 hours, so the agent picks up mid-thought across restarts and redeploys, and rapid-fire messages are debounced into a single turn. Local plant names map to botanical Latin through published surveys: 1,042 names and 447 accepted species from ten sources. Where two surveys give one name to different plants, which happens to 45 of them, Sanko shows both and picks neither. The evaluation set makes no model call until at least a hundred cases carry a practitioner’s approval, and an admin review, a correction row or a synthetic paraphrase does not count. A simulator serves the same agent loop in a browser, every tool call and its result shown beside the reply, so you can see that a formulation reached the vault.',
     stack: ['Node.js 20', 'Express 5', 'WhatsApp Cloud API', 'Supabase', 'PostgreSQL', 'Ollama', 'Whisper', 'Claude'],
     stackNote:
       'The agent replaced this build’s own six keyword-driven flows; before those, an MVP on Python, Flask, Twilio and Airtable. The model layer takes either backend: a local Ollama server running qwen2.5:32b is the default, and Anthropic is the alternative, so where a practitioner’s message goes is a configuration fact and not a claim this page can make for you. Three earlier repositories survive as lineage rather than as the build: foayenix/sanko (the Flask MVP), foayenix/sanko-mvpp (the Node keyword bot) and foayenix/sanko-web (the first public page). The project’s own page is at sanko.africa. It explains the agent and is not the agent, so it has an entry of its own here, and so does the public plant index.',
     tags: ['WhatsApp', 'AI', 'Health', 'Social impact'],
     story: {
       forWho: 'African traditional-medicine practitioners',
-      before: 'Remedies and patient histories kept on paper, in a language no form accepts, and lost when the paper is.',
+      before: 'Remedies kept on paper, in a language no form accepts, and lost when the paper is.',
       after: 'Kept safe by sending a WhatsApp message, in the practitioner’s own language.',
       steps: [
         { icon: 'chat', title: 'Send a message', text: 'Text, a voice note or a photo, on WhatsApp. No new app to learn.' },
         { icon: 'spark', title: 'The assistant understands', text: 'It reads the message and asks what it still needs.' },
-        { icon: 'archive', title: 'It files the record', text: 'The remedy or the patient visit goes into the practitioner’s records.' },
+        { icon: 'archive', title: 'It files the record', text: 'The remedy goes into the practitioner’s own records.' },
         { icon: 'shield', title: 'Only theirs', text: 'Each practitioner can only ever reach their own records.' },
       ],
       promises: [
@@ -405,7 +414,7 @@ export const PROJECTS: Project[] = [
       role:
         'Solo build: the agent loop and its twenty-two tools, the executors and their scoping rules, the voice and image intake, the Nigerian plant-name lookup, the evaluation harness and its approval gate, and the browser simulator that runs the same loop without WhatsApp.',
       hard:
-        'The invented identifier. There are no fixed steps, so the agent can produce a plausible record code like FM-00042 and ask for it. Every executor resolves records by short code scoped to the calling practitioner, so an invented code comes back as “not found” rather than as another practitioner’s patient. That scoping is a query predicate in the executor and not a line in the prompt, because a prompt is a request and a predicate is not.',
+        'The invented identifier. There are no fixed steps, so the agent can produce a plausible record code like FM-00042 and ask for it. Every executor resolves records by short code scoped to the calling practitioner, so an invented code comes back as “not found” rather than as another practitioner’s record. That scoping is a query predicate in the executor and not a line in the prompt, because a prompt is a request and a predicate is not.',
       decision:
         'No keywords and no fixed conversation steps: an inbound message becomes content blocks and enters a tool-calling loop. The alternative is the six keyword-driven flows this build replaced, which were predictable and could be tested exhaustively. The loop copes with a practitioner who says three things at once in two languages. What it costs is that the set of possible conversations is no longer enumerable, which is why an evaluation set exists at all and why it is gated behind practitioner approval.',
       verify: [
@@ -413,10 +422,10 @@ export const PROJECTS: Project[] = [
         'Send a made-up record code and check that it comes back as not found.',
         'Send a voice note in Yorùbá and read the transcription, the formulation extracted from it, and the botanical name it mapped to.',
         'Restart the service mid-conversation and carry on: memory is replayed for 24 hours.',
-        'Read src/agent/tools.js for all twenty-two tools, and the executors beside it for the scoping predicate that makes an invented code fail.',
+        'On a walkthrough, read src/agent/tools.js for all twenty-two tools, and the executors beside it for the scoping predicate that makes an invented code fail.',
       ],
       limits:
-        'It is in private testing and the wider pilot has not started. The evaluation set has not reached the hundred practitioner-approved cases it needs before it makes a single model call. The plant index holds what ten surveys wrote down and no more, so a name missing from it has not been read yet. It is uneven too: 428 names are Yorùbá, 209 are Hausa and 84 are Igbo. The names were checked against a taxonomy database by machine, and no botanist has reviewed them. The simulator is password-protected, because it writes to the live database and spends credits, so the source is what an outside reader can check.',
+        'It is in private testing and the wider pilot has not started. The evaluation set has not reached the hundred practitioner-approved cases it needs before it makes a single model call. The plant index holds what ten surveys wrote down and no more, so a name missing from it has not been read yet. It is uneven too: 428 names are Yorùbá, 209 are Hausa and 84 are Igbo. The names were checked against a taxonomy database by machine, and no botanist has reviewed them. The simulator is password-protected, because it writes to the live database and spends credits, and the source is private, so an outside reader has to see both on a walkthrough.',
     },
     diagram: {
       name: 'sanko',
@@ -439,13 +448,13 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'A private money plan: income, payslips, bills, credit cards and debts turned into a dated forecast of what you can put towards a large purchase, when you could afford it, and how much you can pay yourself each week.',
     signature:
-      'Every amount is computed in integer pence on Europe/London calendar dates, and no model produces any figure or any date. The one place a model is used is reading an uploaded payslip, and what it extracts is shown beside the original for you to confirm before it counts. The app records what you do and never moves money: nothing on screen implies it can, so the Activity page is a checklist of payments to make yourself and a place to record that you made them. There is no bank connection and no sign-up; a single allowlisted owner is checked on every request against a scrypt hash, and document links are signed and expire in five minutes. Payoff estimates are labelled as estimates, and a stale balance is shown as stale rather than quietly used.',
+      'Every amount is computed in integer pence on Europe/London calendar dates, and there is no AI anywhere in it. An uploaded payslip PDF is read by plain rules, and what they find is shown beside the original for you to confirm before it counts. A photo or a scan is typed in by hand. The app records what you do and never moves money: nothing on screen implies it can, so the Activity page is a checklist of payments to make yourself and a place to record that you made them. There is no bank connection and no sign-up; a single allowlisted owner is checked on every request against a scrypt hash, and document links are signed and expire in five minutes. Payoff estimates are labelled as estimates, and a stale balance is shown as stale rather than quietly used.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'SQLite', 'pdf.js', 'Zod', 'Vitest', 'Playwright'],
     stackNote:
       'better-sqlite3 and the upload worker live in one process, so it is deliberately a single-instance application rather than something that scales horizontally.',
     diagram: {
       name: 'pank',
-      alt: 'A single allowlisted owner signs in against a scrypt hash checked on every request. One Next.js instance holds SQLite and the upload worker in the same process. An uploaded payslip is read by a model and shown beside the original for confirmation before any value counts. The forecast engine computes in integer pence on Europe/London dates, with no model producing an amount or a date.',
+      alt: 'A single allowlisted owner signs in against a scrypt hash checked on every request. One Next.js instance holds SQLite and the upload worker in the same process. An uploaded payslip PDF is read by plain rules and shown beside the original for confirmation before any value counts. The forecast engine computes in integer pence on Europe/London dates. There is no AI in any of it.',
     },
     tags: ['Web', 'Local-first', 'Finance', 'Productivity'],
     shots: [
@@ -469,7 +478,7 @@ export const PROJECTS: Project[] = [
       ],
       promises: [
         { icon: 'lock', text: 'No bank connection' },
-        { icon: 'blank', text: 'No figure or date is produced by AI' },
+        { icon: 'blank', text: 'No AI in it' },
         { icon: 'shield', text: 'It never moves money' },
       ],
     },
@@ -479,9 +488,9 @@ export const PROJECTS: Project[] = [
       role:
         'Solo build: the deterministic forecast engine, the pay-cycle allocation and weekly allowance, the debt model with its APR segments and promotions, the payslip upload and review flow, the single-owner session layer, and the export, restore and delete paths.',
       hard:
-        'Money arithmetic that cannot drift. Every amount is an integer number of pence and every date is resolved on the Europe/London calendar, so a forecast does not slide by a day across a clock change or lose a penny to a rounded division. The payslip reader is the one component that is allowed to be wrong, which is why its output is never used until it has been confirmed against the image beside it.',
+        'Money arithmetic that cannot drift. Every amount is an integer number of pence and every date is resolved on the Europe/London calendar, so a forecast does not slide by a day across a clock change or lose a penny to a rounded division. The payslip reader is the one component that is allowed to be wrong, which is why its output is never used until it has been confirmed against the original beside it.',
       decision:
-        'No bank connection, and no AI anywhere near an amount or a date. The alternative is open banking, which would remove the typing and keep balances fresh. It was rejected because this is a single-owner app holding payslips, and a bank credential is a far larger thing to protect than a typed number. The cost is real: balances go stale, and the app has to show that staleness on the Today page rather than pretend the figure is current.',
+        'No bank connection. The alternative is open banking, which would remove the typing and keep balances fresh. It was rejected because this is a single-owner app holding payslips, and a bank credential is a far larger thing to protect than a typed number. The cost is real: balances go stale, and the app has to show that staleness on the Today page rather than pretend the figure is current.',
       verify: [
         'Turn on the fictional sample data from Settings and upload fixtures/sample-payslip.pdf: the review screen shows every extracted value beside the original.',
         'Read the forecast code and check that amounts are integer pence throughout.',
@@ -499,11 +508,11 @@ export const PROJECTS: Project[] = [
     status: 'built',
     origin: 'own',
     statusNote:
-      'The software runs, in a browser and on a Raspberry Pi 5. The device itself is at CAD-draft stage, so there is no hardware to hold. The repository is private.',
+      'The software runs, in a browser and on a Raspberry Pi 5. The first prototype, ready-made parts in a 3D-printed case, is being built. There is no finished clock to hold yet. The repository is private.',
     oneLiner:
       'The software for a bedside clock with a long bar display and one physical dial, where every theme is a generative world and the dial pushes, swirls and bends it rather than just scrolling a menu.',
     signature:
-      'Themes draw on the 2D canvas, and where WebGL2 exists the frame is finished on the GPU: particles accumulate additively in floating point so a dense cluster becomes a real light source instead of clipping to white, then a threshold, a thirteen-tap downsample chain and a tent-filter upsample put a scattering bloom over it. That is the bloom chain modern games use, running on a Pi. Nothing about that is load-bearing for the clock: ?gl=0 forces the 2D renderer and the clock still tells the time. A developer panel runs the night at sixty or six hundred times speed, so wind-down, sleep, sunrise, alarm, snooze and dismiss can be watched in about a minute instead of overnight, and the Demo plays the same night with captions in two minutes and puts the clock, alarm and settings back exactly as they were. The first start plays a welcome that says good morning in sixteen languages; on the Pi a boot splash carries its first point of light from power-on, so the device never shows a console.',
+      'Themes draw on the 2D canvas, and where WebGL2 exists the frame is finished on the GPU: particles accumulate additively in floating point so a dense cluster becomes a real light source instead of clipping to white, then a threshold, a thirteen-tap downsample chain and a tent-filter upsample put a scattering bloom over it. That is the bloom chain modern games use, running on a Pi. Nothing about that is load-bearing for the clock: ?gl=0 forces the 2D renderer and the clock still tells the time. A developer panel runs the night at sixty or six hundred times speed, so wind-down, sleep, sunrise, alarm, snooze and dismiss can be watched in about a minute instead of overnight, and the Demo plays the same night with captions and puts the clock, alarm and settings back exactly as they were. Twelve worlds come with the clock, and twenty more are finished and held for later. On the first start the dial turns the sun through eight languages; on the Pi a boot splash carries its first point of light from power-on, so the device never shows a console.',
     stack: ['JavaScript', 'WebGL2', 'Canvas 2D', 'Raspberry Pi 5', 'CAD'],
     stackNote:
       'No build step and no framework: the software opens from software/index.html in a browser. The repository also carries the CAD drafts, hardware notes and a dated project archive that keeps superseded versions with their status and assumptions written down.',
@@ -533,7 +542,7 @@ export const PROJECTS: Project[] = [
       role:
         'Solo build: the renderers and the GPU path, the themes, the dial interaction model, the night cycle, the welcome and boot splash, and the archive that records what was superseded and why.',
       hard:
-        'Making a night testable. A clock’s behaviour happens over eight hours, which is not a thing anyone can iterate against. The developer panel drives the same clock at sixty and six hundred times speed and can jump to thirty minutes before the alarm, and the Demo replays the sequence with captions and then restores the previous clock, alarm and settings exactly, so a two-minute run is a real test of the night rather than a video of one.',
+        'Making a night testable. A clock’s behaviour happens over eight hours, which is not a thing anyone can iterate against. The developer panel drives the same clock at sixty and six hundred times speed and can jump to thirty minutes before the alarm, and the Demo replays the sequence with captions and then restores the previous clock, alarm and settings exactly, so a one-minute run is a real test of the night rather than a video of one.',
       decision:
         'The GPU path is an enhancement and never a requirement. Every theme draws correctly on the 2D canvas first, and WebGL2 only finishes the frame. The alternative was to build for the GPU and treat 2D as the broken case, which would have bought a better-looking floor. It was rejected because a bedside clock that fails to show the time when a driver is missing is not a clock. ?gl=0 makes the fallback a thing you can look at rather than a claim.',
       verify: [
@@ -543,7 +552,7 @@ export const PROJECTS: Project[] = [
         'Run ?demo=loop and check the clock, alarm and settings are exactly as they were afterwards.',
       ],
       limits:
-        'There is no device. The CAD is draft, and everything visual has been judged on a desktop browser and a Pi 5 rather than on the real bar display. The repository is private, so the code cannot be read from outside. jibewa.com runs part of the real software in the page.',
+        'There is no finished device. The first prototype is still being built, the CAD is draft, and everything visual has been judged on a desktop browser and a Pi 5 rather than on the real bar display. The repository is private, so the code cannot be read from outside. jibewa.com runs part of the real software in the page.',
     },
     shots: [
       {
@@ -567,13 +576,13 @@ export const PROJECTS: Project[] = [
     status: 'prototype',
     origin: 'own',
     statusNote:
-      'The web prototype is open to anyone. A native iPhone app, with widgets and location in the background, is the next step and has not been built.',
+      'The web version is open to anyone. A native iPhone app is built too, with Home Screen and Lock Screen widgets. It is not on TestFlight or the App Store, and voice notes are still only in the web version.',
     oneLiner:
       'A compass for two people. It says how far away your person is and draws a line that points at them.',
     signature:
       'Your exact position never leaves your phone. The phone snaps it to the middle of a square about 250 metres across, encrypts that, and sends it; the other phone works out the distance and the direction for itself. One person shares an invite link, and the secret that pairs the two phones sits in the part of the link a browser never sends to a server. The page in the middle only ever passes on encrypted text.',
-    stack: ['HTML', 'JavaScript', 'PWA', 'Web Crypto', 'Web Push', 'Vercel'],
-    stackNote: 'One HTML file holds the whole app: screens, styles and logic.',
+    stack: ['HTML', 'JavaScript', 'PWA', 'Web Crypto', 'Web Push', 'SwiftUI', 'WidgetKit'],
+    stackNote: 'One HTML file holds the whole web version: screens, styles and logic. The iPhone app is separate, and the two can pair with each other.',
     tags: ['Mobile', 'PWA', 'Consumer'],
     story: {
       forWho: 'two people who are often apart',
@@ -588,7 +597,7 @@ export const PROJECTS: Project[] = [
       promises: [
         { icon: 'lock', text: 'Your exact position stays on your phone' },
         { icon: 'person', text: 'No sign-up' },
-        { icon: 'shield', text: 'Only shares while the app is open' },
+        { icon: 'shield', text: 'The web version only shares while it’s open' },
       ],
     },
     shots: [
@@ -762,7 +771,7 @@ export const PROJECTS: Project[] = [
     status: 'client',
     origin: 'client',
     statusNote:
-      'The shop is up on its own domain and linked below. Whether live payments are switched on is the owner’s Stripe account to answer and not something this page can check from outside.',
+      'The shop is up on its own domain and linked below, with Stripe’s live key in place. Whether orders are coming in is the owner’s to say.',
     oneLiner:
       'A bracelet shop and the owner’s admin dashboard, built so the shop is run from a phone with no developer and no redeploy.',
     signature:
@@ -804,10 +813,10 @@ export const PROJECTS: Project[] = [
         'Read api/stripe-webhook.ts and follow a paid checkout session through to an order row.',
         'Read ADMIN.md: it is written for the owner, not for a developer, down to the Add to Home Screen steps per phone.',
         'Read the discount engine and check that a usage limit and a last day are both enforced server-side.',
-        'Read GO-LIVE.md and STRIPE_INTEGRATION_TODO.md for exactly what is left and why it needs the owner’s own logins.',
+        'Read GO-LIVE.md for the steps that needed the owner’s own logins, and why.',
       ],
       limits:
-        'It is not yet taking real orders: that waits on the owner’s Stripe keys and domain. The repository is private, so none of this is readable from outside, and the README in it is still the starter template’s rather than this build’s. There is one administrator role, and refunds are out of scope by design.',
+        'There are no order figures here, because they are the owner’s. The repository is private, so none of this is readable from outside, and the README in it is still the starter template’s rather than this build’s. There is one administrator role, and refunds are out of scope by design.',
     },
   },
   {
@@ -818,7 +827,7 @@ export const PROJECTS: Project[] = [
     origin: 'own',
     featured: true,
     oneLiner:
-      'A backtesting framework for an OANDA FX trading bot, built to replace a “vibes” always-in-market crossover bot that shipped live with no backtest behind it.',
+      'A way to test a currency-trading idea against past prices before any money goes near it. It replaces a public example bot that trades straight away, with nothing tested first.',
     signature:
       'An explicit lookahead guard means a decision taken on bar t applies only to the t+1 return. Around it sit a chronological train/test split, walk-forward validation that reports a distribution of out-of-sample results instead of one headline number, and a spread-plus-slippage cost model. Reports are self-contained HTML with inline SVG charts: no charting library, safe to commit, opens offline.',
     stack: ['Python', 'requests', 'vectorised backtester'],
@@ -834,7 +843,7 @@ export const PROJECTS: Project[] = [
     ],
     story: {
       forWho: 'testing a currency-trading strategy',
-      before: 'A trading bot went live with no testing behind it.',
+      before: 'The example bot it started from trades with no testing behind it.',
       after: 'Every strategy is tested on past prices first, under rules that stop it cheating.',
       steps: [
         { icon: 'history', title: 'Replay the past', text: 'Run the strategy over historical prices.' },
@@ -1092,7 +1101,7 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'A local-first learning app: paste text, a PDF or a video link and a local model turns it into a structured study plan.',
     signature:
-      'It generates modules and lessons, then auto-links concepts across every plan you own by embedding similarity: cosine at or above 0.85 merges, 0.70 to 0.85 relates. The result is a concept graph with XP, levels and streaks on top. Runs entirely on your machine with no accounts, no cloud and no telemetry, and ships a deterministic offline mock provider so the tests never call a model.',
+      'It generates modules and lessons, then auto-links concepts across every plan you own by embedding similarity: cosine at or above 0.85 merges, 0.70 to 0.85 relates. The result is a concept graph with XP, levels and streaks on top. It runs on your own machine, with no accounts and no telemetry. Using Claude instead of the local model is a switch you have to turn on. It ships a deterministic offline mock provider so the tests never call a model.',
     stack: ['Express', 'better-sqlite3', 'React', 'Vite', 'Ollama', 'Whisper'],
     tags: ['Web', 'Local-first', 'AI'],
     shots: [
@@ -1113,7 +1122,7 @@ export const PROJECTS: Project[] = [
         { icon: 'trophy', title: 'Level up', text: 'Points, levels and streaks as you go.' },
       ],
       promises: [
-        { icon: 'offline', text: 'No accounts, no cloud, no tracking' },
+        { icon: 'offline', text: 'No accounts, no tracking, and no cloud unless you switch it on' },
       ],
     },
     source: 'https://github.com/foayenix/node',
@@ -1127,8 +1136,10 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'A local, single-user tool that pulls your X bookmarks, enriches them, auto-tags them, and gives you a searchable web interface with a watch-later queue.',
     signature:
-      'Each bookmark is enriched with thread text, article summaries and YouTube transcripts, auto-tagged with Claude, and indexed in full-text search. The sync resumes after a crash or a rate limit, and can run unattended on a schedule. Runs on your own machine with your own keys; there is no hosting, no account and no multi-user auth.',
+      'Each bookmark is enriched with thread text, article summaries and YouTube transcripts, auto-tagged by Claude or by a model on your own machine, and indexed in full-text search. The sync resumes after a crash or a rate limit, and can run unattended on a schedule. Runs on your own machine with your own keys; there is no hosting, no account and no multi-user auth.',
     stack: ['Python', 'FastAPI', 'SQLite FTS5', 'Claude', 'OAuth 2.0 PKCE'],
+    stackNote:
+      'Tagging with a local model, through Ollama or LM Studio, is on the newest branch and has not been merged yet.',
     tags: ['Tool', 'Local-first', 'AI'],
     shots: [
       {
@@ -1266,7 +1277,7 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'An inbox manager that connects to Gmail, cleans and sorts mail, and shows where your inbox goes.',
     signature:
-      'Syncs the last 90 days over Gmail OAuth, sorts it into Finance, Promo, Social, Important and Personal by rules, with a place kept for a model, flags the mail that needs a reply, and drives a dashboard of volume, categories and top senders with bulk actions and background incremental sync.',
+      'Syncs the last 90 days over Gmail OAuth, sorts it into Finance, Promo, Social, Important and Personal by rules, with a place kept for a model, flags the mail that needs a reply, and drives a dashboard of volume, categories and top senders with bulk actions. After the first sync it only fetches what is new, whenever a scheduler calls it.',
     stack: ['Next.js 14', 'TypeScript', 'PostgreSQL', 'Prisma', 'NextAuth v5', 'Gmail API', 'Recharts'],
     tags: ['Web', 'AI', 'Tool'],
     shots: [
@@ -1364,14 +1375,14 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'The site for a family-run group of five businesses in Colchester: catering, events, shawarma, a mobile bar and handmade beads.',
     signature:
-      'Static HTML with no framework, no build server and no dependency to rot: open index.html and it works. Self-hosted webfonts totalling 64 KB, a responsive image set generated from the original photographs by a small build script, and a vendored design system kept as tokens so the page layer never hard-codes a value.',
+      'Static HTML with no framework and no build server: open index.html and it works. A small build script makes every photograph in the sizes each screen needs, and the design system is kept as tokens so the page layer never hard-codes a value.',
     stack: ['HTML', 'CSS', 'design tokens', 'Python build script'],
     tags: ['Web', 'Client'],
     story: {
       forWho: 'a family-run group of businesses in Colchester',
       steps: [
         { icon: 'globe', title: 'Five businesses, one site', text: 'Catering, events, shawarma, a mobile bar and handmade beads.' },
-        { icon: 'bolt', title: 'Loads fast', text: 'Light fonts, and photos sized for every screen.' },
+        { icon: 'bolt', title: 'Loads fast', text: 'Plain pages, and photos sized for every screen.' },
         { icon: 'shield', title: 'Nothing to go stale', text: 'Plain web pages: no framework or server to keep updated.' },
       ],
     },
@@ -1419,11 +1430,11 @@ export const PROJECTS: Project[] = [
     status: 'live',
     origin: 'own',
     statusNote:
-      'Open and linked below. The source is private, so the row-level security claim below has to be taken on the walkthrough rather than read.',
+      'Open and linked below. Accounts, sync and gift reservations are built and not switched on there, so for now a list stays on the device it was made on. A newer version, with a shopping fund and an iPhone app, is built and not released. The source is private.',
     oneLiner:
       'A wishlist planner that turns saved links into a plan: log savings, watch a progress ring fill, and get a forecast of the month each goal lands at your pace.',
     signature:
-      'Friends reserve gifts and the list owner never learns which. A row-level security policy in the database is what keeps it that way, so the interface has nothing to leak. A Save to Plave bookmarklet scrapes name, image and price off any shop page. Installable, offline, and registered as an Android share target.',
+      'It is built so friends can reserve gifts and the list owner never learns which. A row-level security policy in the database is what keeps it that way, so the interface has nothing to leak. A Save to Plave bookmarklet scrapes name, image and price off any shop page. Installable, offline, and registered as an Android share target.',
     stack: ['React 18', 'Vite', 'React Router', 'Supabase', 'PWA'],
     tags: ['Web', 'Consumer', 'PWA'],
     live: 'https://plave-nu.vercel.app',
@@ -1437,7 +1448,7 @@ export const PROJECTS: Project[] = [
         { icon: 'download', title: 'Save a link', text: 'One button grabs the name, picture and price from any shop.' },
         { icon: 'coin', title: 'Log your savings', text: 'A ring fills as you go.' },
         { icon: 'calendar', title: 'See when', text: 'A forecast of the month you get there, at your pace.' },
-        { icon: 'gift', title: 'Share with friends', text: 'Friends reserve gifts, and you never find out which.' },
+        { icon: 'gift', title: 'Share with friends', text: 'Friends reserve gifts, and you never find out which. Built, and not switched on yet.' },
       ],
       promises: [
         { icon: 'offline', text: 'Installs like an app, works offline' },
@@ -1488,12 +1499,12 @@ export const PROJECTS: Project[] = [
     name: 'PAL',
     year: 2025,
     status: 'prototype',
-    statusNote: 'The equipment guide works. The camera part is a stand-in that picks a machine at random.',
+    statusNote: 'The equipment guide works. In the newest version Claude recognises the machine from a photo. That version is not merged yet, and nothing has been released.',
     origin: 'own',
     oneLiner: 'A gym companion: find the machine in front of you and learn how to use it.',
     signature:
-      'Fifteen types of equipment, each with step-by-step form, target muscles, safety notes and the mistakes people commonly make. Recognising a machine from a photo sits behind one small interface, so a real model can replace the stand-in without touching the rest of the app.',
-    stack: ['Flutter', 'Riverpod', 'go_router', 'Firebase'],
+      'Fifteen types of equipment, each with step-by-step form, target muscles, safety notes and the mistakes people commonly make. In the newest version, Claude recognises the machine from a photo. If it is one of the fifteen you get the guide that is built in. For anything else it writes one, and labels it as written by AI. When it isn’t sure, it asks for a clearer photo.',
+    stack: ['Flutter', 'Riverpod', 'go_router', 'Claude'],
     tags: ['Mobile', 'AI'],
     shots: [
       {
@@ -1508,7 +1519,7 @@ export const PROJECTS: Project[] = [
       forWho: 'gym-goers unsure of a machine',
       steps: [
         { icon: 'search', title: 'Find the machine', text: 'Browse or search 15 types of equipment.' },
-        { icon: 'camera', title: 'Or photograph it', text: 'The screen is there. The matching is still a stand-in.' },
+        { icon: 'camera', title: 'Or photograph it', text: 'Claude works out which machine it is. If it isn’t sure, it asks for a clearer photo.' },
         { icon: 'weight', title: 'Learn to use it', text: 'Step-by-step form, the muscles it works, safety notes and common mistakes.' },
       ],
     },
@@ -1629,31 +1640,31 @@ export const PROJECTS: Project[] = [
     status: 'prototype',
     origin: 'client',
     statusNote:
-      'A working, database-backed demonstration of the whole workflow, and explicitly not ready for real customers: the staff names, studio capacity, slot lengths and delivery targets are illustrative, and there is no customer or staff authorisation yet.',
+      'Open to try as a practice version, with made-up bookings. Staff sign in with their own codes, as a manager, a creative lead or crew. The studio’s real calendar, payments and email are not connected, and its photos are AI-made stand-ins.',
     oneLiner:
       'A studio’s whole working day in one workspace: availability and booking at the front, and a project moving through preparation, recording, editing, review and delivery behind it.',
     signature:
-      'Booking a slot is atomic and idempotent, so a double tap or a retried request reserves once rather than twice, and two people racing for the last slot of the day get one booking and one refusal. A project update uses optimistic concurrency, so saving over a colleague’s newer edit is refused instead of silently winning. A stage will not advance until its preparation and its owner are in place, and delivery will not complete without an HTTPS link. The assistant is a deterministic router over a curated guide, not a model: a question it cannot answer from that guide becomes a staff enquiry rather than an invented fact, and marking the enquiry reviewed does not send a reply, because nothing here can send one.',
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Drizzle', 'PostgreSQL', 'Cloudflare D1'],
+      'Booking a slot is atomic and idempotent, so a double tap or a retried request reserves once rather than twice, and two people racing for the last slot of the day get one booking and one refusal. A project update uses optimistic concurrency, so saving over a colleague’s newer edit is refused instead of silently winning. A stage will not advance until its preparation and its owner are in place, and delivery will not complete without an HTTPS link. The assistant only gives answers the studio has approved. Claude can be switched on to match a question to one of them, and it can’t write a booking or make up a price. Anything else becomes an enquiry for a person, who replies in the original channel.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Drizzle', 'PostgreSQL', 'SQLite'],
     stackNote:
-      'One codebase, two runtimes: separate TypeScript configurations select Cloudflare D1 for the Sites build and PostgreSQL for the Next.js build, and neither database adapter is imported by the other runtime’s bundle. Each deployment therefore has its own records.',
+      'The hosted version runs on PostgreSQL, and the demo you run on your own computer uses SQLite. An older Cloudflare build is kept for reference only.',
     tags: ['Web', 'Client', 'Tool'],
     live: 'https://ccppss.vercel.app',
     diagram: {
       name: 'cork',
-      alt: 'A customer books a slot through an atomic, idempotent reservation, so a double tap reserves once and two people racing for the last slot get one booking and one refusal. Booking creates a project with a checklist, an owner and an activity entry, which staff move through preparation, recording, editing, review and delivery. Saving over a colleague’s newer edit is refused, and the assistant is a deterministic router rather than a model.',
+      alt: 'A session is booked through an atomic, idempotent reservation, so a double tap reserves once and two people racing for the last slot get one booking and one refusal. Booking creates a project with a checklist, an owner and an activity entry, which staff move through preparation, recording, editing, review, approval and delivery. Saving over a colleague’s newer edit is refused, and the assistant only gives answers the studio has approved.',
     },
     story: {
       forWho: 'a podcast studio and its staff',
       steps: [
-        { icon: 'calendar', title: 'A customer books a slot', text: 'From the studio’s own availability. Booking twice by accident still books once.' },
+        { icon: 'calendar', title: 'Book a session', text: 'In the practice version a manager books it. Booking twice by accident still books once.' },
         { icon: 'folder', title: 'A project appears', text: 'With a preparation checklist, an owner and a history, created for you.' },
-        { icon: 'check', title: 'Move it through the stages', text: 'Preparation, recording, editing, review, delivery. It will not skip a step that is not ready.' },
+        { icon: 'check', title: 'Move it through the stages', text: 'Preparation, recording, editing, review, approval, delivery. It will not skip a step that is not ready.' },
         { icon: 'chat', title: 'Questions it cannot answer', text: 'Go to a person as an enquiry, instead of being guessed at.' },
       ],
       promises: [
         { icon: 'shield', text: 'Will not overwrite a colleague’s newer edit' },
-        { icon: 'blank', text: 'The assistant invents nothing' },
+        { icon: 'blank', text: 'The assistant only gives answers the studio approved' },
       ],
     },
   },
@@ -1669,13 +1680,13 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'A funding pipeline for Sanko: a source-checked register of grant opportunities with deadlines, eligibility, fit assessments, private notes and application stages, refreshed by a daily research watch.',
     signature:
-      'A front end on one host reading a database and a scheduled research watch that stay on another, which is the unusual part: it is a deliberate bridge rather than a migration, so the daily 08:00 research run and the authoritative records were never copied or duplicated. The backend credential is used server-side only and never reaches the browser, requests are restricted to three known endpoints at one fixed origin, redirects are refused and cross-origin writes rejected. Every page sits behind a signed, HttpOnly session cookie and every API route re-validates it independently, so a route is not protected merely because the page in front of it was. Weak or missing configuration blocks access and explains itself, rather than failing open.',
+      'A front end on one host reading a database and a scheduled research watch that stay on another, which is the unusual part: it is a deliberate bridge rather than a migration, so the daily 08:00 research run and the authoritative records were never copied or duplicated. The backend credential is used server-side only and never reaches the browser, requests are restricted to six known endpoints at one fixed origin, redirects are refused and cross-origin writes rejected. Every page sits behind a signed, HttpOnly session cookie and every API route re-validates it independently, so a route is not protected merely because the page in front of it was. Weak or missing configuration blocks access and explains itself, rather than failing open. Sanko Daily, a private daily paper, now sits beside the register, with an archive, encrypted copies for reading offline, and alerts only if they are asked for.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Zod', 'Vercel'],
     tags: ['Web', 'Tool', 'Research'],
     live: 'https://sanko-funding-radar.vercel.app',
     diagram: {
       name: 'funding-radar',
-      alt: 'One person signs in with a password and no username. Every API route re-checks the signed session for itself rather than trusting the page in front of it. A server-side bridge holds the backend credential, which never reaches the browser, and speaks only to three known endpoints at one fixed origin with redirects refused. The register and the daily 08:00 research watch stay on the original deployment.',
+      alt: 'One person signs in with a password and no username. Every API route re-checks the signed session for itself rather than trusting the page in front of it. A server-side bridge holds the backend credential, which never reaches the browser, and speaks only to six known endpoints at one fixed origin with redirects refused. The register and the daily 08:00 research watch stay on the original deployment.',
     },
     story: {
       forWho: 'one founder chasing grant funding',
@@ -1731,9 +1742,9 @@ export const PROJECTS: Project[] = [
     origin: 'venture',
     venture: { state: 'running' },
     oneLiner:
-      'A public index of Nigerian plant names. Look up what a plant is called locally, and follow the name back to the survey that recorded it.',
+      'A public index of African plant names, with Nigeria the deepest. Look up what a plant is called locally, and follow the name back to the paper that recorded it.',
     signature:
-      'It would rather show a disagreement than hide one. Of its 1,042 local names, 45 were given to different plants by different surveys, and those entries keep every reading with its place and its paper. Each name points to the table and the row it was read from. A name that is not there has not been ruled out. The page says it has not been read yet.',
+      'It would rather show a disagreement than hide one. Of the 1,042 local names in its Nigerian catalogue, 45 were given to different plants by different surveys, and those entries keep every reading with its place and its paper. Each name points to the table and the row it was read from. A name that is not there has not been ruled out. The page says it has not been read yet. Beside that sits a wider collection: 1,302 botanical names out of 30 papers from 11 countries. It is kept apart, because most of it still needs checking. The 3,686 plant photos each carry their source and licence.',
     stack: ['HTML', 'CSS', 'JavaScript', 'GBIF taxonomy'],
     stackNote:
       'The pages are built from the same plant data the Sanko agent reads. Names were matched to accepted species by machine, against the GBIF backbone. No botanist or language reviewer has checked them yet.',
@@ -1750,7 +1761,7 @@ export const PROJECTS: Project[] = [
         { icon: 'archive', title: 'Take the data', text: 'Research rows can be exported as a spreadsheet file.' },
       ],
       promises: [
-        { icon: 'globe', text: '447 species from 10 published surveys' },
+        { icon: 'globe', text: '447 Nigerian species from 10 published surveys' },
         { icon: 'shield', text: 'A name in here is not medical advice' },
       ],
     },
@@ -1803,7 +1814,7 @@ export const PROJECTS: Project[] = [
     oneLiner:
       'A private research desk for Bitcoin, where an idea has to beat simply buying a little every week before I take it seriously.',
     signature:
-      'Every strategy gets the same pretend money on the same days, and pays the same fees and the same bad prices as the plain weekly buyer it has to beat. Each test keeps an exact copy of the prices and settings it used, so a result can’t quietly change later. Paper trades need a written, approved reason before they can buy.',
+      'Every strategy gets the same pretend money on the same days, and pays the same fees and the same bad prices as the plain weekly buyer it has to beat. Each test keeps an exact copy of the prices and settings it used, so a result can’t quietly change later. Paper trades need a written, approved reason before they can buy. Two newer experiments run on £10 of pretend money each. One asks whether machine learning beats a plain trend rule once costs are paid. The other follows a public trader’s calls and scores what copying them would have made after fees.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Cloudflare D1', 'Swift'],
     tags: ['Web', 'Finance', 'Research', 'AI'],
     shots: [
@@ -1873,7 +1884,7 @@ export const PROJECTS: Project[] = [
     status: 'live',
     origin: 'client',
     statusNote:
-      'Open, and the sign-up form is not wired to anything. It validates an email and then sends it nowhere, so every address typed into it is lost. The first event is in October and the form is the only way the page offers to hear about it.',
+      'Open, and marked as a preview. The sign-up form sends nothing, says so, and asks people to email instead. The events it lists are from autumn 2026.',
     oneLiner:
       'The public site for a student-led Christian community in the UK that runs gospel nights and gives a fixed share of what they make to charitable causes in Nigeria.',
     signature:

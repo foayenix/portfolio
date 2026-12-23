@@ -35,7 +35,7 @@ scrolling for nothing, and a page that still works when a script is slow. With
 scripts off, the worlds stack as an ordinary page. With reduced motion on, they
 swap instead of growing.
 
-- **Any world can be linked to**: `/#quire`, `/#sanko`. The address follows the
+- **Any world can be linked to**: `/#tokasi`, `/#sanko`. The address follows the
   dial, so Back returns a visitor to the world they left from.
 - **The clock's dial is the page's dial.** On JÍBẸ́WÀ the picture is placed so
   its dial sits exactly under the page's own, which then fades out. That is what

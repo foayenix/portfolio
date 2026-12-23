@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quire · architecture</title>
+<title>Tokasi · architecture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ojuju:wght@500;700;800&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
@@ -55,10 +55,10 @@
 </script>
 
 <figure>
-  <p class="eyebrow">Quire</p>
-  <h1>Everything is on one machine, and the drag that makes a citation is the only way to make one.</h1>
+  <p class="eyebrow">Tokasi</p>
+  <h1>Everything stays in one browser, and every citation is a thread back to its source.</h1>
 
-  <svg viewBox="0 0 960 548" role="img" aria-label="Sources, highlights and the draft sit on one canvas. A pdf.js reader produces highlights that are stable references into a source. Dragging a thread from a highlight onto a sentence resolves to that passage and becomes an inline footnote. The library is held in IndexedDB in the browser, with an optional local Ollama model beside it, and exports go out to .docx, LaTeX and PDF. Sync, sharing and collaboration are not built.">
+  <svg viewBox="0 0 960 548" role="img" aria-label="Sources, highlights and the draft sit on one canvas. A PDF reader produces highlights that are stable references into a source. A thread from a highlight to a sentence becomes a citation, and comes out as a Chicago note, APA or MLA. The library is held in IndexedDB in the browser, with an optional local Ollama model beside it. Work leaves as Word, LaTeX, print or a backup file. Accounts and cloud backup are written and switched off, and writing together is not built.">
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M0,1 L9,5 L0,9 z" fill="var(--ink-2)"/>
@@ -69,8 +69,8 @@
     </defs>
 
       <rect x="40" y="64" width="400" height="416" rx="8" fill="var(--zone)" stroke="var(--zone-rule)" stroke-width="0.8"/>
-      <rect x="52" y="58" width="293" height="12" fill="var(--paper)"/>
-      <text class="z" x="58" y="68">One browser profile · one machine · no account</text>
+      <rect x="52" y="58" width="238" height="12" fill="var(--paper)"/>
+      <text class="z" x="58" y="68">One browser · one device · no account</text>
 
       <rect x="600" y="64" width="320" height="204" rx="8" fill="var(--zone)" stroke="var(--zone-rule)" stroke-width="0.8"/>
       <rect x="612" y="58" width="30" height="12" fill="var(--paper)"/>
@@ -81,21 +81,21 @@
 <path d="M424,368 H500 Q508,368 508,360 V214 Q508,206 516,206 H600" fill="none" stroke="var(--ink-2)" stroke-width="1.2" marker-end="url(#arrow)"/>
 <path d="M416,404 H512 Q520,404 520,396 V368 Q520,360 528,360 H600" fill="none" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
 <text class="a" x="260" y="186" text-anchor="start">highlight a passage</text>
-<text class="a" x="260" y="308" text-anchor="start">drag a thread onto a sentence</text>
+<text class="a" x="260" y="308" text-anchor="start">draw a thread, or type @</text>
 
       <rect x="64" y="96" width="360" height="58" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
       <text class="n" x="80" y="120">Canvas · React Flow</text>
       <text class="s" x="80" y="138">sources, highlights and the draft on one surface</text>
 
       <rect x="64" y="200" width="360" height="76" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
-      <text class="n" x="80" y="224">pdf.js reader and highlight layer</text>
+      <text class="n" x="80" y="224">PDF reader and highlight layer</text>
       <text class="s" x="80" y="242">a highlight is a stable reference into the source,</text>
       <text class="s" x="80" y="260">and survives the source being moved or re-laid out</text>
 
       <rect x="64" y="322" width="360" height="76" rx="6" fill="var(--accent-tint)" stroke="var(--brass-deep)" stroke-width="1.4"/>
-      <text class="n" x="80" y="346">The citation is the gesture</text>
-      <text class="s" x="80" y="364">the drag resolves to that passage and becomes an</text>
-      <text class="s" x="80" y="382">inline footnote. There is no second step to forget</text>
+      <text class="n" x="80" y="346">The thread is the citation</text>
+      <text class="s" x="80" y="364">it ties your sentence to that passage, and comes</text>
+      <text class="s" x="80" y="382">out in the citation style you picked</text>
 
       <rect x="64" y="428" width="170" height="58" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
       <text class="n" x="80" y="452">IndexedDB</text>
@@ -106,16 +106,16 @@
       <text class="s" x="270" y="470">optional, local</text>
 
       <rect x="632" y="84" width="256" height="94" rx="6" fill="var(--paper-hi)" stroke="var(--rule)" stroke-width="1"/>
-      <text class="n" x="648" y="108">Exporters</text>
-      <text class="s" x="648" y="126">.docx · LaTeX · PDF</text>
-      <text class="s" x="648" y="144">three formats that each model</text>
-      <text class="s" x="648" y="162">footnotes differently</text>
+      <text class="n" x="648" y="108">Exports and backups</text>
+      <text class="s" x="648" y="126">Word · LaTeX · print</text>
+      <text class="s" x="648" y="144">and a backup file, checked</text>
+      <text class="s" x="648" y="162">and restored as a copy</text>
 
       <rect x="632" y="328" width="256" height="76" rx="6" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text class="n" x="648" y="352" fill="var(--ink-2)">Sync, sharing, collaboration</text>
-      <text class="s" x="648" y="370">not built. One profile, one</text>
-      <text class="s" x="648" y="388">machine, one person</text>
+      <text class="n" x="648" y="352" fill="var(--ink-2)">Accounts and cloud backup</text>
+      <text class="s" x="648" y="370">written, and switched off.</text>
+      <text class="s" x="648" y="388">Writing together: not built</text>
   </svg>
 
-  <figcaption>The outlined box is the whole design: the gesture <b>is</b> the citation, so there is no separate step that can be skipped or got wrong, and the thread has to survive the source being dragged across the canvas and still come out correct in three formats that each model footnotes differently. Everything else follows from keeping the library in the browser. It opens with no login and works with the network off, and it costs sync entirely, which is drawn here rather than left for someone to discover.</figcaption>
+  <figcaption>The outlined box is the whole design: the thread <b>is</b> the citation, so the link between a claim and its source is made once and kept. It has to survive the source being moved across the canvas and still come out right in formats that each handle a citation differently. Everything else follows from keeping the library in the browser. It opens with no login and works with the network off, and it means a cleared browser is a lost thesis, which is why the backup file is drawn here as part of the product.</figcaption>
 </figure>

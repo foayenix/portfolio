@@ -35,7 +35,7 @@ export const DECISIONS: Decision[] = [
   { slug: 'left-running', decision: 'A Mac app that shows what is still running, and never says a thing is safe to stop.' },
   { slug: 'tbot', decision: 'A backtester with an explicit lookahead guard, so a strategy that peeked at tomorrow is thrown out.' },
   { slug: 'investment-os', decision: 'A trading lab where every strategy has to beat plain weekly buying, on the same days and at the same fees.' },
-  { slug: 'pank', decision: 'A money plan in which no model produces any amount and no model produces any date.' },
+  { slug: 'pank', decision: 'A money plan with no AI in it, where nothing read off a payslip counts until you confirm it.' },
   { slug: 'proper', decision: 'A repository scanner whose explanation layer is fenced off from the findings underneath it.' },
   { slug: 'sanko', decision: 'An evaluation set that makes no model call until a practitioner has approved a hundred cases.' },
   { slug: 'bob', decision: 'A compliance engine that leaves a regulation value blank rather than guess it.' },

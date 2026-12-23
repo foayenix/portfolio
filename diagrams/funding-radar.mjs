@@ -42,7 +42,7 @@ const svg = [
   }),
   node({
     x: 684, y: 84, w: 212,
-    title: 'Three endpoints',
+    title: 'Six endpoints',
     lines: ['one fixed origin. Redirects', 'refused, writes cross-origin', 'rejected'],
     focal: true,
   }),
@@ -66,7 +66,7 @@ export default page({
   height: 516,
   svg,
   label:
-    'One person signs in with a password and no username. The session cookie is signed, HttpOnly and SameSite=Lax, and every API route re-checks it for itself rather than trusting that the page in front of it was protected. A server-side bridge holds the backend credential, which never reaches the browser, and speaks only to three known endpoints at one fixed origin with redirects refused and cross-origin writes rejected. The register and the daily 08:00 research watch stay on the original Sites deployment.',
+    'One person signs in with a password and no username. The session cookie is signed, HttpOnly and SameSite=Lax, and every API route re-checks it for itself rather than trusting that the page in front of it was protected. A server-side bridge holds the backend credential, which never reaches the browser, and speaks only to six known endpoints at one fixed origin with redirects refused and cross-origin writes rejected. The register and the daily 08:00 research watch stay on the original Sites deployment.',
   caption:
-    'This is a bridge and not a migration, which is the unusual decision and the reason it is drawn as two hosts rather than one. The database and the daily research watch were never copied, so there is one authoritative register and one schedule rather than two that drift. The two outlined boxes are what makes that safe to do: the <b>credential stays on the server</b>, and the bridge will speak to <b>three endpoints at one origin</b> and nothing else, so a redirect cannot walk it somewhere new.',
+    'This is a bridge and not a migration, which is the unusual decision and the reason it is drawn as two hosts rather than one. The database and the daily research watch were never copied, so there is one authoritative register and one schedule rather than two that drift. The two outlined boxes are what makes that safe to do: the <b>credential stays on the server</b>, and the bridge will speak to <b>six endpoints at one origin</b> and nothing else, so a redirect cannot walk it somewhere new.',
 })

@@ -280,22 +280,22 @@
   color: #c8f35b;
 }
 
-/* ── Quire ────────────────────────────────────────────────────────────────── */
+/* ── Tokasi ───────────────────────────────────────────────────────────────── */
 
-.quire {
+.tokasi {
   background: #f5efe6;
   color: #5c1b20;
 }
 
-.quire .canvas {
+.tokasi .canvas {
   position: absolute;
   max-width: none;
   left: var(--pad);
-  top: 8.5cqh;
-  width: min(80cqw, 128cqh);
+  top: 7cqh;
+  width: min(80cqw, 118cqh);
 }
 
-.quire .copy {
+.tokasi .copy {
   left: var(--pad);
   bottom: 5cqh;
   width: 70cqw;
@@ -304,16 +304,16 @@
   gap: 4cqw;
 }
 
-.quire h2 {
+.tokasi h2 {
   font-size: clamp(72px, 13.4cqw, 226px);
   line-height: 1.1;
 }
 
-.quire .beside {
+.tokasi .beside {
   padding-bottom: 14px;
 }
 
-.quire .text {
+.tokasi .text {
   max-width: 34ch;
   color: #3b2220;
 }
@@ -771,23 +771,21 @@
     font-size: clamp(28px, 8cqw, 60px);
   }
 
-  .quire .copy {
+  .tokasi .copy {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
   }
 
-  .quire .beside {
+  .tokasi .beside {
     padding-bottom: 0;
   }
 
-  .quire h2 {
-    /* Room for the tail of the Q. */
-    padding-bottom: 0.13em;
+  .tokasi h2 {
     font-size: clamp(56px, 17.4cqw, 150px);
   }
 
-  .quire .canvas {
+  .tokasi .canvas {
     position: static;
     width: calc(100% + var(--pad));
     height: 100%;
@@ -928,14 +926,14 @@
 
   .proper .layers,
   .tesi .sheet,
-  .quire .canvas,
+  .tokasi .canvas,
   .left .window,
   .uspass .phone {
     width: calc(100cqw - var(--pad) * 2 - var(--dx) - var(--d) * 0.65);
   }
 
   .tesi .shot,
-  .quire .shot,
+  .tokasi .shot,
   .uspass .shot {
     overflow: hidden;
   }
@@ -1070,16 +1068,16 @@
     font-size: 26px;
   }
 
-  .quire .copy {
+  .tokasi .copy {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .quire h2 {
+  .tokasi h2 {
     font-size: min(13cqw, 26cqh);
   }
 
-  .quire .canvas {
+  .tokasi .canvas {
     left: 47cqw;
     top: 52px;
     width: 70cqw;

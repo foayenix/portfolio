@@ -15,10 +15,12 @@ type Device = 'desktop' | 'phone'
 export default function LivePreview({
   name,
   url,
+  liveAs,
   ownTab,
 }: {
   name: string
   url: string
+  liveAs?: string
   ownTab?: string
 }) {
   const [loaded, setLoaded] = useState(false)
@@ -34,7 +36,8 @@ export default function LivePreview({
               Try it
             </h2>
             <p className="mt-2 text-[1.0625rem] text-[var(--ink-2)]">
-              {ownTab ?? `The real ${name}, running live. Click around: nothing here is a mock-up.`}
+              {ownTab ??
+                `${liveAs ? `The earlier version, still called ${liveAs}` : `The real ${name}`}, running live. Click around: nothing here is a mock-up.`}
             </p>
           </div>
 
@@ -102,7 +105,7 @@ export default function LivePreview({
             {loaded ? (
               <iframe
                 src={url}
-                title={`${name}, live`}
+                title={`${liveAs ?? name}, live`}
                 className="h-full w-full bg-white"
                 loading="lazy"
                 allow="clipboard-write; fullscreen"
@@ -117,7 +120,7 @@ export default function LivePreview({
                   rel="noopener noreferrer"
                   className={`group flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center ${ownTab ? '' : 'md:hidden'}`}
                 >
-                  <Poster name={name} verb="Open" note="It opens in a new tab." />
+                  <Poster name={liveAs ?? name} verb="Open" note="It opens in a new tab." />
                 </a>
                 {!ownTab && (
                   <button
@@ -126,7 +129,7 @@ export default function LivePreview({
                     className="group hidden h-full w-full flex-col items-center justify-center gap-4 px-6 text-center md:flex"
                   >
                     <Poster
-                      name={name}
+                      name={liveAs ?? name}
                       verb="Load"
                       suffix=" here"
                       note="It runs inside this page. For the full experience, open it in a new tab."
@@ -142,7 +145,7 @@ export default function LivePreview({
           <p className="mt-3 text-center text-[1rem] text-[var(--ink-2)]">
             Blank frame? Some sites will not run inside another page.{' '}
             <a href={url} target="_blank" rel="noopener noreferrer" className="text-[var(--brass-deep)] underline">
-              Open {name} in a new tab
+              Open {liveAs ?? name} in a new tab
             </a>
             .
           </p>
