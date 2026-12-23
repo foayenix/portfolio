@@ -27,7 +27,7 @@ export const SHELVES: Shelf[] = [
       ['uspass', 'A compass for two people'],
       ['uspace', 'Rewrites the heated message you’re about to send'],
       ['plave', 'Turns a wishlist into a savings plan'],
-      ['housemate', 'Runs a shared house without the group-chat chaos'],
+      ['housemate', 'Settles whose turn it is to do the bins'],
       ['pact', 'Keeps what you agreed as a living record'],
       ['pank', 'Says when you can afford the big thing'],
       ['artisan', 'Finds a local tradesperson'],
@@ -86,7 +86,7 @@ export const SHELVES: Shelf[] = [
     id: 'time',
     name: 'Time and work',
     items: [
-      ['trueday', 'Tracks your day from the lock screen'],
+      ['trueday', 'Keeps you to your plan, one task at a time'],
       ['bishop', 'Sorts your inbox and shows where it goes'],
       ['tower', 'A founder’s workspace where each floor is a venture'],
     ],
@@ -96,7 +96,7 @@ export const SHELVES: Shelf[] = [
     name: 'Play',
     items: [
       ['football-frenzy', 'Five-a-side football with seasons, wages and ageing'],
-      ['i-am', 'A timed riddle game with a leaderboard'],
+      ['i-am', 'A riddle game against the clock'],
     ],
   },
   {

@@ -88,7 +88,7 @@ const BUILT_WITH: { label: string; entries: string[] }[] = [
     ],
   },
   { label: 'iOS', entries: ['Swift', 'SwiftUI', 'iOS 17+', 'XcodeGen', 'Share Extension'] },
-  { label: 'Flutter', entries: ['Flutter', 'Riverpod', 'Drift', 'go_router', 'home_widget', 'Hive'] },
+  { label: 'Flutter', entries: ['Flutter', 'Riverpod', 'Drift', 'go_router', 'Hive'] },
   { label: 'Python', entries: ['Python', 'Python 3.12', 'FastAPI', 'SQLAlchemy', 'vectorised backtester'] },
   { label: 'Graphics and GPU', entries: ['WebGL2', 'HTML Canvas', 'Canvas 2D', 'Stability AI'] },
   { label: 'Desktop', entries: ['Tauri 2', 'Rust', 'rusqlite', 'SwiftUI on macOS', 'Swift shell for macOS'] },

@@ -1158,13 +1158,14 @@ export const PROJECTS: Project[] = [
     slug: 'trueday',
     name: 'TrueDay',
     year: 2026,
-    status: 'built',
+    status: 'prototype',
+    statusNote: 'Adding tasks and reshuffling the day works. The reminders and the lock-screen widget are written but not switched on.',
     origin: 'own',
     oneLiner:
-      'A manual lock-screen accountability and time-tracking app with gentle nudges and a widget for your current and next activity.',
+      'A time-tracking app you fill in by hand, to keep you to your plan: what you are on now, and what is next.',
     signature:
-      'Smart reflow with anchor blocks: fixed commitments stay put while flexible ones flow around them. An impromptu-task parser reads “Meeting 10:00 30m” as written. Clean architecture with functional Either error handling and around 39 unit tests across the parser, schedule and summary logic.',
-    stack: ['Flutter', 'Riverpod', 'go_router', 'Drift', 'home_widget'],
+      'Smart reflow with anchor blocks: fixed commitments stay put while flexible ones flow around them. An impromptu-task parser reads “Meeting 10:00 30m” as written. Clean architecture with functional Either error handling and 35 unit tests across the parser, schedule and summary logic.',
+    stack: ['Flutter', 'Riverpod', 'go_router', 'Drift'],
     tags: ['Mobile', 'Health', 'Productivity'],
     shots: [
       {
@@ -1180,8 +1181,8 @@ export const PROJECTS: Project[] = [
       steps: [
         { icon: 'calendar', title: 'Plan the day', text: 'Fixed commitments stay put; flexible tasks flow around them.' },
         { icon: 'pen', title: 'Add things as they come', text: 'Type “Meeting 10:00 30m” and it understands.' },
-        { icon: 'phone', title: 'Glance at the lock screen', text: 'A widget shows what you are on now, and what is next.' },
-        { icon: 'nudge', title: 'Gentle nudges', text: 'A quiet reminder to stay accountable.' },
+        { icon: 'phone', title: 'See now and next', text: 'What you are on, how long it has taken, and what follows.' },
+        { icon: 'nudge', title: 'Reminders and a widget', text: 'Written, but not switched on yet.' },
       ],
     },
     source: 'https://github.com/foayenix/trueday',
@@ -1227,13 +1228,14 @@ export const PROJECTS: Project[] = [
     slug: 'i-am',
     name: 'I AM',
     year: 2025,
-    status: 'built',
+    status: 'prototype',
+    statusNote: 'One sample riddle plays against the clock. The rest of the game is written, but the screens are not connected to it yet.',
     origin: 'venture',
     venture: { state: 'closed' },
     oneLiner:
-      'A timed “I am…” riddle game with leaderboards, user-generated content and a rewarded-ads economy.',
+      'A timed “I am…” riddle game, designed around leaderboards, riddles from players and ads you choose to watch.',
     signature:
-      'Answer matching tolerates typos and British or American spelling, so a right answer is never marked wrong on a technicality. User-submitted riddles pass SHA-256 and SimHash duplicate detection into a moderation queue, and the whole economy (timer, caps, coin values) is tunable from Remote Config. Monetisation is rewarded ads only, with daily caps.',
+      'The answer matcher is written to allow typos and British or American spelling, so a right answer is not marked wrong on a technicality. Riddles from players are meant to pass SHA-256 and SimHash duplicate checks before a moderator sees them, and the timer, caps and coin values can be tuned from Remote Config. These parts are built and wait to be joined to the screens.',
     stack: ['Flutter', 'Firebase', 'Remote Config', 'AdMob'],
     tags: ['Mobile', 'Game'],
     shots: [
@@ -1249,12 +1251,9 @@ export const PROJECTS: Project[] = [
       forWho: 'riddle lovers',
       steps: [
         { icon: 'clock', title: 'Beat the clock', text: 'Solve the “I am…” riddle before time runs out.' },
-        { icon: 'check', title: 'Fair answers', text: 'Typos and British or American spelling still count.' },
-        { icon: 'trophy', title: 'Climb the leaderboard', text: 'See how you rank.' },
-        { icon: 'pen', title: 'Write your own', text: 'Submitted riddles are checked for repeats, then moderated.' },
-      ],
-      promises: [
-        { icon: 'coin', text: 'Ads only when you choose to watch one' },
+        { icon: 'check', title: 'Fair answers', text: 'A matcher that allows typos and British or American spelling. Not connected yet.' },
+        { icon: 'trophy', title: 'Climb the leaderboard', text: 'The screen is there, with sample scores for now.' },
+        { icon: 'pen', title: 'Write your own', text: 'The form is there. It does not send yet.' },
       ],
     },
     source: 'https://github.com/foayenix/tbx-iam',
@@ -1299,8 +1298,8 @@ export const PROJECTS: Project[] = [
     origin: 'own',
     oneLiner: 'A community knowledge hub for AI and ML engineering with reputation-based governance.',
     signature:
-      'Five-tier weighted voting with role weights from 1 to 16, automatic promotion at reputation thresholds, and an approval gate that needs both a weighted score and reviewer sign-off before an article publishes. Articles are MDX with full version history, and citations between them build a knowledge graph.',
-    stack: ['Next.js 14', 'TypeScript', 'Tailwind', 'shadcn/ui', 'NextAuth', 'PostgreSQL', 'Prisma', 'MDX'],
+      'Five-tier weighted voting with role weights from 1 to 16, automatic promotion at reputation thresholds, and an approval gate that needs both a weighted score and reviewer sign-off before an article publishes. Articles are MDX with full version history.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind', 'shadcn/ui', 'NextAuth', 'PostgreSQL', 'Prisma', 'MDX'],
     tags: ['Web', 'Community'],
     shots: [
       {
@@ -1317,10 +1316,7 @@ export const PROJECTS: Project[] = [
         { icon: 'pen', title: 'Write an article', text: 'Share what you know.' },
         { icon: 'users', title: 'Peers vote', text: 'Votes count for more as a member’s reputation grows.' },
         { icon: 'check', title: 'Approved to publish', text: 'It needs enough votes and a reviewer’s sign-off.' },
-        { icon: 'map', title: 'Knowledge connects', text: 'Articles cite each other, building a map of the field.' },
-      ],
-      promises: [
-        { icon: 'history', text: 'Every version kept' },
+        { icon: 'history', title: 'Every version kept', text: 'Each change to an article is saved as its own version.' },
       ],
     },
     source: 'https://github.com/foayenix/blog-aieng',
@@ -1454,12 +1450,13 @@ export const PROJECTS: Project[] = [
     slug: 'housemate',
     name: 'HouseMate',
     year: 2025,
-    status: 'built',
+    status: 'prototype',
+    statusNote: 'The bin rota is built. House chat and repairs are screens that say “coming soon”, and visitors is not started.',
     origin: 'venture',
     venture: { state: 'closed' },
-    oneLiner: 'A household-management app that replaces WhatsApp chaos for shared houses.',
+    oneLiner: 'A household app for shared houses, meant to replace WhatsApp chaos. It starts with the bins.',
     signature:
-      'Automated weekly bin-rota rotation with swaps and reminders, photo-based maintenance reporting with status tracking, property-scoped group chat, and visitor logging. Landlords and tenants each get their own flows, not one screen with parts hidden.',
+      'A bin rota that takes turns by itself and plans twelve weeks ahead. Marking your turn as done needs a photo of the bins outside, so nobody has to ask. A landlord sets up the property, and tenants join it with an invite code.',
     stack: ['Flutter', 'Riverpod', 'Firebase', 'Hive', 'go_router'],
     tags: ['Mobile', 'Consumer'],
     shots: [
@@ -1474,15 +1471,15 @@ export const PROJECTS: Project[] = [
     story: {
       forWho: 'shared houses, tenants and landlords',
       before: 'House admin lost in a WhatsApp group.',
-      after: 'Bins, repairs, chat and visitors, each in its own place.',
+      after: 'Everyone can see whose turn it is, and that it was done.',
       steps: [
-        { icon: 'repeat', title: 'Bin rota', text: 'Rotates every week, with swaps and reminders.' },
-        { icon: 'camera', title: 'Report a repair', text: 'Snap a photo and follow its progress.' },
-        { icon: 'chat', title: 'House chat', text: 'One group chat per property.' },
-        { icon: 'users', title: 'Log visitors', text: 'Keep a record of who visits.' },
+        { icon: 'repeat', title: 'Bin rota', text: 'Takes turns every week, planned twelve weeks ahead.' },
+        { icon: 'camera', title: 'Show it is done', text: 'Add a photo of the bins outside.' },
+        { icon: 'users', title: 'Join the house', text: 'A landlord adds the property. Tenants join with a code.' },
+        { icon: 'chat', title: 'Repairs and chat', text: 'Planned, not built yet.' },
       ],
       promises: [
-        { icon: 'users', text: 'Separate views for landlords and tenants' },
+        { icon: 'users', text: 'Separate sign-up for landlords and tenants' },
       ],
     },
     source: 'https://github.com/foayenix/tbx-binap',
@@ -1592,13 +1589,14 @@ export const PROJECTS: Project[] = [
     slug: 'sana',
     name: 'SANA',
     year: 2025,
-    status: 'built',
+    status: 'prototype',
+    statusNote: 'The scoring models, accounts and app screens run. The planner and the admin side are unfinished.',
     origin: 'venture',
     venture: { state: 'closed' },
     oneLiner:
-      'A dual-sided wellness platform connecting people with credible complementary-medicine practitioners, and measuring whether the treatment worked.',
+      'A dual-sided wellness platform to connect people with credible complementary-medicine practitioners, and to measure whether the treatment worked.',
     signature:
-      'Ten named models carry the product, where one recommendation endpoint would have done: credential vetting that checks a practitioner’s qualification against the awarding institution, safety triage that detects a crisis before a match is made, and an outcome-uplift model using Thompson sampling to learn which interventions help. Outcomes are recorded on instruments a clinician already recognises: WHO-5, DASS-21 and VAS. Around that sit practice management and scheduling, marketplace discovery, Stripe payments and payouts, wearable integrations, an embeddable booking widget, and an enterprise tier with FHIR and multi-tenancy.',
+      'Ten named models carry the product, where one recommendation endpoint would have done: credential vetting that checks a practitioner’s qualification against a list of known institutions, a wellness score across five areas of life, and an outcome-uplift model using Thompson sampling to learn which interventions help. Outcomes are recorded on instruments a clinician already recognises: WHO-5, DASS-21 and VAS. Around that sit practice management and scheduling, marketplace discovery, Stripe payments and payouts, wearable integrations, an embeddable booking widget, and an enterprise tier with FHIR and multi-tenancy.',
     stack: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'pgvector', 'Flutter', 'Stripe'],
     stackNote: 'An earlier MVP of the same platform was built on NestJS, Prisma and Flutter.',
     tags: ['Web', 'Mobile', 'AI', 'Health'],
@@ -1614,8 +1612,8 @@ export const PROJECTS: Project[] = [
     story: {
       forWho: 'people seeking complementary therapy, and practitioners',
       steps: [
-        { icon: 'shield', title: 'Vetted practitioners', text: 'Qualifications checked with the institution that awarded them.' },
-        { icon: 'heart', title: 'Safety first', text: 'A crisis is spotted before any match is made.' },
+        { icon: 'shield', title: 'Vetted practitioners', text: 'Qualifications checked against a list of known institutions.' },
+        { icon: 'heart', title: 'One wellness score', text: 'Physical, emotional, social, cognitive and spiritual, from a short intake.' },
         { icon: 'calendar', title: 'Find, book and pay', text: 'In one place, for both sides.' },
         { icon: 'chart', title: 'Did it help?', text: 'Progress measured on questionnaires clinicians already use, and it learns what works.' },
       ],
