@@ -1,4 +1,4 @@
-# Felix Ayeni, instrument maker
+# Felix Ayeni. I build.
 
 A brass dial with worlds behind it, a list of 45 builds, and a ledger of the
 repositories they came from. Next.js 15 (App Router) + React 19 + TypeScript +
@@ -96,9 +96,8 @@ catalogue actually uses, so a typo fails the build instead of inventing a
 platform. The counts are floors: a build is counted only where it named the
 thing itself.
 
-`SITE.title` is "instrument maker" and leads the site: the old trade that made
-clocks, compasses and dials. On its own it can be heard as guitars, so the line
-under it always says "out of software". `SITE.role` is the job title, in
+`SITE.title` is "I build." and follows the name: "Felix Ayeni. I build." It leads
+the site, and `SITE.opening` is read straight on from it. `SITE.role` is the job title, in
 the words a recruiter searches for, and is on the About page, in the page's
 description and in the structured data.
 

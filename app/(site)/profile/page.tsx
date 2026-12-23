@@ -53,14 +53,14 @@ export default function ProfilePage() {
         <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
             <p className="ui text-[0.9375rem] text-[var(--ink-2)]">
-              {SITE.name}, {SITE.title}
+              {SITE.name}
             </p>
             <h1 className="display mt-4 text-[length:var(--text-h1)]">
               I build what
               <br />
               I wish existed.
             </h1>
-            <p className="ui mt-8 max-w-[44ch] text-[length:var(--text-lede)] leading-[1.42]">
+            <p className="ui mt-8 max-w-[44ch] text-pretty text-[length:var(--text-lede)] leading-[1.42]">
               {SITE.lede}
             </p>
             <div className="prose-body mt-6 text-[1.0625rem]">

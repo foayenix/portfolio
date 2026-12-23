@@ -89,7 +89,7 @@ function World({
 export default function Home() {
   return (
     <Dial stops={STOPS}>
-      <World id="start" label={`${SITE.name}, ${SITE.title}`} className={s.opening}>
+      <World id="start" label={`${SITE.name}. ${SITE.title}`} className={s.opening}>
         <picture className={s.shot}>
           <source media={UPRIGHT} srcSet="/worlds/whale-tall.webp" />
           <img
@@ -102,7 +102,7 @@ export default function Home() {
         <div className={s.wash} aria-hidden="true" />
         <div className={s.copy}>
           <h1 className={s.big}>
-            {SITE.name}, {SITE.title}
+            {SITE.name}. <span>{SITE.title}</span>
           </h1>
           <p className={s.text}>{SITE.opening} Turn the dial.</p>
           <p className={s.links}>

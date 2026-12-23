@@ -22,13 +22,13 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name}, ${SITE.title}`,
+    default: `${SITE.name}. ${SITE.title}`,
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
   alternates: { canonical: '/' },
   openGraph: {
-    title: `${SITE.name}, ${SITE.title}`,
+    title: `${SITE.name}. ${SITE.title}`,
     description: SITE.description,
     type: 'website',
     siteName: SITE.name,
